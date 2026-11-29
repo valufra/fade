@@ -1,0 +1,6 @@
+# Dipendenze per eseguire la test suite: quelle originali di FADE
+# più gli strumenti di test.
+-r requirements.txt
+pytest
+pytest-cov
+hypothesis
