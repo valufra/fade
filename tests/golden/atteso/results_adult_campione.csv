@@ -1,0 +1,1057 @@
+column,dataset,column_type,mutation_type,is_sensitive,sensitive_attr_analyzed,symptom_name,pre_symptom_value,post_symptom_value,symptom_difference,symptom_abs_difference,symptom_percent_change
+age,adult.csv,numeric,increment_decrement_feature,False,age,Gini Index,0.31607142857142856,0.3001373626373627,-0.015934065934065877,0.015934065934065877,-5.041286397218583
+age,adult.csv,numeric,increment_decrement_feature,False,age,Shannon Entropy,3.7831455964737044,3.796696317908426,0.013550721434721691,0.013550721434721691,0.35818662245916233
+age,adult.csv,numeric,increment_decrement_feature,False,age,Simpson Diversity,0.025153061224489792,0.024719387755102042,-0.0004336734693877499,0.0004336734693877499,-1.7241379310344622
+age,adult.csv,numeric,increment_decrement_feature,False,age,Imbalance Ratio,0.08333333333333333,0.07692307692307693,-0.006410256410256401,0.006410256410256401,-7.692307692307682
+age,adult.csv,numeric,increment_decrement_feature,False,age,Kurtosis,2.4552484865878004,2.454189872162632,-0.0010586144251685248,0.0010586144251685248,-0.043116386424892655
+age,adult.csv,numeric,increment_decrement_feature,False,age,Skewness,0.3044247331422655,0.29301556986560495,-0.011409163276660528,0.011409163276660528,-3.74777803330741
+age,adult.csv,numeric,increment_decrement_feature,False,age,Mutual Information,0.049424369727806505,0.07933623258937095,0.029911862861564442,0.029911862861564442,60.520474062283924
+age,adult.csv,numeric,increment_decrement_feature,False,age,Kendall Tau,0.2531519828287559,0.24946798768875725,-0.003683995139998647,0.003683995139998647,-1.4552503594217066
+age,adult.csv,numeric,increment_decrement_feature,False,age,Data Statistical Parity,0.282272472053494,0.28594771241830064,0.0036752403648066534,0.0036752403648066534,1.302018697774451
+age,adult.csv,numeric,increment_decrement_feature,False,age,Unprivileged Positive Probability,0.11188811188811189,0.1111111111111111,-0.0007770007770007831,0.0007770007770007831,-0.6944444444444499
+age,adult.csv,numeric,increment_decrement_feature,False,age,Privileged Positive Probability,0.39416058394160586,0.39705882352941174,0.002898239587805884,0.002898239587805884,0.7352941176470484
+age,adult.csv,numeric,increment_decrement_feature,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.4444444444444444,-0.0031080031080031323,0.0031080031080031323,-0.6944444444444499
+age,adult.csv,numeric,increment_decrement_feature,False,age,Privileged Group Unbalance,1.5766423357664234,1.588235294117647,0.011592958351223537,0.011592958351223537,0.7352941176470484
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Mutual Information,0.04907839948697523,0.04646272812771701,-0.0026156713592582204,0.0026156713592582204,-5.329577546538341
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+age,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,age,Gini Index,0.31607142857142856,0.32115902964959564,0.005087601078167081,0.005087601078167081,1.6096364993070993
+age,adult.csv,numeric,scale_values,False,age,Shannon Entropy,3.7831455964737044,3.7958807467771574,0.012735150303452958,0.012735150303452958,0.33662860650468956
+age,adult.csv,numeric,scale_values,False,age,Simpson Diversity,0.025153061224489792,0.024846938775510204,-0.00030612244897958857,0.00030612244897958857,-1.2170385395537398
+age,adult.csv,numeric,scale_values,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,age,Kurtosis,2.4552484865878004,2.5235634405348,0.0683149539469996,0.0683149539469996,2.7824048897771974
+age,adult.csv,numeric,scale_values,False,age,Skewness,0.3044247331422655,0.34795662199545224,0.04353188885318676,0.04353188885318676,14.29972144636592
+age,adult.csv,numeric,scale_values,False,age,Mutual Information,0.049424369727806505,0.08588298080293444,0.036458611075127934,0.036458611075127934,73.766466372592
+age,adult.csv,numeric,scale_values,False,age,Kendall Tau,0.2531519828287559,0.25437780588640324,0.0012258230576473461,0.0012258230576473461,0.4842241581321334
+age,adult.csv,numeric,scale_values,False,age,Data Statistical Parity,0.282272472053494,0.24674329501915707,-0.03552917703433692,0.03552917703433692,-12.586837382996283
+age,adult.csv,numeric,scale_values,False,age,Unprivileged Positive Probability,0.11188811188811189,0.1310344827586207,0.019146370870508814,0.019146370870508814,17.112068965517253
+age,adult.csv,numeric,scale_values,False,age,Privileged Positive Probability,0.39416058394160586,0.37777777777777777,-0.01638280616382809,0.01638280616382809,-4.156378600823052
+age,adult.csv,numeric,scale_values,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.5241379310344828,0.07658548348203525,0.07658548348203525,17.112068965517253
+age,adult.csv,numeric,scale_values,False,age,Privileged Group Unbalance,1.5766423357664234,1.511111111111111,-0.06553122465531236,0.06553122465531236,-4.156378600823052
+age,adult.csv,numeric,scale_values,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Mutual Information,0.04907839948697523,0.025726612748887767,-0.023351786738087466,0.023351786738087466,-47.5805792001932
+age,adult.csv,numeric,scale_values,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+age,adult.csv,numeric,scale_values,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Mutual Information,0.049424369727806505,0.07220807836853815,0.022783708640731648,0.022783708640731648,46.098126827327796
+workclass,adult.csv,categorical,category_flip,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,workclass,Gini Index,0.644047619047619,0.5249999999999999,-0.11904761904761907,0.11904761904761907,-18.484288354898343
+workclass,adult.csv,categorical,category_flip,False,workclass,Shannon Entropy,0.9433988709477258,1.2202328866706846,0.27683401572295885,0.27683401572295885,29.34432340849159
+workclass,adult.csv,categorical,category_flip,False,workclass,Simpson Diversity,0.5648979591836736,0.4336989795918367,-0.1311989795918369,0.1311989795918369,-23.225252890173437
+workclass,adult.csv,categorical,category_flip,False,workclass,Imbalance Ratio,0.014492753623188406,0.056179775280898875,0.04168702165771047,0.04168702165771047,287.64044943820227
+workclass,adult.csv,categorical,category_flip,False,workclass,Mutual Information,0.017820117945901784,0.01459000122499661,-0.003230116720905174,0.003230116720905174,-18.12623648570197
+workclass,adult.csv,categorical,category_flip,False,workclass,Data Statistical Parity,0.5555555555555556,0.3148148148148148,-0.24074074074074076,0.24074074074074076,-43.333333333333336
+workclass,adult.csv,categorical,category_flip,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.07407407407407407,-0.037037037037037035,0.037037037037037035,-33.33333333333333
+workclass,adult.csv,categorical,category_flip,False,workclass,Privileged Positive Probability,0.6666666666666666,0.3888888888888889,-0.27777777777777773,0.27777777777777773,-41.666666666666664
+workclass,adult.csv,categorical,category_flip,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.2962962962962963,-0.14814814814814814,0.14814814814814814,-33.33333333333333
+workclass,adult.csv,categorical,category_flip,False,workclass,Privileged Group Unbalance,2.6666666666666665,1.5555555555555556,-1.111111111111111,1.111111111111111,-41.666666666666664
+workclass,adult.csv,categorical,category_flip,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Mutual Information,0.04907839948697523,0.021573963471203328,-0.027504436015771905,0.027504436015771905,-56.041835722599764
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+workclass,adult.csv,categorical,category_flip,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Mutual Information,0.049424369727806505,0.05532113719429521,0.005896767466488706,0.005896767466488706,11.930890568688714
+workclass,adult.csv,categorical,replace_synonyms,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Gini Index,0.644047619047619,0.7025974025974027,0.058549783549783685,0.058549783549783685,9.090909090909113
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Shannon Entropy,0.9433988709477258,1.3219399917646706,0.3785411208169448,0.3785411208169448,40.1252463273215
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Simpson Diversity,0.5648979591836736,0.45186224489795923,-0.11303571428571435,0.11303571428571435,-20.00993497109827
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Imbalance Ratio,0.014492753623188406,0.005434782608695652,-0.009057971014492754,0.009057971014492754,-62.5
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Mutual Information,0.017820117945901784,0.031213806972887666,0.013393689026985883,0.013393689026985883,75.16049594983811
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Data Statistical Parity,0.5555555555555556,1.0,0.4444444444444444,0.4444444444444444,80.0
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.0,-0.1111111111111111,0.1111111111111111,-100.0
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Privileged Positive Probability,0.6666666666666666,1.0,0.33333333333333337,0.33333333333333337,50.000000000000014
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.0,-0.4444444444444444,0.4444444444444444,-100.0
+workclass,adult.csv,categorical,replace_synonyms,False,workclass,Privileged Group Unbalance,2.6666666666666665,4.0,1.3333333333333335,1.3333333333333335,50.000000000000014
+workclass,adult.csv,categorical,replace_synonyms,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Mutual Information,0.04907839948697523,0.029255172931245133,-0.0198232265557301,0.0198232265557301,-40.39093931942692
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+workclass,adult.csv,categorical,replace_synonyms,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Mutual Information,0.049424369727806505,0.05789555801205215,0.008471188284245645,0.008471188284245645,17.139699162374335
+workclass,adult.csv,categorical,add_noise,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,workclass,Gini Index,0.644047619047619,0.7014285714285713,0.05738095238095231,0.05738095238095231,8.909426987060987
+workclass,adult.csv,categorical,add_noise,False,workclass,Shannon Entropy,0.9433988709477258,1.2600248069976323,0.3166259360499065,0.3166259360499065,33.562255139422454
+workclass,adult.csv,categorical,add_noise,False,workclass,Simpson Diversity,0.5648979591836736,0.4583928571428571,-0.10650510204081648,0.10650510204081648,-18.85386560693644
+workclass,adult.csv,categorical,add_noise,False,workclass,Imbalance Ratio,0.014492753623188406,0.005405405405405406,-0.009087348217783,0.009087348217783,-62.70270270270271
+workclass,adult.csv,categorical,add_noise,False,workclass,Mutual Information,0.017820117945901784,0.03435958379534836,0.01653946584944658,0.01653946584944658,92.81344769802871
+workclass,adult.csv,categorical,add_noise,False,workclass,Data Statistical Parity,0.5555555555555556,1.0,0.4444444444444444,0.4444444444444444,80.0
+workclass,adult.csv,categorical,add_noise,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.0,-0.1111111111111111,0.1111111111111111,-100.0
+workclass,adult.csv,categorical,add_noise,False,workclass,Privileged Positive Probability,0.6666666666666666,1.0,0.33333333333333337,0.33333333333333337,50.000000000000014
+workclass,adult.csv,categorical,add_noise,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.0,-0.4444444444444444,0.4444444444444444,-100.0
+workclass,adult.csv,categorical,add_noise,False,workclass,Privileged Group Unbalance,2.6666666666666665,4.0,1.3333333333333335,1.3333333333333335,50.000000000000014
+workclass,adult.csv,categorical,add_noise,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Mutual Information,0.04907839948697523,0.039354103414972696,-0.009724296072002536,0.009724296072002536,-19.813800314705123
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+workclass,adult.csv,categorical,add_noise,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Mutual Information,0.049424369727806505,0.052170176149940684,0.0027458064221341782,0.0027458064221341782,5.555571952168705
+education,adult.csv,categorical,category_flip,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,education,Gini Index,0.6252380952380951,0.5514285714285714,-0.07380952380952377,0.07380952380952377,-11.805026656511801
+education,adult.csv,categorical,category_flip,False,education,Shannon Entropy,1.9962834504877354,2.1666969741529605,0.1704135236652251,0.1704135236652251,8.536539418968253
+education,adult.csv,categorical,category_flip,False,education,Simpson Diversity,0.19344387755102044,0.16084183673469393,-0.032602040816326505,0.032602040816326505,-16.853488065409454
+education,adult.csv,categorical,category_flip,False,education,Imbalance Ratio,0.010752688172043012,0.024096385542168676,0.013343697370125664,0.013343697370125664,124.09638554216866
+education,adult.csv,categorical,category_flip,False,education,Mutual Information,0.08792257593541358,0.061322929150236155,-0.026599646785177428,0.026599646785177428,-30.253488938628315
+education,adult.csv,categorical,category_flip,False,education,Data Statistical Parity,0.7647058823529411,0.6666666666666666,-0.0980392156862745,0.0980392156862745,-12.82051282051282
+education,adult.csv,categorical,category_flip,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,education,Privileged Positive Probability,0.7647058823529411,0.6666666666666666,-0.0980392156862745,0.0980392156862745,-12.82051282051282
+education,adult.csv,categorical,category_flip,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,education,Privileged Group Unbalance,3.0588235294117645,2.6666666666666665,-0.392156862745098,0.392156862745098,-12.82051282051282
+education,adult.csv,categorical,category_flip,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Mutual Information,0.04907839948697523,0.08568215368421583,0.0366037541972406,0.0366037541972406,74.58220842542912
+education,adult.csv,categorical,category_flip,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+education,adult.csv,categorical,category_flip,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Mutual Information,0.049424369727806505,0.04590420331999234,-0.0035201664078141626,0.0035201664078141626,-7.122329383663726
+education,adult.csv,categorical,replace_synonyms,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,education,Gini Index,0.6252380952380951,0.6964285714285714,0.07119047619047625,0.07119047619047625,11.386138613861398
+education,adult.csv,categorical,replace_synonyms,False,education,Shannon Entropy,1.9962834504877354,2.0676281528833793,0.07134470239564394,0.07134470239564394,3.573876364010977
+education,adult.csv,categorical,replace_synonyms,False,education,Simpson Diversity,0.19344387755102044,0.18997448979591838,-0.0034693877551020547,0.0034693877551020547,-1.793485427930905
+education,adult.csv,categorical,replace_synonyms,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,education,Mutual Information,0.08792257593541358,0.09179957624537208,0.003877000309958495,0.003877000309958495,4.409561786277137
+education,adult.csv,categorical,replace_synonyms,False,education,Data Statistical Parity,0.7647058823529411,0.0,-0.7647058823529411,0.7647058823529411,-100.0
+education,adult.csv,categorical,replace_synonyms,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,education,Privileged Positive Probability,0.7647058823529411,0.0,-0.7647058823529411,0.7647058823529411,-100.0
+education,adult.csv,categorical,replace_synonyms,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,education,Privileged Group Unbalance,3.0588235294117645,0.0,-3.0588235294117645,3.0588235294117645,-100.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Mutual Information,0.04907839948697523,0.036052512198012865,-0.013025887288962368,0.013025887288962368,-26.540978159687683
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+education,adult.csv,categorical,replace_synonyms,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Mutual Information,0.049424369727806505,0.052553183555350325,0.0031288138275438193,0.0031288138275438193,6.330508299397748
+education,adult.csv,categorical,add_noise,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,education,Gini Index,0.6252380952380951,0.6425324675324675,0.017294372294372362,0.017294372294372362,2.7660458353527773
+education,adult.csv,categorical,add_noise,False,education,Shannon Entropy,1.9962834504877354,2.2959517751121816,0.29966832462444626,0.29966832462444626,15.011311372201716
+education,adult.csv,categorical,add_noise,False,education,Simpson Diversity,0.19344387755102044,0.16002551020408165,-0.03341836734693879,0.03341836734693879,-17.27548463668733
+education,adult.csv,categorical,add_noise,False,education,Imbalance Ratio,0.010752688172043012,0.011764705882352941,0.0010120177103099294,0.0010120177103099294,9.411764705882343
+education,adult.csv,categorical,add_noise,False,education,Mutual Information,0.08792257593541358,0.09236730325185354,0.004444727316439953,0.004444727316439953,5.055274221839193
+education,adult.csv,categorical,add_noise,False,education,Data Statistical Parity,0.7647058823529411,1.0,0.23529411764705888,0.23529411764705888,30.769230769230777
+education,adult.csv,categorical,add_noise,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,education,Privileged Positive Probability,0.7647058823529411,1.0,0.23529411764705888,0.23529411764705888,30.769230769230777
+education,adult.csv,categorical,add_noise,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,education,Privileged Group Unbalance,3.0588235294117645,4.0,0.9411764705882355,0.9411764705882355,30.769230769230777
+education,adult.csv,categorical,add_noise,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Mutual Information,0.04907839948697523,0.026148289399605007,-0.022930110087370226,0.022930110087370226,-46.721389301734625
+education,adult.csv,categorical,add_noise,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+education,adult.csv,categorical,add_noise,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Mutual Information,0.049424369727806505,0.06250921690327527,0.013084847175468761,0.013084847175468761,26.474484647008325
+sex,adult.csv,categorical,category_flip,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,sex,Gini Index,0.18214285714285716,0.12142857142857144,-0.06071428571428572,0.06071428571428572,-33.33333333333333
+sex,adult.csv,categorical,category_flip,False,sex,Shannon Entropy,0.625243668656297,0.6633604387415097,0.03811677008521275,0.03811677008521275,6.096306447553319
+sex,adult.csv,categorical,category_flip,False,sex,Simpson Diversity,0.5663520408163265,0.5294897959183673,-0.036862244897959195,0.036862244897959195,-6.508715823611551
+sex,adult.csv,categorical,category_flip,False,sex,Imbalance Ratio,0.46596858638743455,0.6091954022988506,0.14322681591141606,0.14322681591141606,30.73744026862974
+sex,adult.csv,categorical,category_flip,False,sex,Mutual Information,0.0363036597412751,0.020291655113155227,-0.016012004628119872,0.016012004628119872,-44.105758874538964
+sex,adult.csv,categorical,category_flip,False,sex,Data Statistical Parity,0.23471968939349375,0.17458252006072436,-0.060137169332769386,0.060137169332769386,-25.62084565132197
+sex,adult.csv,categorical,category_flip,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.14150943396226415,0.05162179351282595,0.05162179351282595,57.42924528301887
+sex,adult.csv,categorical,category_flip,False,sex,Privileged Positive Probability,0.32460732984293195,0.3160919540229885,-0.008515375819943438,0.008515375819943438,-2.623285131627737
+sex,adult.csv,categorical,category_flip,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.5660377358490566,0.2064871740513038,0.2064871740513038,57.42924528301887
+sex,adult.csv,categorical,category_flip,False,sex,Privileged Group Unbalance,1.2984293193717278,1.264367816091954,-0.03406150327977375,0.03406150327977375,-2.623285131627737
+sex,adult.csv,categorical,category_flip,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Mutual Information,0.04907839948697523,0.049247337944875236,0.00016893845790000306,0.00016893845790000306,0.3442216120858569
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+sex,adult.csv,categorical,category_flip,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Mutual Information,0.049424369727806505,0.04581769326557805,-0.003606676462228453,0.003606676462228453,-7.297364603921921
+sex,adult.csv,categorical,replace_synonyms,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,sex,Gini Index,0.18214285714285716,0.752142857142857,0.5699999999999998,0.5699999999999998,312.9411764705881
+sex,adult.csv,categorical,replace_synonyms,False,sex,Shannon Entropy,0.625243668656297,1.0886711866878946,0.46342751803159765,0.46342751803159765,74.11950592439324
+sex,adult.csv,categorical,replace_synonyms,False,sex,Simpson Diversity,0.5663520408163265,0.4559948979591836,-0.11035714285714293,0.11035714285714293,-19.485608756362343
+sex,adult.csv,categorical,replace_synonyms,False,sex,Imbalance Ratio,0.46596858638743455,0.011764705882352941,-0.4542038805050816,0.4542038805050816,-97.47521480502313
+sex,adult.csv,categorical,replace_synonyms,False,sex,Mutual Information,0.0363036597412751,0.05606888811934141,0.01976522837806631,0.01976522837806631,54.44417592861698
+sex,adult.csv,categorical,replace_synonyms,False,sex,Data Statistical Parity,0.23471968939349375,0.5,0.26528031060650625,0.26528031060650625,113.02005012531326
+sex,adult.csv,categorical,replace_synonyms,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0,-0.0898876404494382,0.0898876404494382,-100.0
+sex,adult.csv,categorical,replace_synonyms,False,sex,Privileged Positive Probability,0.32460732984293195,0.5,0.17539267015706805,0.17539267015706805,54.03225806451613
+sex,adult.csv,categorical,replace_synonyms,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.0,-0.3595505617977528,0.3595505617977528,-100.0
+sex,adult.csv,categorical,replace_synonyms,False,sex,Privileged Group Unbalance,1.2984293193717278,2.0,0.7015706806282722,0.7015706806282722,54.03225806451613
+sex,adult.csv,categorical,replace_synonyms,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Mutual Information,0.04907839948697523,0.01905358512033195,-0.030024814366643282,0.030024814366643282,-61.17724840357004
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+sex,adult.csv,categorical,replace_synonyms,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Mutual Information,0.049424369727806505,0.05114577394719122,0.0017214042193847146,0.0017214042193847146,3.4829057585659817
+sex,adult.csv,categorical,add_noise,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,sex,Gini Index,0.18214285714285716,0.4910714285714286,0.30892857142857144,0.30892857142857144,169.6078431372549
+sex,adult.csv,categorical,add_noise,False,sex,Shannon Entropy,0.625243668656297,0.9489310838979141,0.32368741524161715,0.32368741524161715,51.769802953342904
+sex,adult.csv,categorical,add_noise,False,sex,Simpson Diversity,0.5663520408163265,0.46900510204081636,-0.09734693877551015,0.09734693877551015,-17.188414936264124
+sex,adult.csv,categorical,add_noise,False,sex,Imbalance Ratio,0.46596858638743455,0.06321839080459771,-0.40275019558283687,0.40275019558283687,-86.43290714193466
+sex,adult.csv,categorical,add_noise,False,sex,Mutual Information,0.0363036597412751,0.037418539939496065,0.001114880198220966,0.001114880198220966,3.070985697217225
+sex,adult.csv,categorical,add_noise,False,sex,Data Statistical Parity,0.23471968939349375,0.32202111613876316,0.08730142674526942,0.08730142674526942,37.19390860257732
+sex,adult.csv,categorical,add_noise,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.08974358974358974,-0.0001440507058484558,0.0001440507058484558,-0.16025641025640708
+sex,adult.csv,categorical,add_noise,False,sex,Privileged Positive Probability,0.32460732984293195,0.4117647058823529,0.08715737603942098,0.08715737603942098,26.85009487666033
+sex,adult.csv,categorical,add_noise,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.358974358974359,-0.0005762028233938232,0.0005762028233938232,-0.16025641025640708
+sex,adult.csv,categorical,add_noise,False,sex,Privileged Group Unbalance,1.2984293193717278,1.6470588235294117,0.3486295041576839,0.3486295041576839,26.85009487666033
+sex,adult.csv,categorical,add_noise,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Mutual Information,0.04907839948697523,0.028287984225675578,-0.020790415261299655,0.020790415261299655,-42.361640718983026
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+sex,adult.csv,categorical,add_noise,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Mutual Information,0.049424369727806505,0.0642293709681705,0.01480500124036399,0.01480500124036399,29.954860976273796
+race,adult.csv,categorical,category_flip,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,race,Gini Index,0.7157142857142857,0.5800000000000001,-0.13571428571428568,0.13571428571428568,-18.962075848303385
+race,adult.csv,categorical,category_flip,False,race,Shannon Entropy,0.5323500890723276,0.9178351486001746,0.38548505952784695,0.38548505952784695,72.41194609351763
+race,adult.csv,categorical,category_flip,False,race,Simpson Diversity,0.7497959183673469,0.565841836734694,-0.18395408163265292,0.18395408163265292,-24.53388677191071
+race,adult.csv,categorical,category_flip,False,race,Imbalance Ratio,0.004149377593360996,0.057971014492753624,0.05382163689939263,0.05382163689939263,1297.1014492753623
+race,adult.csv,categorical,category_flip,False,race,Mutual Information,0.008825183134160964,0.013549863452888285,0.004724680318727321,0.004724680318727321,53.53634306396192
+race,adult.csv,categorical,category_flip,False,race,Data Statistical Parity,0.2697095435684647,0.20169082125603865,-0.06801872231242606,0.06801872231242606,-25.219249349684127
+race,adult.csv,categorical,category_flip,False,race,Unprivileged Positive Probability,0.0,0.08333333333333333,0.08333333333333333,0.08333333333333333,0.0
+race,adult.csv,categorical,category_flip,False,race,Privileged Positive Probability,0.2697095435684647,0.28502415458937197,0.015314611020907254,0.015314611020907254,5.678186547751767
+race,adult.csv,categorical,category_flip,False,race,Unprivileged Group Unbalance,0.0,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.0
+race,adult.csv,categorical,category_flip,False,race,Privileged Group Unbalance,1.0788381742738589,1.1400966183574879,0.061258444083629016,0.061258444083629016,5.678186547751767
+race,adult.csv,categorical,category_flip,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Mutual Information,0.04907839948697523,0.043180933915499375,-0.005897465571475857,0.005897465571475857,-12.016417880621734
+race,adult.csv,categorical,category_flip,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+race,adult.csv,categorical,category_flip,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Mutual Information,0.049424369727806505,0.07014564603172957,0.020721276303923064,0.020721276303923064,41.92522113694274
+race,adult.csv,categorical,replace_synonyms,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,race,Gini Index,0.7157142857142857,0.850297619047619,0.13458333333333328,0.13458333333333328,18.80405854956752
+race,adult.csv,categorical,replace_synonyms,False,race,Shannon Entropy,0.5323500890723276,1.0687572393345286,0.536407150262201,0.536407150262201,100.76210397502577
+race,adult.csv,categorical,replace_synonyms,False,race,Simpson Diversity,0.7497959183673469,0.6094897959183674,-0.14030612244897955,0.14030612244897955,-18.712574850299397
+race,adult.csv,categorical,replace_synonyms,False,race,Imbalance Ratio,0.004149377593360996,0.004608294930875576,0.0004589173375145802,0.0004589173375145802,11.059907834101383
+race,adult.csv,categorical,replace_synonyms,False,race,Mutual Information,0.008825183134160964,0.05268067512053781,0.04385549198637685,0.04385549198637685,496.935772546394
+race,adult.csv,categorical,replace_synonyms,False,race,Data Statistical Parity,0.2697095435684647,1.0,0.7302904564315353,0.7302904564315353,270.76923076923083
+race,adult.csv,categorical,replace_synonyms,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,race,Privileged Positive Probability,0.2697095435684647,1.0,0.7302904564315353,0.7302904564315353,270.76923076923083
+race,adult.csv,categorical,replace_synonyms,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,race,Privileged Group Unbalance,1.0788381742738589,4.0,2.9211618257261414,2.9211618257261414,270.76923076923083
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Mutual Information,0.04907839948697523,0.07962160749096459,0.030543208003989353,0.030543208003989353,62.23350460337469
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+race,adult.csv,categorical,replace_synonyms,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Mutual Information,0.049424369727806505,0.06272214775142992,0.013297778023623419,0.013297778023623419,26.905306222128704
+race,adult.csv,categorical,add_noise,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,race,Gini Index,0.7157142857142857,0.7224489795918367,0.00673469387755099,0.00673469387755099,0.9409751924721942
+race,adult.csv,categorical,add_noise,False,race,Shannon Entropy,0.5323500890723276,0.8509569244955043,0.3186068354231767,0.3186068354231767,59.84911845856558
+race,adult.csv,categorical,add_noise,False,race,Simpson Diversity,0.7497959183673469,0.6105102040816326,-0.13928571428571435,0.13928571428571435,-18.576483396842686
+race,adult.csv,categorical,add_noise,False,race,Imbalance Ratio,0.004149377593360996,0.004629629629629629,0.0004802520362686335,0.0004802520362686335,11.574074074074067
+race,adult.csv,categorical,add_noise,False,race,Mutual Information,0.008825183134160964,0.011211632699824486,0.002386449565663522,0.002386449565663522,27.04136026850177
+race,adult.csv,categorical,add_noise,False,race,Data Statistical Parity,0.2697095435684647,0.3333333333333333,0.0636237897648686,0.0636237897648686,23.589743589743588
+race,adult.csv,categorical,add_noise,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,race,Privileged Positive Probability,0.2697095435684647,0.3333333333333333,0.0636237897648686,0.0636237897648686,23.589743589743588
+race,adult.csv,categorical,add_noise,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,race,Privileged Group Unbalance,1.0788381742738589,1.3333333333333333,0.2544951590594744,0.2544951590594744,23.589743589743588
+race,adult.csv,categorical,add_noise,False,hours.per.week,Gini Index,0.7436734693877551,0.7436734693877551,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Shannon Entropy,2.153822415767539,2.153822415767539,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.27372448979591824,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.0070921985815602835,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Kurtosis,5.519658593936612,5.519658593936612,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Skewness,-0.17818918642683623,-0.17818918642683623,0.0,0.0,-0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Mutual Information,0.04907839948697523,0.10027749192135671,0.05119909243438148,0.05119909243438148,104.32103118596818
+race,adult.csv,categorical,add_noise,False,hours.per.week,Kendall Tau,0.26176228568001486,0.26176228568001486,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2500615915250062,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17676767676767677,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4268292682926829,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7070707070707071,0.0,0.0,0.0
+race,adult.csv,categorical,add_noise,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.7073170731707317,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Mutual Information,0.049424369727806505,0.038497898602371405,-0.0109264711254351,0.0109264711254351,-22.10745667695948
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Gini Index,0.7436734693877551,0.6727272727272728,-0.0709461966604823,0.0709461966604823,-9.539966071250364
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Shannon Entropy,2.153822415767539,2.6350147074455204,0.4811922916779814,0.4811922916779814,22.341316914305725
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.18678571428571428,-0.08693877551020396,0.08693877551020396,-31.761416589002767
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.008695652173913044,0.00160345359235276,0.00160345359235276,22.608695652173918
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Kurtosis,5.519658593936612,5.327031848329174,-0.19262674560743775,0.19262674560743775,-3.489830798938176
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Skewness,-0.17818918642683623,-0.08475129031536657,0.09343789611146966,0.09343789611146966,-52.43746715788215
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Mutual Information,0.04907839948697523,0.04966740421669624,0.0005890047297210099,0.0005890047297210099,1.2001302729469083
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Kendall Tau,0.26176228568001486,0.24312474854573862,-0.01863753713427624,0.01863753713427624,-7.120023836076697
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2374269005847953,-0.012634690940210885,0.012634690940210885,-5.052631578947387
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.1736842105263158,-0.003083466241360966,0.003083466241360966,-1.7443609022556321
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4111111111111111,-0.015718157181571824,0.015718157181571824,-3.6825396825396846
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.6947368421052632,-0.012333864965443864,0.012333864965443864,-1.7443609022556321
+hours.per.week,adult.csv,numeric,increment_decrement_feature,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.6444444444444444,-0.0628726287262873,0.0628726287262873,-3.6825396825396846
+hours.per.week,adult.csv,numeric,scale_values,False,age,Gini Index,0.31607142857142856,0.31607142857142856,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Shannon Entropy,3.7831455964737044,3.7831455964737044,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Simpson Diversity,0.025153061224489792,0.025153061224489792,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Imbalance Ratio,0.08333333333333333,0.08333333333333333,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Kurtosis,2.4552484865878004,2.4552484865878004,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Skewness,0.3044247331422655,0.3044247331422655,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Mutual Information,0.049424369727806505,0.050270296144746096,0.0008459264169395908,0.0008459264169395908,1.7115573179756027
+hours.per.week,adult.csv,numeric,scale_values,False,age,Kendall Tau,0.2531519828287559,0.2531519828287559,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Data Statistical Parity,0.282272472053494,0.282272472053494,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Unprivileged Positive Probability,0.11188811188811189,0.11188811188811189,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Privileged Positive Probability,0.39416058394160586,0.39416058394160586,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Unprivileged Group Unbalance,0.44755244755244755,0.44755244755244755,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,age,Privileged Group Unbalance,1.5766423357664234,1.5766423357664234,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Gini Index,0.644047619047619,0.644047619047619,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Shannon Entropy,0.9433988709477258,0.9433988709477258,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Simpson Diversity,0.5648979591836736,0.5648979591836736,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Imbalance Ratio,0.014492753623188406,0.014492753623188406,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Mutual Information,0.017820117945901784,0.017820117945901784,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Data Statistical Parity,0.5555555555555556,0.5555555555555556,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Unprivileged Positive Probability,0.1111111111111111,0.1111111111111111,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Privileged Positive Probability,0.6666666666666666,0.6666666666666666,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Unprivileged Group Unbalance,0.4444444444444444,0.4444444444444444,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,workclass,Privileged Group Unbalance,2.6666666666666665,2.6666666666666665,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Gini Index,0.6252380952380951,0.6252380952380951,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Shannon Entropy,1.9962834504877354,1.9962834504877354,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Simpson Diversity,0.19344387755102044,0.19344387755102044,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Imbalance Ratio,0.010752688172043012,0.010752688172043012,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Mutual Information,0.08792257593541358,0.08792257593541358,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Data Statistical Parity,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Privileged Positive Probability,0.7647058823529411,0.7647058823529411,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,education,Privileged Group Unbalance,3.0588235294117645,3.0588235294117645,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Gini Index,0.18214285714285716,0.18214285714285716,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Shannon Entropy,0.625243668656297,0.625243668656297,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Simpson Diversity,0.5663520408163265,0.5663520408163265,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Imbalance Ratio,0.46596858638743455,0.46596858638743455,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Mutual Information,0.0363036597412751,0.0363036597412751,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Data Statistical Parity,0.23471968939349375,0.23471968939349375,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Unprivileged Positive Probability,0.0898876404494382,0.0898876404494382,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Privileged Positive Probability,0.32460732984293195,0.32460732984293195,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Unprivileged Group Unbalance,0.3595505617977528,0.3595505617977528,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,sex,Privileged Group Unbalance,1.2984293193717278,1.2984293193717278,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Gini Index,0.7157142857142857,0.7157142857142857,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Shannon Entropy,0.5323500890723276,0.5323500890723276,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Simpson Diversity,0.7497959183673469,0.7497959183673469,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Imbalance Ratio,0.004149377593360996,0.004149377593360996,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Mutual Information,0.008825183134160964,0.008825183134160964,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Data Statistical Parity,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Unprivileged Positive Probability,0.0,0.0,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Privileged Positive Probability,0.2697095435684647,0.2697095435684647,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Unprivileged Group Unbalance,0.0,0.0,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,race,Privileged Group Unbalance,1.0788381742738589,1.0788381742738589,0.0,0.0,0.0
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Gini Index,0.7436734693877551,0.6708333333333334,-0.07284013605442174,0.07284013605442174,-9.794639590193922
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Shannon Entropy,2.153822415767539,2.680696504969413,0.5268740892018742,0.5268740892018742,24.462280889305195
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Simpson Diversity,0.27372448979591824,0.18826530612244904,-0.08545918367346919,0.08545918367346919,-31.2208760484622
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Imbalance Ratio,0.0070921985815602835,0.008620689655172414,0.0015284910736121302,0.0015284910736121302,21.551724137931036
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Kurtosis,5.519658593936612,5.915827574806698,0.3961689808700868,0.3961689808700868,7.177418206721726
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Skewness,-0.17818918642683623,0.038880953432064935,0.21707013985890117,0.21707013985890117,-121.82004094172645
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Mutual Information,0.04907839948697523,0.04633515269620814,-0.0027432467907670954,0.0027432467907670954,-5.5895196653572965
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Kendall Tau,0.26176228568001486,0.24852478889065,-0.013237496789364867,0.013237496789364867,-5.057068001593909
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Data Statistical Parity,0.2500615915250062,0.2210526315789474,-0.029008959946058788,0.029008959946058788,-11.600725952813065
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Unprivileged Positive Probability,0.17676767676767677,0.17894736842105263,0.002179691653375865,0.002179691653375865,1.233082706766918
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Privileged Positive Probability,0.4268292682926829,0.4,-0.026829268292682895,0.026829268292682895,-6.285714285714278
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Unprivileged Group Unbalance,0.7070707070707071,0.7157894736842105,0.00871876661350346,0.00871876661350346,1.233082706766918
+hours.per.week,adult.csv,numeric,scale_values,False,hours.per.week,Privileged Group Unbalance,1.7073170731707317,1.6,-0.10731707317073158,0.10731707317073158,-6.285714285714278
