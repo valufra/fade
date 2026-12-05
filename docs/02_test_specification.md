@@ -33,10 +33,11 @@ Engineering and IT Management – insegnamento *Ingegneria del Software – Tecn
 | 0.1 | 2026-12-04 | Manuel | Prima stesura: test basis, test model, test coverage item, test case, traceability matrix, in un unico documento di Test Specification |
 | 0.2 | 2026-12-05 | Manuel | Decisioni del gruppo sui punti aperti PA-01…PA-07: introdotta la fonte AS-dec e lo stato delle anomalie (aperta / accettata); TM-09 separa i casi pre = 0 con post ≠ 0 e con post = 0 (nuovi CI-145 e TC-109); aggiornati TC-14, TC-44, TC-52, TC-85, TC-101, TC-102 e §5. File rinominato in `02_test_specification.md` |
 | 0.3 | 2026-12-05 | Manuel | Traceability matrix (§4.2) completata: ogni test case ha almeno un metodo pytest; i test case con anomalia aperta sono implementati con `xfail(strict=True)`. TC-59: percentuale portata da 20 a 50 (sempre classe P1), perché con il 20% l'anomalia A-03 non è osservabile |
+| 0.4 | 2026-12-05 | Manuel | Strategia comune (§1.1): dichiarata l'eccezione alla ripetibilità per TC-27 e TC-76 (input generati da hypothesis), richiamata anche in TC-27, TC-76 e nel tailored conformance; corretto il rimando alla precondizione sui generatori casuali (PRE-02, non PRE-03) |
 
 ### 0.5 Status
 
-**Draft** (v0.3). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
+**Draft** (v0.4). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
 
 ### 0.6 Introduction
 
@@ -79,7 +80,7 @@ convenzioni, e così la catena TM → CI → TC resta tracciabile in un solo doc
 | Test model specification (8.2) | **Prodotto** (Parte I, §1) | Combinato con la Test case specification |
 | Test case specification (8.3) | **Prodotto** (Parte II, §2) | Combinato con la Test model specification |
 | Test traceability matrix (3.26) | **Prodotta** (§4) | |
-| Test procedure specification (8.4) | Omesso | I test case sono automatici e indipendenti: ognuno fissa i generatori casuali e usa una propria cartella temporanea, quindi l'ordine di esecuzione non influisce sugli esiti. Le condizioni comuni di esecuzione sono le precondizioni di §2.1.1, richiamate dai test case |
+| Test procedure specification (8.4) | Omesso | I test case sono automatici e indipendenti: ognuno fissa i generatori casuali (salvo gli input generati di TC-27 e TC-76, §1.1) e usa una propria cartella temporanea, quindi l'ordine di esecuzione non influisce sugli esiti. Le condizioni comuni di esecuzione sono le precondizioni di §2.1.1, richiamate dai test case |
 | Test data requirements, Test environment requirements | Omessi come documenti separati | I dati di test sono definiti in §2.1.2 e negli input dei test case; i requisiti d'ambiente sono le precondizioni di §2.1.1 |
 | Organizational test policy, Organizational test practices, Test plan | Non prodotti in questo documento | Fuori dall'ambito della specifica. Per l'estratto di strategia si usa [R5] §4 (§1.1) |
 | Test status report, Test completion report, Test execution log, readiness report, Incident report | Non prodotti in questo documento | Riguardano l'esecuzione e sono trattati nel report di esecuzione. Le anomalie di §5 non sono incident report: segnalano dove il comportamento osservato contraddice la specifica |
@@ -195,7 +196,7 @@ ricavati da [R5] §4 (attività preliminare: test di caratterizzazione):
 | Obiettivo | Fissare il comportamento richiesto del sistema prima delle CR1–CR3, in modo da rilevare ogni regressione introdotta dalle modifiche |
 | Progettazione | Black-box, dai requisiti di §0.10, con una sola tecnica dichiarata per ogni test model ([R2]) |
 | Oracolo | La specifica (REQ-xx). Dove la specifica non dice nulla: comportamento osservato, dichiarato (AS-oss). I difetti sono segnalati (§5), non fissati come attesi, salvo le limitazioni che il gruppo ha deciso di conservare (AS-dec) |
-| Casualità | Il sistema non ha un seed ([R4] rischio R2): i generatori casuali sono fissati dall'esterno (PRE-03). Per gli operatori casuali si verificano proprietà (limiti, conteggi, invarianti) invece di valori esatti |
+| Casualità | Il sistema non ha un seed ([R4] rischio R2): i generatori casuali sono fissati dall'esterno (PRE-02). Per gli operatori casuali si verificano proprietà (limiti, conteggi, invarianti) invece di valori esatti. **Eccezione: TC-27 e TC-76** sono test basati su proprietà, con input generati dalla libreria hypothesis. hypothesis usa un proprio generatore, non fissato da PRE-02: a ogni esecuzione prova esempi diversi (circa 100) e ripropone per primi quelli che in passato hanno fatto fallire il test, conservati nella cartella locale `.hypothesis/`. Non sono resi ripetibili per scelta: la proprietà deve valere per ogni input, quindi su un codice corretto l'esito non cambia e il numero di test resta lo stesso; un fallimento che compare in una sola esecuzione indica un difetto reale, e l'input che lo provoca, riportato da hypothesis, va registrato |
 | Automazione | pytest, con i dati di test di §2.1.2 |
 | Criterio di completamento | Ogni test coverage item del test model è esercitato da almeno un test case |
 | Limite noto | L'oracolo del golden master (TC-101) dipende dall'ordine in cui il codice consuma il generatore casuale: CR1 e CR2 lo cambieranno e il riferimento andrà rigenerato una volta, in modo controllato ([R5] §4) |
@@ -729,7 +730,7 @@ Valgono queste convenzioni:
 | TC-24 | Metriche su una sola categoria | Alta | CI-31, CI-35, CI-39, CI-43 | PRE-base | Serie "aaaa" | Gini = 0; Shannon = 0; Simpson = 1; Imbalance Ratio = 1 | S (REQ-08…REQ-11) |
 | TC-25 | Metriche su una distribuzione uniforme | Alta | CI-32, CI-36, CI-40, CI-44 | PRE-base | Gini su "aabbcc"; Shannon e Simpson su "abcd"; Imbalance Ratio su "aabb" | Gini ≈ 0; Shannon ≈ ln 4 ≈ 1,3863; Simpson ≈ 0,25; Imbalance Ratio ≈ 1 | S (REQ-08…REQ-11); base naturale del logaritmo AS-oss (PA-05) |
 | TC-26 | Metriche su una distribuzione sbilanciata | Alta | CI-33, CI-45 | PRE-base | Serie con 9 "a" e 1 "b" | Gini ≈ 0,4; Imbalance Ratio ≈ 1/9 | S (REQ-08, REQ-11) |
-| TC-27 | Rispettare gli intervalli documentati | Alta | CI-46…CI-49 | PRE-base | Liste generate di 1…50 valori in {a, b, c, d, e} (S = numero di valori distinti) | 0 ≤ Gini < 1; 0 ≤ Shannon ≤ ln S; 1/S ≤ Simpson ≤ 1; 0 < Imbalance Ratio ≤ 1 (tolleranza 10⁻⁹) | S (REQ-08, REQ-10, REQ-11; per Shannon proprietà dell'entropia) |
+| TC-27 | Rispettare gli intervalli documentati | Alta | CI-46…CI-49 | PRE-base | Liste generate di 1…50 valori in {a, b, c, d, e} (S = numero di valori distinti); generate da hypothesis, diverse a ogni esecuzione (§1.1) | 0 ≤ Gini < 1; 0 ≤ Shannon ≤ ln S; 1/S ≤ Simpson ≤ 1; 0 < Imbalance Ratio ≤ 1 (tolleranza 10⁻⁹) | S (REQ-08, REQ-10, REQ-11; per Shannon proprietà dell'entropia) |
 
 CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 
@@ -800,7 +801,7 @@ CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 | TC-73 | Rumore su testo libero | Alta | CI-110 | PRE-base | O5 su DS-03 `frase`, percentuale 20 | Righe modificate tra 1 e 12 | S (REQ-24) |
 | TC-74 | Valore limite: 45 valori distinti | Alta | CI-109 | PRE-base | O5 su una colonna di 90 righe con i valori "val0"…"val44", ciascuno ripetuto 2 volte; percentuale 100 | Modalità categorica: le occorrenze modificate dello stesso valore originale hanno tutte lo stesso valore mutato | S (REQ-24) |
 | TC-75 | Testo di un carattere | Alta | CI-111 | PRE-base | Rumore sul testo "a" (metodo interno `_introduce_noise`) | "a" | AS-oss |
-| TC-76 | Variazione di lunghezza limitata | Alta | CI-112 | PRE-base | Testi generati di 2…30 caratteri in {a…j}, rumore con `_introduce_noise` | \|lunghezza dopo − lunghezza prima\| ≤ 3 | AS-oss (da 1 a 3 operazioni di un carattere, commento del codice) |
+| TC-76 | Variazione di lunghezza limitata | Alta | CI-112 | PRE-base | Testi generati di 2…30 caratteri in {a…j}, generati da hypothesis e diversi a ogni esecuzione (§1.1); rumore con `_introduce_noise` | \|lunghezza dopo − lunghezza prima\| ≤ 3 | AS-oss (da 1 a 3 operazioni di un carattere, commento del codice) |
 | TC-77 | Riepilogo a console | Alta | CI-113 | PRE-base | O2 su DS-01 `age`, percentuale 20 | A console "Modified 2 rows out of 10 total rows" (int(10 · 0,20) = 2) | S (REQ-26) |
 
 #### TM-09 – Export dei risultati
