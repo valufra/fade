@@ -41,16 +41,16 @@ class TestGini:
     def test_distribuzione_uniforme_vale_zero(self):
         assert calculate_gini_inequality(serie("aabbcc")) == pytest.approx(0.0)
 
-    # TC-26, TC-26 – Metriche su una distribuzione sbilanciata
+    # TC-26 – Metriche su una distribuzione sbilanciata
     def test_distribuzione_sbilanciata(self):
         # conteggi ordinati [1, 9]: 2*(1*1 + 2*9) / (2*10) - 3/2 = 0.4
         assert calculate_gini_inequality(serie("a" * 9 + "b")) == pytest.approx(0.4)
 
-    # TC-24, TC-24 – Metriche su una sola categoria
+    # TC-24 – Metriche su una sola categoria
     def test_una_sola_categoria_vale_zero(self):
         assert calculate_gini_inequality(serie("aaaa")) == pytest.approx(0.0)
 
-    # TC-23, TC-23, TC-23, TC-23 – Metriche su una serie vuota
+    # TC-23 – Metriche su una serie vuota
     def test_serie_vuota_vale_zero(self):
         assert calculate_gini_inequality(pd.Series([], dtype=object)) == 0.0
 
@@ -61,11 +61,11 @@ class TestShannon:
         # logaritmo naturale (nat), non in base 2
         assert calculate_shannon_entropy(serie("abcd")) == pytest.approx(math.log(4))
 
-    # TC-24, TC-24 – Metriche su una sola categoria
+    # TC-24 – Metriche su una sola categoria
     def test_una_sola_categoria_vale_zero(self):
         assert calculate_shannon_entropy(serie("aaaa")) == 0.0
 
-    # TC-23, TC-23, TC-23, TC-23 – Metriche su una serie vuota
+    # TC-23 – Metriche su una serie vuota
     def test_serie_vuota_vale_zero(self):
         assert calculate_shannon_entropy(pd.Series([], dtype=object)) == 0.0
 
@@ -75,18 +75,18 @@ class TestSimpson:
     def test_uniforme_su_quattro_categorie(self):
         assert calculate_simpson_index(serie("abcd")) == pytest.approx(0.25)
 
-    # TC-24, TC-24 – Metriche su una sola categoria
+    # TC-24 – Metriche su una sola categoria
     def test_una_sola_categoria_vale_uno(self):
         assert calculate_simpson_index(serie("aaaa")) == pytest.approx(1.0)
 
-    # TC-23, TC-23, TC-23, TC-23 – Metriche su una serie vuota
+    # TC-23 – Metriche su una serie vuota
     def test_serie_vuota_vale_zero(self):
         # Fuori dall'intervallo [1/S, 1] indicato nella docstring: comportamento attuale.
         assert calculate_simpson_index(pd.Series([], dtype=object)) == 0.0
 
 
 class TestImbalanceRatio:
-    # TC-26, TC-26 – Metriche su una distribuzione sbilanciata
+    # TC-26 – Metriche su una distribuzione sbilanciata
     def test_distribuzione_sbilanciata(self):
         assert calculate_imbalance_ratio(serie("a" * 9 + "b")) == pytest.approx(1 / 9)
 
@@ -94,12 +94,12 @@ class TestImbalanceRatio:
     def test_distribuzione_uniforme_vale_uno(self):
         assert calculate_imbalance_ratio(serie("aabb")) == pytest.approx(1.0)
 
-    # TC-24, TC-24 – Metriche su una sola categoria
+    # TC-24 – Metriche su una sola categoria
     def test_una_sola_categoria_vale_uno(self):
         # frequenza minima = frequenza massima
         assert calculate_imbalance_ratio(serie("aaaa")) == pytest.approx(1.0)
 
-    # TC-23, TC-23, TC-23, TC-23 – Metriche su una serie vuota
+    # TC-23 – Metriche su una serie vuota
     def test_serie_vuota_vale_zero(self):
         assert calculate_imbalance_ratio(pd.Series([], dtype=object)) == 0.0
 
