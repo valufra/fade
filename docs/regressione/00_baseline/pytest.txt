@@ -1,0 +1,58 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\ISTA
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, hypothesis-6.170.24, cov-7.1.0
+collected 162 items
+
+tests\golden\test_golden_main.py .x..                                    [  2%]
+tests\sistema\test_main_input.py ...                                     [  4%]
+tests\test_smoke.py ........                                             [  9%]
+tests\unit\test_analysis_helpers.py .....                                [ 12%]
+tests\unit\test_file_utils.py ..                                         [ 13%]
+tests\unit\test_loader.py ...                                            [ 15%]
+tests\unit\test_mutation_operator.py .............................xx..x. [ 37%]
+................                                                         [ 46%]
+tests\unit\test_preprocessor.py .........x................               [ 62%]
+tests\unit\test_result_handlers.py ............                          [ 70%]
+tests\unit\test_run_analysis_rq1.py ...x..x....                          [ 77%]
+tests\unit\test_symptom_calculator.py .................................. [ 98%]
+..x                                                                      [100%]
+
+============================== warnings summary ===============================
+tests/golden/test_golden_main.py: 16 warnings
+tests/sistema/test_main_input.py: 8 warnings
+tests/unit/test_preprocessor.py: 48 warnings
+  C:\ISTA\src\data\preprocessor.py:77: Pandas4Warning: is_categorical_dtype is deprecated and will be removed in a future version. Use isinstance(dtype, pd.CategoricalDtype) instead
+    elif pd.api.types.is_categorical_dtype(df[col]) or df[col].dtype == 'object':
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----- generated xml file: C:\ISTA\docs\regressione\00_baseline\pytest.xml -----
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.3-final-0 _______________
+
+Name                                           Stmts   Miss Branch BrPart  Cover
+--------------------------------------------------------------------------------
+src\analysis\symptom_calculator.py               135      7     42      3    94%
+src\data\loader.py                                11      0      2      0   100%
+src\data\preprocessor.py                         119     38     38      1    69%
+src\main.py                                      143    143     50      0     0%
+src\mutation\mutation_operator.py                175      2     82      5    97%
+src\statistical_analysis\run_analysis_rq1.py      95      1     24      3    97%
+src\utils\analysis_helpers.py                     36     30     10      0    17%
+src\utils\file_utils.py                           38     30     12      0    16%
+src\utils\result_handlers.py                      44     14     18      0    68%
+--------------------------------------------------------------------------------
+TOTAL                                            796    265    278     12    66%
+Coverage JSON written to file docs\regressione\00_baseline\coverage.json
+=========================== short test summary info ===========================
+XFAIL tests/golden/test_golden_main.py::test_dataset_trasformati_esportati - A-10: le cartelle sono scritte in results/ senza la cartella del dataset (correzione prevista dalla CR1)
+XFAIL tests/unit/test_mutation_operator.py::test_incremento_intero_mantiene_il_tipo_ed_entro_il_5_percento_del_range - A-03: la riconversione a intero tronca, lo scostamento arriva a 5
+XFAIL tests/unit/test_mutation_operator.py::test_incremento_su_colonna_non_numerica_viene_rifiutato - A-04: con pandas 3 il controllo del tipo solleva TypeError prima del ValueError previsto
+XFAIL tests/unit/test_mutation_operator.py::test_scala_su_colonna_non_numerica_viene_rifiutata - A-04: con pandas 3 il controllo del tipo solleva TypeError prima del ValueError previsto
+XFAIL tests/unit/test_preprocessor.py::test_testo_classificato_come_categorico - con pandas 3 il dtype del testo è 'str', non 'object'
+XFAIL tests/unit/test_run_analysis_rq1.py::test_ogni_evento_contato_una_sola_volta - A-08: il file per dataset e quello con timestamp sono aggregati entrambi
+XFAIL tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash - senza righe valide main() va in crash
+XFAIL tests/unit/test_symptom_calculator.py::test_positive_label_viene_rispettato - positive_label è ignorato: si usa la media del target
+================ 154 passed, 8 xfailed, 72 warnings in 55.59s =================

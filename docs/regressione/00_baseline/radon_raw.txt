@@ -1,0 +1,120 @@
+﻿src\main.py
+    LOC: 237
+    LLOC: 150
+    SLOC: 161
+    Comments: 42
+    Single comments: 30
+    Multi: 0
+    Blank: 46
+    - Comment Stats
+        (C % L): 18%
+        (C % S): 26%
+        (C + M % L): 18%
+src\analysis\symptom_calculator.py
+    LOC: 277
+    LLOC: 153
+    SLOC: 145
+    Comments: 53
+    Single comments: 50
+    Multi: 29
+    Blank: 53
+    - Comment Stats
+        (C % L): 19%
+        (C % S): 37%
+        (C + M % L): 30%
+src\data\loader.py
+    LOC: 22
+    LLOC: 12
+    SLOC: 11
+    Comments: 0
+    Single comments: 0
+    Multi: 7
+    Blank: 4
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 32%
+src\data\preprocessor.py
+    LOC: 333
+    LLOC: 140
+    SLOC: 144
+    Comments: 26
+    Single comments: 28
+    Multi: 81
+    Blank: 80
+    - Comment Stats
+        (C % L): 8%
+        (C % S): 18%
+        (C + M % L): 32%
+src\mutation\mutation_operator.py
+    LOC: 423
+    LLOC: 189
+    SLOC: 183
+    Comments: 55
+    Single comments: 52
+    Multi: 91
+    Blank: 97
+    - Comment Stats
+        (C % L): 13%
+        (C % S): 30%
+        (C + M % L): 35%
+src\statistical_analysis\run_analysis_rq1.py
+    LOC: 174
+    LLOC: 104
+    SLOC: 113
+    Comments: 25
+    Single comments: 24
+    Multi: 0
+    Blank: 37
+    - Comment Stats
+        (C % L): 14%
+        (C % S): 22%
+        (C + M % L): 14%
+src\utils\analysis_helpers.py
+    LOC: 64
+    LLOC: 41
+    SLOC: 39
+    Comments: 3
+    Single comments: 4
+    Multi: 8
+    Blank: 13
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 8%
+        (C + M % L): 17%
+src\utils\file_utils.py
+    LOC: 57
+    LLOC: 40
+    SLOC: 38
+    Comments: 6
+    Single comments: 8
+    Multi: 0
+    Blank: 11
+    - Comment Stats
+        (C % L): 11%
+        (C % S): 16%
+        (C + M % L): 11%
+src\utils\result_handlers.py
+    LOC: 106
+    LLOC: 52
+    SLOC: 75
+    Comments: 14
+    Single comments: 11
+    Multi: 0
+    Blank: 20
+    - Comment Stats
+        (C % L): 13%
+        (C % S): 19%
+        (C + M % L): 13%
+** Total **
+    LOC: 1693
+    LLOC: 881
+    SLOC: 909
+    Comments: 224
+    Single comments: 207
+    Multi: 216
+    Blank: 361
+    - Comment Stats
+        (C % L): 13%
+        (C % S): 25%
+        (C + M % L): 26%

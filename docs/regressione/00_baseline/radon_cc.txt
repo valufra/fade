@@ -1,0 +1,52 @@
+﻿src\analysis\symptom_calculator.py
+    M 155:4 SymptomCalculator.calculate_symptoms_for_feature - C (14)
+    M 87:4 SymptomCalculator.infer_group_conditions - C (11)
+    C 71:0 SymptomCalculator - B (8)
+    F 8:0 calculate_gini_inequality - A (3)
+    M 76:4 SymptomCalculator.__init__ - A (3)
+    F 37:0 calculate_shannon_entropy - A (2)
+    F 58:0 calculate_imbalance_ratio - A (2)
+    M 146:4 SymptomCalculator._get_groups - A (2)
+    F 47:0 calculate_simpson_index - A (1)
+src\data\loader.py
+    F 4:0 load_dataset - A (3)
+src\data\preprocessor.py
+    M 47:4 DataPreprocessor.identify_feature_types - B (8)
+    M 286:4 DataPreprocessor.apply_temporary_encoding - B (7)
+    M 94:4 DataPreprocessor.drop_ignored_features - B (6)
+    M 125:4 DataPreprocessor.handle_missing_values - A (5)
+    M 171:4 DataPreprocessor.encode_categorical_features - A (5)
+    C 6:0 DataPreprocessor - A (4)
+    M 220:4 DataPreprocessor.fit_transform - A (3)
+    M 36:4 DataPreprocessor._load_config - A (2)
+    M 252:4 DataPreprocessor.clean_data_only - A (2)
+    M 24:4 DataPreprocessor.__init__ - A (1)
+    M 198:4 DataPreprocessor.fit - A (1)
+    M 203:4 DataPreprocessor.transform - A (1)
+    M 320:4 DataPreprocessor.get_preprocessing_summary - A (1)
+src\mutation\mutation_operator.py
+    M 282:4 MutationOperator.add_noise - C (11)
+    M 379:4 MutationOperator._introduce_noise - B (9)
+    M 178:4 MutationOperator.category_flip - B (8)
+    M 237:4 MutationOperator.replace_synonyms - B (8)
+    C 16:0 MutationOperator - B (7)
+    M 129:4 MutationOperator.scale_values - B (7)
+    M 345:4 MutationOperator._synonym_replacement - B (7)
+    M 67:4 MutationOperator.increment_decrement_feature - B (6)
+    M 27:4 MutationOperator._show_comparison - A (3)
+    M 18:4 MutationOperator.__init__ - A (1)
+src\statistical_analysis\run_analysis_rq1.py
+    F 40:0 main - B (10)
+    F 17:0 aggregate_results - A (4)
+src\utils\analysis_helpers.py
+    F 12:0 get_user_defined_conditions - B (8)
+    F 4:0 get_applicable_operators - A (2)
+src\utils\file_utils.py
+    F 13:0 export_transformed_datasets_hierarchical - B (7)
+    F 6:0 create_feature_directory_structure - A (1)
+src\utils\result_handlers.py
+    F 65:0 generate_comprehensive_final_dataset - C (15)
+    F 6:0 export_streamlined_results - C (13)
+
+41 blocks (classes, functions, methods) analyzed.
+Average complexity: B (5.414634146341464)
