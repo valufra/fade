@@ -31,10 +31,11 @@ Engineering and IT Management – insegnamento *Ingegneria del Software – Tecn
 | Versione | Data | Autore | Descrizione |
 |---|---|---|---|
 | 0.1 | 2026-12-04 | Manuel | Prima stesura: test basis, test model, test coverage item, test case, traceability matrix, in un unico documento di Test Specification |
+| 0.2 | 2026-12-05 | Manuel | Decisioni del gruppo sui punti aperti PA-01…PA-07: introdotta la fonte AS-dec e lo stato delle anomalie (aperta / accettata); TM-09 separa i casi pre = 0 con post ≠ 0 e con post = 0 (nuovi CI-145 e TC-109); aggiornati TC-14, TC-44, TC-52, TC-85, TC-101, TC-102 e §5. File rinominato in `02_test_specification.md` |
 
 ### 0.5 Status
 
-**Draft** (v0.1). Contiene punti aperti (§5.2) che richiedono una decisione del gruppo.
+**Draft** (v0.2). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
 
 ### 0.6 Introduction
 
@@ -48,6 +49,9 @@ associa ogni test case al metodo pytest che lo implementa. Le parti del sistema 
 dice nulla sono coperte con risultati attesi presi dal comportamento osservato, dichiarati come
 *another source* (3.2) secondo l'approccio del *characterization testing*. I comportamenti osservati che
 contraddicono la specifica sono segnalati come anomalie (§5) e **non** sono fissati come risultati attesi.
+Fa eccezione un piccolo insieme di **limitazioni accettate**: il gruppo ha deciso di conservarle durante il
+refactoring (§5.2), quindi il loro risultato atteso è il comportamento attuale, dichiarato come *another
+source* (AS-dec) e accompagnato da una possibile soluzione (§5.1).
 
 Il documento è la **test specification** (3.23) del test item. Riunisce la Test Model Specification
 (Parte I, §1) e la Test Case Specification (Parte II, §2), con la traceability matrix (§4).
@@ -105,7 +109,7 @@ convenzioni, e così la catena TM → CI → TC resta tracciabile in un solo doc
 | Characterization testing | Approccio che usa il comportamento osservato del sistema come risultato atteso, per proteggerlo durante le modifiche |
 | REQ-xx | Requisito ricavato dalla test basis (§0.10) |
 | TM-xx, CI-xx, TC-xx | Test model, test coverage item, test case |
-| A-xx | Anomalia: comportamento osservato che contraddice la specifica (§5.1) |
+| A-xx | Anomalia: comportamento osservato che si discosta dalla specifica, aperta o accettata (§5.1) |
 | PA-xx | Punto aperto che richiede una decisione del gruppo (§5.2) |
 | PRE-xx, DS-xx | Precondizione comune (§2.1.1), dato di test (§2.1.2) |
 | xfail | Marcatore pytest: il test è atteso fallire; con `strict=True` un successo inatteso è segnalato |
@@ -164,7 +168,9 @@ requisiti verificabili. Non aggiungono comportamento nuovo.
 | **S** (REQ-xx) | Specifica: il risultato atteso deriva dal requisito indicato |
 | **AS-oss** | *Another source* (3.2): comportamento osservato del sistema attuale, usato dove la test basis non dice nulla (characterization testing) |
 | **AS-rif** | *Another source* (3.2): file di riferimento prodotto dal sistema (golden master) o pubblicato dagli autori |
-| **⚠ A-xx** | Il comportamento osservato contraddice il risultato atteso: anomalia descritta in §5.1 |
+| **AS-dec** | *Another source* (3.2): decisione del gruppo di conservare il comportamento attuale anche dove si discosta dalla specifica (limitazione accettata, §5.1 e §5.2) |
+| **⚠ A-xx** | Il comportamento osservato contraddice il risultato atteso: anomalia aperta, descritta in §5.1 |
+| **A-xx (accettata)** | Il comportamento si discosta dalla specifica ma il gruppo ha deciso di conservarlo: il risultato atteso è il comportamento attuale (AS-dec). Limitazione descritta in §5.1 |
 
 **Priorità** (test model, coverage item, test case), assegnata in base all'impatto delle CR ([R5] §5.1) e
 ai vincoli trasversali ([R5] §3):
@@ -187,7 +193,7 @@ ricavati da [R5] §4 (attività preliminare: test di caratterizzazione):
 |---|---|
 | Obiettivo | Fissare il comportamento richiesto del sistema prima delle CR1–CR3, in modo da rilevare ogni regressione introdotta dalle modifiche |
 | Progettazione | Black-box, dai requisiti di §0.10, con una sola tecnica dichiarata per ogni test model ([R2]) |
-| Oracolo | La specifica (REQ-xx). Dove la specifica non dice nulla: comportamento osservato, dichiarato (AS-oss). I difetti sono segnalati (§5), non fissati come attesi |
+| Oracolo | La specifica (REQ-xx). Dove la specifica non dice nulla: comportamento osservato, dichiarato (AS-oss). I difetti sono segnalati (§5), non fissati come attesi, salvo le limitazioni che il gruppo ha deciso di conservare (AS-dec) |
 | Casualità | Il sistema non ha un seed ([R4] rischio R2): i generatori casuali sono fissati dall'esterno (PRE-03). Per gli operatori casuali si verificano proprietà (limiti, conteggi, invarianti) invece di valori esatti |
 | Automazione | pytest, con i dati di test di §2.1.2 |
 | Criterio di completamento | Ogni test coverage item del test model è esercitato da almeno un test case |
@@ -374,7 +380,7 @@ mutazione per categoria (O5, modalità categorica); riepilogo a console.
 
 | Condizione | Classe |
 |---|---|
-| Coppia (pre, post) di un sintomo | X1 entrambi numerici con pre ≠ 0 · X2 entrambi `None` · X3 solo pre presente · X4 pre = 0 (valore limite) |
+| Coppia (pre, post) di un sintomo | X1 entrambi numerici con pre ≠ 0 · X2 entrambi `None` · X3 solo pre presente · X4 pre = 0 e post ≠ 0 (valore limite) · X5 pre = 0 e post = 0 (valore limite) |
 | Lista dei risultati | L1 con almeno un valore esportabile · L2 vuota · L3 con soli valori `None` |
 | Cartella `results/` | Y1 esistente · Y2 mancante |
 | Proprietà dell'uscita | schema delle colonne; nome del file; metadati copiati; `is_sensitive` |
@@ -629,7 +635,8 @@ Ogni coverage item è un frame di test della category partition (le scelte non i
 | CI-118 | Colonna `is_sensitive` | Alta | TM-09, proprietà |
 | CI-119 | Coppia `None` | Alta | TM-09, X2 |
 | CI-120 | Sintomo con solo il valore pre | Alta | TM-09, X3 |
-| CI-121 | Valore pre = 0 | Alta | TM-09, X4 |
+| CI-121 | Valore pre = 0, valore post ≠ 0 | Alta | TM-09, X4 |
+| CI-145 | Valori pre e post entrambi 0 | Alta | TM-09, X5 |
 | CI-122 | Lista vuota | Alta | TM-09, L2 |
 | CI-123 | Lista con soli valori `None` | Alta | TM-09, L3 |
 | CI-124 | Cartella `results/` mancante | Alta | TM-09, Y2 |
@@ -703,7 +710,7 @@ Valgono queste convenzioni:
 | TC-11 | Trattare `?` come mancante | Media | CI-19 | PRE-base | `handle_missing_values` su {a: [x, ?, y], b: [1, 2, 3]} | `b` = [1, 3] | S (REQ-04) |
 | TC-12 | Eliminare le righe con NaN o `None` | Media | CI-20 | PRE-base | `handle_missing_values` su {a: [1,0; NaN; 3,0], b: [x, y, None]} | `a` = [1,0] | S (REQ-04) |
 | TC-13 | Contare i valori mancanti gestiti | Media | CI-21 | PRE-base | `handle_missing_values` su 3 righe: (1,0; NaN; NaN), (NaN; y; z), (5,0; k; w) | `missing_handled` = 3 (celle, non righe) | AS-oss |
-| TC-14 | Pulire una colonna numerica che contiene `?` | Media | CI-22 | PRE-base | `handle_missing_values` su {n: ["1", "?", "3"]} (come la legge `read_csv`) | Restano le righe con 1 e 3. Tipo della colonna: vedi A-06 | S (REQ-04); ⚠ A-06 |
+| TC-14 | Pulire una colonna numerica che contiene `?` | Media | CI-22 | PRE-base | `handle_missing_values` su {n: ["1", "?", "3"]} (come la legge `read_csv`) | Restano le righe con 1 e 3; la colonna resta testuale (valori "1" e "3") | S (REQ-04) per le righe; tipo della colonna AS-dec (PA-03); A-06 (accettata) |
 | TC-15 | Lasciare invariato un dataset senza mancanti | Media | CI-18 | PRE-base | `handle_missing_values(DS-01)` | Risultato uguale a DS-01 ma oggetto diverso; `missing_handled` = 0 | S (REQ-04); copia AS-oss |
 | TC-16 | Non modificare l'input | Media | CI-26 | PRE-base | `handle_missing_values` su {a: [x, ?]} | L'input contiene ancora [x, ?] | AS-oss |
 | TC-17 | Segnalare un dataset fatto solo di righe incomplete | Media | CI-23 | PRE-base | `handle_missing_values` su {a: [NaN, "?"]} | Eccezione `ValueError` | S (REQ-05) |
@@ -750,7 +757,7 @@ CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 | TC-41 | Sintomi di una feature numerica | Alta | CI-63 | PRE-base | DS-01, target `income`, feature `age` | Gini ≈ 0 (ogni valore compare una volta); Kurtosis ≈ curtosi di Pearson corretta per il bias (`scipy.stats.kurtosis`, `fisher=False`, `bias=False`); Skewness ≈ asimmetria corretta (`scipy.stats.skew`, `bias=False`); Kendall Tau ≈ `scipy.stats.kendalltau(age, income)` | S (REQ-12, REQ-14) per la presenza dei valori; varianti degli stimatori AS-oss (PA-05) |
 | TC-42 | Sintomi senza gruppi inferibili | Alta | CI-64 | PRE-base | `g` = [a, a, b, b], `y` = [1, 1, 1, 1]; feature `g` | I 5 sintomi di gruppo valgono `None`; Kurtosis, Skewness, Kendall Tau = `None` | S (REQ-16, REQ-12, REQ-14) |
 | TC-43 | Mutual Information con target numerico | Alta | CI-65 | PRE-base | `x` = 0,0…29,0, `y` = 0…29 (30 valori distinti); feature `x` | Nessuna eccezione; 13 chiavi; Mutual Information finita e ≥ 0 | S (REQ-13) |
-| TC-44 | Sbilanciamento con tasso positivo globale nullo | Alta | CI-66 | PRE-base | `x` = 0…29, `y` = 0 su tutte le righe; feature `x` | DSP = 0; UPP = 0; PPP = 0; Unprivileged e Privileged Group Unbalance **non definiti** (rapporto 0/0): non devono valere 0 | S (REQ-17); ⚠ A-07 |
+| TC-44 | Sbilanciamento con tasso positivo globale nullo | Alta | CI-66 | PRE-base | `x` = 0…29, `y` = 0 su tutte le righe; feature `x` | DSP = 0; UPP = 0; PPP = 0; Unprivileged e Privileged Group Unbalance = 0 (il rapporto 0/0 non è definito: il sistema restituisce 0) | S (REQ-17) per DSP, UPP e PPP; indici di sbilanciamento AS-dec (PA-01); A-07 (accettata) |
 | TC-45 | Rispettare l'etichetta positiva | Alta | CI-67 | PRE-base | `g` = [a, a, b, b], `y` = [2, 2, 1, 2], `positive_label` = 2; feature `g` | UPP = P(y = 2 \| g = b) ≈ 0,5 | S (REQ-18); ⚠ A-01 |
 | TC-46 | Mutual Information ripetibile | Alta | CI-68 | PRE-base | `x` = 40 valori equispaziati in [0, 1], `y` = 20 volte 0 poi 20 volte 1; `numpy.random.seed(0)` prima di ciascuno di due calcoli | I due valori di Mutual Information sono identici e ≥ 0 | AS-oss (prerequisito della strategia, §1.1) |
 | TC-47 | Rifiutare un input che non è un DataFrame | Alta | CI-69 | PRE-base | `SymptomCalculator([[1, 0]], "income")` | Eccezione `TypeError` | AS-oss |
@@ -763,7 +770,7 @@ CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 |---|---|---|---|---|---|---|---|
 | TC-50 | Operatori per una colonna numerica | Alta | CI-72 | PRE-base | DS-01, colonna `age` | [increment_decrement_feature, scale_values] | S (REQ-19) |
 | TC-51 | Operatori per una colonna testuale | Alta | CI-73 | PRE-base | DS-01, colonna `sex` | [category_flip, replace_synonyms, add_noise] | S (REQ-19) |
-| TC-52 | Operatori per una colonna booleana | Alta | CI-74 | PRE-base | Colonna `b` = [True, False, True] | Una lista di operatori che `MutationOperator` applica alla colonna senza eccezioni | S (REQ-19: operatori *applicabili*); ⚠ A-05 |
+| TC-52 | Operatori per una colonna booleana | Alta | CI-74 | PRE-base | Colonna `b` = [True, False, True] | [increment_decrement_feature, scale_values]; applicati alla colonna, entrambi la rifiutano con `ValueError`, quindi la colonna non viene mutata | AS-dec (PA-02); A-05 (accettata) |
 
 #### TM-08 – Operatori di mutazione
 
@@ -808,7 +815,8 @@ Cartella dei risultati reindirizzata in una cartella temporanea (PRE-03) e nome 
 | TC-82 | Valore di `is_sensitive` | Alta | CI-118 | PRE-base | Come TC-78 | `is_sensitive` = False su ogni riga | AS-oss ([R4] §3.5) |
 | TC-83 | Saltare i sintomi `None` | Alta | CI-119 | PRE-base | DS-08 con Gini Index 0,1 → 0,2 e Kurtosis `None` → `None` | Una sola riga: Gini Index | S (REQ-28) |
 | TC-84 | Saltare un sintomo senza valore post | Alta | CI-120 | PRE-base | DS-08 con Gini Index 0,1 → 0,2 e solo `pre_Skewness` = 1,0 | Una sola riga: Gini Index | AS-oss |
-| TC-85 | Variazione percentuale con valore iniziale nullo | Alta | CI-121 | PRE-base | DS-08 con Gini Index 0,0 → 0,5 | `symptom_difference` ≈ 0,5; `symptom_percent_change` **non finito** (divisione per zero), quindi escluso dal CFS come previsto dalla pulizia di `run_analysis_rq1` | S (definizione della variazione percentuale; REQ-34); ⚠ A-02 |
+| TC-85 | Variazione percentuale con valore iniziale nullo | Alta | CI-121 | PRE-base | DS-08 con Gini Index 0,0 → 0,5 | `symptom_difference` ≈ 0,5; `symptom_percent_change` = 0 (l'evento entra nel CFS come "nessuna variazione") | S (REQ-27) per la differenza; variazione percentuale AS-dec (PA-01); A-02 (accettata) |
+| TC-109 | Variazione percentuale con valori iniziale e finale nulli | Alta | CI-145 | PRE-base | DS-08 con Gini Index 0,0 → 0,0 | `symptom_difference` = 0; `symptom_abs_difference` = 0; `symptom_percent_change` = 0 | S (REQ-27) per le differenze; variazione percentuale AS-dec (PA-01); A-02 (accettata) |
 | TC-86 | Lista dei risultati vuota | Alta | CI-122 | PRE-base | Lista vuota | Valore restituito `None`; a console "No results to export"; nessun file creato | AS-oss |
 | TC-87 | Lista con soli sintomi `None` | Alta | CI-123 | PRE-base | DS-08 con solo Kurtosis `None` → `None` | Valore restituito `None`; nessun file creato | S (REQ-28); assenza del file AS-oss |
 | TC-88 | Cartella dei risultati mancante | Alta | CI-124 | PRE-base; cartella `results/` assente | Come TC-78 | Eccezione `OSError` | AS-oss |
@@ -844,8 +852,8 @@ risposte a `input()` simulate nell'ordine indicato.
 
 | ID | Obiettivo | Pr. | CI | Precondizioni | Input | Risultato atteso | Fonte |
 |---|---|---|---|---|---|---|---|
-| TC-101 | Riprodurre i risultati di riferimento | Alta | CI-137 | PRE-base, PRE-06 | DS-04 come `data/adult.csv`; risposte: "adult.csv", "income", "1" | Un solo file `results_adult_*.csv`, uguale a DS-07 (tolleranza relativa 10⁻⁹, assoluta 10⁻¹²) | AS-rif. ⚠ Il riferimento contiene A-02: 2 righe (race, category_flip, Unprivileged Positive Probability e Unprivileged Group Unbalance) con pre = 0 e variazione percentuale 0 |
-| TC-102 | Esportare i dataset trasformati | Alta | CI-138 | PRE-base | Come TC-101 | Una cartella per ciascuna feature mutata: age, education, hours.per.week, race, sex, workclass (fnlwgt ed education.num escluse dalla configurazione, income è il target); in tutto 16 file `transformed_adult_<feature>_<operatore>.csv` (2 feature numeriche × 2 operatori + 4 categoriche × 3); cartelle in `results/adult/feature_<feature>_<timestamp>/` | S (REQ-03, REQ-19, REQ-29, REQ-30); ⚠ A-10 |
+| TC-101 | Riprodurre i risultati di riferimento | Alta | CI-137 | PRE-base, PRE-06 | DS-04 come `data/adult.csv`; risposte: "adult.csv", "income", "1" | Un solo file `results_adult_*.csv`, uguale a DS-07 (tolleranza relativa 10⁻⁹, assoluta 10⁻¹²) | AS-rif. Il riferimento contiene la limitazione A-02 (accettata): 2 righe con pre = 0, post ≠ 0 e variazione percentuale 0 (race, category_flip, Unprivileged Positive Probability e Unprivileged Group Unbalance) e 62 righe con pre = post = 0. Se A-02 venisse corretta, il riferimento andrebbe rigenerato |
+| TC-102 | Esportare i dataset trasformati | Alta | CI-138 | PRE-base | Come TC-101 | Una cartella per ciascuna feature mutata: age, education, hours.per.week, race, sex, workclass (fnlwgt ed education.num escluse dalla configurazione, income è il target); in tutto 16 file `transformed_adult_<feature>_<operatore>.csv` (2 feature numeriche × 2 operatori + 4 categoriche × 3); cartelle in `results/adult/feature_<feature>_<timestamp>/` | S (REQ-03, REQ-19, REQ-29, REQ-30); ⚠ A-10 (correzione prevista dalla CR1, PA-04) |
 | TC-103 | Applicare tutti gli operatori e completare | Alta | CI-139 | PRE-base | Come TC-101 | A console nessun "Error applying" e presente "FRAMEWORK EXECUTION COMPLETED SUCCESSFULLY" | S (REQ-30); testo del messaggio AS-oss |
 | TC-104 | Report delle variazioni a console | Alta | CI-140 | PRE-base | Come TC-101 | Per ogni riga di variazione nel formato `- <sintomo>: <pre> -> <post> (Δ<delta>)`, con valori stampati arrotondati a 3 decimali: \|delta\| ≥ 0,010; la riga "SIGNIFICANT CHANGE" segue ogni riga con \|delta\| ≥ 0,101 e nessuna riga con \|delta\| ≤ 0,099 (con \|delta\| stampato = 0,100 l'arrotondamento non permette di decidere) | S (REQ-31) |
 | TC-105 | File inesistente | Alta | CI-141 | PRE-base | Risposta "non_esiste.csv" | A console "Error loading dataset"; il programma termina con codice 1; nessun file in `results/` | AS-oss |
@@ -893,14 +901,14 @@ comuni sono le precondizioni di §2.1.1.
 | REQ-24 | TM-08 | TC-55, TC-56, TC-57, TC-72…TC-76 |
 | REQ-25 | TM-08 | TC-53, TC-54 |
 | REQ-26 | TM-08 | TC-77 |
-| REQ-27 | TM-09, TM-12 | TC-78…TC-82, TC-84, TC-85, TC-86, TC-88, TC-101 |
+| REQ-27 | TM-09, TM-12 | TC-78…TC-82, TC-84, TC-85, TC-86, TC-88, TC-101, TC-109 |
 | REQ-28 | TM-09 | TC-83, TC-87 |
 | REQ-29 | TM-10, TM-12 | TC-89, TC-90, TC-102 |
 | REQ-30 | TM-12 | TC-101, TC-102, TC-103, TC-105, TC-106 |
 | REQ-31 | TM-12 | TC-104 |
 | REQ-32 | TM-12 | TC-107 |
 | REQ-33 | TM-11, TM-12 | TC-91…TC-96, TC-108 |
-| REQ-34 | TM-09, TM-11, TM-12 | TC-85, TC-97, TC-98, TC-99, TC-108 |
+| REQ-34 | TM-09, TM-11, TM-12 | TC-85, TC-97, TC-98, TC-99, TC-108, TC-109 |
 | REQ-35 | TM-11, TM-12 | TC-95, TC-100, TC-108 |
 
 ### 4.2 Test case → coverage item → metodo di test
@@ -1018,37 +1026,55 @@ parentesi quadre. "—" indica un test case progettato per il quale non esiste a
 | TC-106 | TM-12 | CI-142 | REQ-30 | — |
 | TC-107 | TM-12 | CI-143 | REQ-32 | — |
 | TC-108 | TM-12 | CI-144 | REQ-33, REQ-34, REQ-35 | `unit/test_run_analysis_rq1.py::test_riproduce_i_risultati_committati` |
+| TC-109 | TM-09 | CI-145 | REQ-27, REQ-34 | — |
 
 ---
 
 ## 5. Anomalie e punti aperti
 
-### 5.1 Anomalie (⚠)
+### 5.1 Anomalie
 
-Comportamenti del sistema attuale che contraddicono il risultato atteso di un test case. Non sono fissati
-come attesi: il test case riporta il comportamento richiesto.
+Comportamenti del sistema attuale che si discostano dalla specifica. Gli identificatori A-xx sono stabili;
+le anomalie sono divise in due gruppi in base alla decisione del gruppo (§5.2).
+
+#### 5.1.1 Anomalie aperte (⚠)
+
+Non sono fissate come risultati attesi: il test case riporta il comportamento richiesto.
 
 | ID | Test case | Risultato atteso (specifica) | Comportamento osservato | Rif. |
 |---|---|---|---|---|
 | A-01 | TC-45 | I tassi positivi usano l'etichetta `positive_label` | `positive_label` è ignorato: il tasso è la media della colonna target, che vale solo per un target 0/1 | [R4] §3.4, rischio R3 |
-| A-02 | TC-85, TC-101 | Con valore iniziale 0 la variazione percentuale non è definita (non finita) | Vale 0: l'evento entra nel CFS come "nessuna variazione". Il riferimento del golden master contiene 2 righe di questo tipo | [R4] §3.5; PA-01 |
 | A-03 | TC-59 | Su una colonna intera lo scostamento resta entro ±5% del range | Il valore modificato è riconvertito a intero per troncamento: lo scostamento può superare il 5% del range fino a 1 unità | [R4] §3.3 |
 | A-04 | TC-60, TC-63 | Una colonna non numerica è rifiutata con `ValueError`, come dichiarato nel codice | Con pandas ≥ 3 il controllo del tipo solleva `TypeError` prima del controllo previsto | – |
-| A-05 | TC-52 | A una colonna booleana sono associati operatori applicabili | Sono associati i 2 operatori numerici, che poi la rifiutano: `main.py` cattura l'errore e la colonna non viene mai mutata | PA-02 |
-| A-06 | TC-14 | (Da decidere) Una colonna numerica con `?` è trattata come numerica dopo la pulizia | La colonna resta testuale: a valle riceve gli operatori categorici e i sintomi delle feature categoriche | PA-03 |
-| A-07 | TC-44 | Con tasso positivo globale 0 gli indici di sbilanciamento non sono definiti | Valgono 0 | PA-01 |
 | A-08 | TC-95 | Ogni evento di mutazione è contato una volta | Dopo una nuova esecuzione di `main.py` sono aggregati sia il file per dataset sia quello con timestamp: gli eventi sono contati due volte | [R4] rischio R5 |
 | A-09 | TC-97 | L'analisi termina in modo controllato anche senza righe valide | `KeyError` non gestito | [R4] rischio R12 |
-| A-10 | TC-102 | Dataset trasformati in `results/{dataset}/feature_{feature}_{timestamp}/` | Sono scritti in `results/feature_{feature}_{timestamp}/`, senza la cartella del dataset | [R4] rischio R4; PA-04 |
+| A-10 | TC-102 | Dataset trasformati in `results/{dataset}/feature_{feature}_{timestamp}/` | Sono scritti in `results/feature_{feature}_{timestamp}/`, senza la cartella del dataset. La correzione è prevista dalla CR1 (PA-04) | [R4] rischio R4; [R5] CR1 §4; PA-04 |
 | A-11 | TC-106 | (Nessun requisito) | Con un target inesistente il programma termina con un'eccezione non gestita, mentre un file inesistente (TC-105) produce un messaggio: gestione degli errori incoerente | – |
+
+#### 5.1.2 Limitazioni accettate
+
+Il gruppo ha deciso di conservare questi comportamenti durante il refactoring (§5.2): il risultato atteso
+dei test case è il comportamento attuale (AS-dec). Per ciascuna limitazione è indicata una possibile
+soluzione, che richiederebbe una correzione approvata a parte, in un commit separato dal refactoring
+([R5] CR1 §4).
+
+| ID | Test case | Specifica | Comportamento conservato | Possibile soluzione | Decisione |
+|---|---|---|---|---|---|
+| A-02 | TC-85, TC-109, TC-101 | Con valore iniziale 0 la variazione percentuale non è definita | Vale 0, sia con post ≠ 0 sia con post = 0: l'evento entra nel CFS come "nessuna variazione". Nei risultati pubblicati (D2) le righe con pre = 0 e post ≠ 0 sono 53 (adult 6, bank 0, compas 21, diabetic 26) e quelle con pre = post = 0 sono 886; nel riferimento del golden master sono 2 e 62 | NaN quando pre = 0 e post ≠ 0, 0 quando pre = post = 0; in `run_analysis_rq1` scartare i NaN solo per il CFS e non per il test di Wilcoxon. Cambierebbe i risultati di D2: il riferimento del golden master andrebbe rigenerato | PA-01; [R5] CR1 §4 (compatibilità con D2) |
+| A-05 | TC-52 | A una colonna booleana sono associati operatori applicabili (REQ-19) | Sono associati i 2 operatori numerici, che la rifiutano con `ValueError`; `main.py` cattura l'errore e la colonna non viene mai mutata, senza un avviso esplicito | In `get_applicable_operators` riconoscere le colonne booleane prima del controllo numerico e associare loro `category_flip`, l'unico operatore categorico che ha effetto su un valore binario (`add_noise` e `replace_synonyms` la lasciano invariata). Nessun impatto su D2: i 4 dataset non hanno colonne booleane | PA-02 |
+| A-06 | TC-14 | Il `?` è un valore mancante (REQ-04): dopo la sua rimozione una colonna di soli numeri è trattata come numerica | La colonna resta testuale: a valle riceve gli operatori categorici e i sintomi delle feature categoriche, senza un avviso esplicito | Dopo la pulizia riconvertire in numeri le colonne che contengono solo valori numerici, oppure leggere il CSV indicando `?` come valore mancante. Nessun impatto su D2: nei 4 dataset il `?` compare solo in colonne testuali (adult: `workclass`, `occupation`, `native.country`; diabetic: `race`) | PA-03 |
+| A-07 | TC-44 | Con tasso positivo globale 0 gli indici di sbilanciamento non sono definiti (rapporto 0/0) | Valgono 0 | NaN, come per A-02. Nessun impatto su D2: in tutti e 4 i dataset il target ha esempi positivi | PA-01 |
 
 ### 5.2 Punti aperti
 
-| ID | Decisione richiesta al gruppo | Test case interessati |
-|---|---|---|
-| PA-01 | Come rappresentare i valori non definiti (variazione percentuale con pre = 0, sbilanciamento con tasso globale 0): NaN o ±∞. La scelta deve restare compatibile con la pulizia di `run_analysis_rq1`, che scarta NaN e ±∞ | TC-44, TC-85, TC-101 |
-| PA-02 | Quali operatori applicare alle feature booleane (categorici, numerici adattati, nessuno) | TC-52 |
-| PA-03 | Se una colonna numerica che conteneva `?` debba tornare numerica dopo la pulizia | TC-14 |
-| PA-04 | Se correggere il codice o il README sul percorso dei dataset trasformati | TC-102 |
-| PA-05 | Se promuovere a requisiti le scelte non documentate nel README (logaritmo naturale per Shannon; curtosi di Pearson e asimmetria corrette per il bias; scelta della prima categoria tra pari merito) o lasciarle come comportamento osservato | TC-25, TC-29, TC-30, TC-36, TC-41 |
-| PA-06 | Aggiornare [R3] *Architecture*, che cita un one-hot encoding non più applicato (REQ-06) | TC-20 |
+Tutti i punti aperti della v0.1 sono stati decisi dal gruppo il 2026-12-05.
+
+| ID | Questione | Decisione | Test case interessati |
+|---|---|---|---|
+| PA-01 | Come rappresentare i valori non definiti (variazione percentuale con pre = 0, sbilanciamento con tasso globale 0) | Si conserva il comportamento attuale (0), per compatibilità con i risultati pubblicati D2, come propone [R5] CR1 §4. A-02 e A-07 diventano limitazioni accettate (§5.1.2). TM-09 separa i casi pre = 0 con post ≠ 0 (CI-121) e con post = 0 (CI-145) | TC-44, TC-85, TC-101, TC-109 |
+| PA-02 | Quali operatori applicare alle feature booleane | Si conserva il comportamento attuale; A-05 diventa una limitazione accettata, con la possibile soluzione in §5.1.2 | TC-52 |
+| PA-03 | Se una colonna numerica che conteneva `?` debba tornare numerica dopo la pulizia | Si conserva il comportamento attuale; A-06 diventa una limitazione accettata, con la possibile soluzione in §5.1.2 | TC-14 |
+| PA-04 | Se correggere il codice o il README sul percorso dei dataset trasformati | Si corregge il codice, come propone [R5] CR1 §4: la modifica riguarda solo l'organizzazione dei file, non il contenuto dei risultati. A-10 resta aperta finché la correzione non è implementata. Da scegliere in quella occasione il formato della cartella: con timestamp (`results/{dataset}/feature_{feature}_{timestamp}/`, [R3] *Outputs* 2) o senza (`results/{dataset}/feature_{feature}/`, [R3] *Results Structure* e cartella `results/` versionata) | TC-102 |
+| PA-05 | Se promuovere a requisiti le scelte non documentate nel README (logaritmo naturale per Shannon; curtosi di Pearson e asimmetria corrette per il bias; scelta della prima categoria tra pari merito) | Restano comportamento osservato (AS-oss). Sono scelte da conservare nel refactoring, perché determinano i valori dei risultati pubblicati D2 | TC-25, TC-29, TC-30, TC-36, TC-41 |
+| PA-06 | Aggiornare [R3] *Architecture*, che cita un one-hot encoding non più applicato (REQ-06) | Nessuna modifica al documento: la CR1 rimuove il codice morto del one-hot encoding e aggiorna la sezione *Architecture* del README ([R5] CR1 §3.2) | TC-20 |
+| PA-07 | [R3] *Statistical Analysis* (Part B) cita tre varianti del CFS (`CFS_Mean`, `CFS_Median`, `Max_Symptom_Change`), ma `fade_analysis.csv` esporta solo `CFS_Score`, cioè la media; mediana e massimo sono calcolati e non usati | Non è un'anomalia: il README dice che le varianti sono calcolate, non esportate. La descrizione va chiarita nell'aggiornamento del README previsto dalla CR1; il calcolo non usato può essere rimosso dal refactoring | TC-98 |
