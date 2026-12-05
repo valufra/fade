@@ -15,7 +15,7 @@
 
 ### 0.2 Issuing organization
 
-Gruppo di progetto ISTA: Gennaro, Manuel, Claudio.
+Gruppo di progetto ISTA: Gennaro Francesco Coppola, Manuel Giordano, Claudio Giuseppe Palma.
 Università degli Studi di Salerno – Corso di Laurea Magistrale in Informatica, curriculum Software
 Engineering and IT Management – insegnamento *Ingegneria del Software – Tecniche Avanzate* (ISTA).
 
@@ -28,16 +28,17 @@ Engineering and IT Management – insegnamento *Ingegneria del Software – Tecn
 
 ### 0.4 Change history
 
-| Versione | Data | Autore | Descrizione |
-|---|---|---|---|
-| 0.1 | 2026-12-04 | Manuel | Prima stesura: test basis, test model, test coverage item, test case, traceability matrix, in un unico documento di Test Specification |
-| 0.2 | 2026-12-05 | Manuel | Decisioni del gruppo sui punti aperti PA-01…PA-07: introdotta la fonte AS-dec e lo stato delle anomalie (aperta / accettata); TM-09 separa i casi pre = 0 con post ≠ 0 e con post = 0 (nuovi CI-145 e TC-109); aggiornati TC-14, TC-44, TC-52, TC-85, TC-101, TC-102 e §5. File rinominato in `02_test_specification.md` |
-| 0.3 | 2026-12-05 | Manuel | Traceability matrix (§4.2) completata: ogni test case ha almeno un metodo pytest; i test case con anomalia aperta sono implementati con `xfail(strict=True)`. TC-59: percentuale portata da 20 a 50 (sempre classe P1), perché con il 20% l'anomalia A-03 non è osservabile |
-| 0.4 | 2026-12-05 | Manuel | Strategia comune (§1.1): dichiarata l'eccezione alla ripetibilità per TC-27 e TC-76 (input generati da hypothesis), richiamata anche in TC-27, TC-76 e nel tailored conformance; corretto il rimando alla precondizione sui generatori casuali (PRE-02, non PRE-03) |
+| Versione | Data | Autore          | Descrizione |
+|---|---|-----------------|---|
+| 0.1 | 2026-12-04 | Manuel Giordano | Prima stesura: test basis, test model, test coverage item, test case, traceability matrix, in un unico documento di Test Specification |
+| 0.2 | 2026-12-05 | Manuel Giordano | Decisioni del gruppo sui punti aperti PA-01…PA-07: introdotta la fonte AS-dec e lo stato delle anomalie (aperta / accettata); TM-09 separa i casi pre = 0 con post ≠ 0 e con post = 0 (nuovi CI-145 e TC-109); aggiornati TC-14, TC-44, TC-52, TC-85, TC-101, TC-102 e §5. File rinominato in `02_test_specification.md` |
+| 0.3 | 2026-12-05 | Manuel Giordano | Traceability matrix (§4.2) completata: ogni test case ha almeno un metodo pytest; i test case con anomalia aperta sono implementati con `xfail(strict=True)`. TC-59: percentuale portata da 20 a 50 (sempre classe P1), perché con il 20% l'anomalia A-03 non è osservabile |
+| 0.4 | 2026-12-05 | Manuel Giordano | Strategia comune (§1.1): dichiarata l'eccezione alla ripetibilità per TC-27 e TC-76 (input generati da hypothesis), richiamata anche in TC-27, TC-76 e nel tailored conformance; corretto il rimando alla precondizione sui generatori casuali (PRE-02, non PRE-03) |
+| 0.5 | 2026-12-05 | Manuel Giordano | Test item (§0.7) e [R3] identificati con il commit `33a9dd3`, l'unico che ha modificato `src/` e `README.md`, invece di `b20a155`, che era solo l'ultimo commit al momento della prima stesura |
 
 ### 0.5 Status
 
-**Draft** (v0.4). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
+**Draft** (v0.5). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
 
 ### 0.6 Introduction
 
@@ -62,7 +63,7 @@ Il documento è la **test specification** (3.23) del test item. Riunisce la Test
 
 | Aspetto | Contenuto |
 |---|---|
-| Test item | FADE, branch `Management`, commit `b20a155`. Il codice di `src/` è invariato dal commit iniziale `33a9dd3` |
+| Test item | FADE, codice di `src/` al commit iniziale `33a9dd3`. Sul branch `Management` il codice non è stato modificato: i commit successivi aggiungono solo documentazione, la suite di test e gli script di supporto |
 | Livelli di test | **Unità**: moduli `loader`, `preprocessor`, `symptom_calculator`, `mutation_operator`, `analysis_helpers`, `file_utils`, `result_handlers`, `run_analysis_rq1` (componenti C2, C3, C5–C10 di [R4]). **Sistema**: i due programmi, `src/main.py` (C1) e `src/statistical_analysis/run_analysis_rq1.py` (C10), eseguiti per intero, più la verifica di installazione (importabilità dei moduli) |
 | Livello non coperto | Integrazione: non è oggetto di questo documento |
 | Funzionalità escluse | Codice non raggiungibile dagli entry point ([R4] §2.2, rischio R8): one-hot encoding e metodi `fit`/`transform`/`fit_transform`/`apply_temporary_encoding`/`get_preprocessing_summary` di `DataPreprocessor`; `get_user_defined_conditions`; `generate_comprehensive_final_dataset`; `export_transformed_datasets_hierarchical`. `DataPreprocessor.identify_feature_types`: viene eseguito, ma il suo risultato non è usato da nessun componente ([R4] §3.2), quindi non ha effetti osservabili. Il parametro `percentage` di `category_flip`: non fa parte dell'interfaccia documentata ([R6], docstring) e `main.py` non lo usa. La cartella `results/dataset-RQ2/`: nessun codice la produce ([R4] rischio R11). Prestazioni e consumo di memoria |
@@ -91,7 +92,7 @@ convenzioni, e così la catena TM → CI → TC resta tracciabile in un solo doc
 |---|---|
 | [R1] | ISO/IEC/IEEE 29119-3:2021, *Software and systems engineering – Software testing – Part 3: Test documentation* |
 | [R2] | ISO/IEC/IEEE 29119-4:2021, *Software and systems engineering – Software testing – Part 4: Test techniques* (nomi delle tecniche) |
-| [R3] | `README.md` del progetto FADE (commit `b20a155`) |
+| [R3] | `README.md` del progetto FADE (commit `33a9dd3`, invariato sul branch `Management`) |
 | [R4] | `docs/01_reverse_engineering.md` – architettura, comportamento, rischi R1–R12 |
 | [R5] | `docs/change-requests/00_panoramica.md` e CR1–CR3 |
 | [R6] | Codice sorgente `src/` (docstring e commenti) e `src/config/dataset_config.json` |

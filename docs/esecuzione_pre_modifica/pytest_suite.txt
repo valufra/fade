@@ -1,0 +1,209 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- C:\ISTA\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\ISTA
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, hypothesis-6.170.24, cov-7.1.0
+collecting ... collected 162 items
+
+tests/golden/test_golden_main.py::test_risultati_uguali_al_riferimento PASSED [  0%]
+tests/golden/test_golden_main.py::test_dataset_trasformati_esportati XFAIL [  1%]
+tests/golden/test_golden_main.py::test_report_delle_variazioni_a_console PASSED [  1%]
+tests/golden/test_golden_main.py::test_nessun_operatore_fallisce PASSED  [  2%]
+tests/sistema/test_main_input.py::test_file_inesistente PASSED           [  3%]
+tests/sistema/test_main_input.py::test_target_inesistente PASSED         [  3%]
+tests/sistema/test_main_input.py::test_etichetta_positiva_non_valida_usa_il_default PASSED [  4%]
+tests/test_smoke.py::test_modulo_importabile[data.loader] PASSED         [  4%]
+tests/test_smoke.py::test_modulo_importabile[data.preprocessor] PASSED   [  5%]
+tests/test_smoke.py::test_modulo_importabile[analysis.symptom_calculator] PASSED [  6%]
+tests/test_smoke.py::test_modulo_importabile[mutation.mutation_operator] PASSED [  6%]
+tests/test_smoke.py::test_modulo_importabile[utils.analysis_helpers] PASSED [  7%]
+tests/test_smoke.py::test_modulo_importabile[utils.file_utils] PASSED    [  8%]
+tests/test_smoke.py::test_modulo_importabile[utils.result_handlers] PASSED [  8%]
+tests/test_smoke.py::test_modulo_importabile[statistical_analysis.run_analysis_rq1] PASSED [  9%]
+tests/unit/test_analysis_helpers.py::test_colonna_numerica_riceve_gli_operatori_numerici PASSED [  9%]
+tests/unit/test_analysis_helpers.py::test_colonna_di_testo_riceve_gli_operatori_testuali PASSED [ 10%]
+tests/unit/test_analysis_helpers.py::test_colonna_booleana_riceve_gli_operatori_numerici PASSED [ 11%]
+tests/unit/test_analysis_helpers.py::test_colonna_booleana_rifiutata_dagli_operatori_numerici[increment_decrement_feature] PASSED [ 11%]
+tests/unit/test_analysis_helpers.py::test_colonna_booleana_rifiutata_dagli_operatori_numerici[scale_values] PASSED [ 12%]
+tests/unit/test_file_utils.py::test_crea_la_cartella_della_feature PASSED [ 12%]
+tests/unit/test_file_utils.py::test_chiamata_due_volte_non_da_errore PASSED [ 13%]
+tests/unit/test_loader.py::test_carica_un_csv_valido PASSED              [ 14%]
+tests/unit/test_loader.py::test_file_inesistente_solleva_file_not_found PASSED [ 14%]
+tests/unit/test_loader.py::test_file_vuoto_solleva_value_error PASSED    [ 15%]
+tests/unit/test_mutation_operator.py::test_non_modifica_il_dataframe_originale[increment_decrement_feature-df_numerico-f] PASSED [ 16%]
+tests/unit/test_mutation_operator.py::test_non_modifica_il_dataframe_originale[scale_values-df_numerico-f] PASSED [ 16%]
+tests/unit/test_mutation_operator.py::test_non_modifica_il_dataframe_originale[category_flip-df_testo-colore] PASSED [ 17%]
+tests/unit/test_mutation_operator.py::test_non_modifica_il_dataframe_originale[replace_synonyms-df_testo-frase] PASSED [ 17%]
+tests/unit/test_mutation_operator.py::test_non_modifica_il_dataframe_originale[add_noise-df_testo-colore] PASSED [ 18%]
+tests/unit/test_mutation_operator.py::test_modifica_solo_la_colonna_scelta[increment_decrement_feature-df_numerico-f] PASSED [ 19%]
+tests/unit/test_mutation_operator.py::test_modifica_solo_la_colonna_scelta[scale_values-df_numerico-f] PASSED [ 19%]
+tests/unit/test_mutation_operator.py::test_modifica_solo_la_colonna_scelta[category_flip-df_testo-colore] PASSED [ 20%]
+tests/unit/test_mutation_operator.py::test_modifica_solo_la_colonna_scelta[replace_synonyms-df_testo-frase] PASSED [ 20%]
+tests/unit/test_mutation_operator.py::test_modifica_solo_la_colonna_scelta[add_noise-df_testo-colore] PASSED [ 21%]
+tests/unit/test_mutation_operator.py::test_colonna_inesistente_solleva_value_error[increment_decrement_feature-df_numerico-f] PASSED [ 22%]
+tests/unit/test_mutation_operator.py::test_colonna_inesistente_solleva_value_error[scale_values-df_numerico-f] PASSED [ 22%]
+tests/unit/test_mutation_operator.py::test_colonna_inesistente_solleva_value_error[category_flip-df_testo-colore] PASSED [ 23%]
+tests/unit/test_mutation_operator.py::test_colonna_inesistente_solleva_value_error[replace_synonyms-df_testo-frase] PASSED [ 24%]
+tests/unit/test_mutation_operator.py::test_colonna_inesistente_solleva_value_error[add_noise-df_testo-colore] PASSED [ 24%]
+tests/unit/test_mutation_operator.py::test_ripetibile_con_lo_stesso_seed[increment_decrement_feature-df_numerico-f] PASSED [ 25%]
+tests/unit/test_mutation_operator.py::test_ripetibile_con_lo_stesso_seed[scale_values-df_numerico-f] PASSED [ 25%]
+tests/unit/test_mutation_operator.py::test_ripetibile_con_lo_stesso_seed[category_flip-df_testo-colore] PASSED [ 26%]
+tests/unit/test_mutation_operator.py::test_ripetibile_con_lo_stesso_seed[replace_synonyms-df_testo-frase] PASSED [ 27%]
+tests/unit/test_mutation_operator.py::test_ripetibile_con_lo_stesso_seed[add_noise-df_testo-colore] PASSED [ 27%]
+tests/unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error[-1-increment_decrement_feature-df_numerico-f] PASSED [ 28%]
+tests/unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error[-1-scale_values-df_numerico-f] PASSED [ 29%]
+tests/unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error[-1-replace_synonyms-df_testo-frase] PASSED [ 29%]
+tests/unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error[-1-add_noise-df_testo-colore] PASSED [ 30%]
+tests/unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error[101-increment_decrement_feature-df_numerico-f] PASSED [ 30%]
+tests/unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error[101-scale_values-df_numerico-f] PASSED [ 31%]
+tests/unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error[101-replace_synonyms-df_testo-frase] PASSED [ 32%]
+tests/unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error[101-add_noise-df_testo-colore] PASSED [ 32%]
+tests/unit/test_mutation_operator.py::test_incremento_float_entro_il_5_percento_del_range PASSED [ 33%]
+tests/unit/test_mutation_operator.py::test_incremento_intero_mantiene_il_tipo_ed_entro_il_5_percento_del_range XFAIL [ 33%]
+tests/unit/test_mutation_operator.py::test_incremento_su_colonna_non_numerica_viene_rifiutato XFAIL [ 34%]
+tests/unit/test_mutation_operator.py::test_scala_float_con_fattore_tra_0_8_e_1_2 PASSED [ 35%]
+tests/unit/test_mutation_operator.py::test_scala_intera_mantiene_il_tipo PASSED [ 35%]
+tests/unit/test_mutation_operator.py::test_scala_su_colonna_non_numerica_viene_rifiutata XFAIL [ 36%]
+tests/unit/test_mutation_operator.py::test_flip_usa_solo_categorie_esistenti PASSED [ 37%]
+tests/unit/test_mutation_operator.py::test_flip_con_percentuale_zero_cambia_comunque_delle_righe PASSED [ 37%]
+tests/unit/test_mutation_operator.py::test_flip_non_controlla_la_percentuale PASSED [ 38%]
+tests/unit/test_mutation_operator.py::test_flip_con_una_sola_categoria_solleva_value_error PASSED [ 38%]
+tests/unit/test_mutation_operator.py::test_rumore_categorico_coerente_per_categoria PASSED [ 39%]
+tests/unit/test_mutation_operator.py::test_rumore_con_45_valori_distinti_resta_categorico PASSED [ 40%]
+tests/unit/test_mutation_operator.py::test_rumore_su_testo_libero PASSED [ 40%]
+tests/unit/test_mutation_operator.py::test_rumore_lascia_invariati_i_testi_di_un_carattere PASSED [ 41%]
+tests/unit/test_mutation_operator.py::test_rumore_cambia_la_lunghezza_al_massimo_di_3 PASSED [ 41%]
+tests/unit/test_mutation_operator.py::test_sostituzione_con_un_sinonimo_di_wordnet PASSED [ 42%]
+tests/unit/test_mutation_operator.py::test_parola_senza_sinonimi_resta_uguale PASSED [ 43%]
+tests/unit/test_mutation_operator.py::test_sinonimi_modificano_al_massimo_la_percentuale_di_righe PASSED [ 43%]
+tests/unit/test_mutation_operator.py::test_sinonimi_con_percentuale_zero_non_cambiano_nulla PASSED [ 44%]
+tests/unit/test_mutation_operator.py::test_sinonimi_percentuale_di_parole_fuori_intervallo_solleva_value_error[-1] PASSED [ 45%]
+tests/unit/test_mutation_operator.py::test_sinonimi_percentuale_di_parole_fuori_intervallo_solleva_value_error[101] PASSED [ 45%]
+tests/unit/test_mutation_operator.py::test_sinonimi_lasciano_invariati_i_valori_mancanti PASSED [ 46%]
+tests/unit/test_mutation_operator.py::test_riepilogo_indica_quante_righe_sono_cambiate PASSED [ 46%]
+tests/unit/test_preprocessor.py::test_carica_la_configurazione_dei_dataset PASSED [ 47%]
+tests/unit/test_preprocessor.py::test_configurazione_mancante_usa_i_valori_di_default PASSED [ 48%]
+tests/unit/test_preprocessor.py::test_senza_nome_dataset_non_toglie_nulla PASSED [ 48%]
+tests/unit/test_preprocessor.py::test_toglie_le_feature_configurate_per_adult PASSED [ 49%]
+tests/unit/test_preprocessor.py::test_dataset_sconosciuto_usa_la_configurazione_default PASSED [ 50%]
+tests/unit/test_preprocessor.py::test_feature_configurata_ma_assente_viene_ignorata PASSED [ 50%]
+tests/unit/test_preprocessor.py::test_tipi_numerici PASSED               [ 51%]
+tests/unit/test_preprocessor.py::test_tipi_categorici PASSED             [ 51%]
+tests/unit/test_preprocessor.py::test_booleano_classificato_come_numerico PASSED [ 52%]
+tests/unit/test_preprocessor.py::test_testo_classificato_come_categorico XFAIL [ 53%]
+tests/unit/test_preprocessor.py::test_punto_interrogativo_trattato_come_mancante PASSED [ 53%]
+tests/unit/test_preprocessor.py::test_righe_con_nan_eliminate PASSED     [ 54%]
+tests/unit/test_preprocessor.py::test_missing_handled_conta_le_celle_non_le_righe PASSED [ 54%]
+tests/unit/test_preprocessor.py::test_colonna_numerica_con_punto_interrogativo_resta_testo PASSED [ 55%]
+tests/unit/test_preprocessor.py::test_senza_valori_mancanti_restituisce_una_copia_uguale PASSED [ 56%]
+tests/unit/test_preprocessor.py::test_non_modifica_il_dataframe_originale PASSED [ 56%]
+tests/unit/test_preprocessor.py::test_tutte_le_righe_mancanti_solleva_value_error PASSED [ 57%]
+tests/unit/test_preprocessor.py::test_dataframe_vuoto_solleva_value_error PASSED [ 58%]
+tests/unit/test_preprocessor.py::test_input_non_dataframe_solleva_type_error PASSED [ 58%]
+tests/unit/test_preprocessor.py::test_pulizia_non_applica_il_one_hot_encoding PASSED [ 59%]
+tests/unit/test_preprocessor.py::test_pulizia_azzera_le_statistiche_a_ogni_chiamata PASSED [ 59%]
+tests/unit/test_preprocessor.py::test_pulizia_rifiuta_input_non_dataframe PASSED [ 60%]
+tests/unit/test_preprocessor.py::test_pulizia_dei_dataset_reali[adult.csv-forma_prima0-forma_dopo0-rimosse0] PASSED [ 61%]
+tests/unit/test_preprocessor.py::test_pulizia_dei_dataset_reali[bank.csv-forma_prima1-forma_dopo1-rimosse1] PASSED [ 61%]
+tests/unit/test_preprocessor.py::test_pulizia_dei_dataset_reali[compas.csv-forma_prima2-forma_dopo2-rimosse2] PASSED [ 62%]
+tests/unit/test_preprocessor.py::test_pulizia_dei_dataset_reali[diabetic.csv-forma_prima3-forma_dopo3-rimosse3] PASSED [ 62%]
+tests/unit/test_result_handlers.py::test_schema_uguale_ai_risultati_committati PASSED [ 63%]
+tests/unit/test_result_handlers.py::test_nome_del_file PASSED            [ 64%]
+tests/unit/test_result_handlers.py::test_una_riga_per_sintomo_con_differenze_calcolate PASSED [ 64%]
+tests/unit/test_result_handlers.py::test_metadati_copiati_dal_risultato PASSED [ 65%]
+tests/unit/test_result_handlers.py::test_is_sensitive_sempre_false PASSED [ 66%]
+tests/unit/test_result_handlers.py::test_sintomi_con_valore_none_vengono_saltati PASSED [ 66%]
+tests/unit/test_result_handlers.py::test_sintomo_presente_solo_prima_viene_saltato PASSED [ 67%]
+tests/unit/test_result_handlers.py::test_variazione_percentuale_con_valore_iniziale_zero_vale_zero PASSED [ 67%]
+tests/unit/test_result_handlers.py::test_variazione_percentuale_con_valori_iniziale_e_finale_zero_vale_zero PASSED [ 68%]
+tests/unit/test_result_handlers.py::test_nessun_risultato_non_crea_file PASSED [ 69%]
+tests/unit/test_result_handlers.py::test_solo_sintomi_none_non_crea_file PASSED [ 69%]
+tests/unit/test_result_handlers.py::test_cartella_results_mancante_solleva_os_error PASSED [ 70%]
+tests/unit/test_run_analysis_rq1.py::test_nessun_file_restituisce_none PASSED [ 70%]
+tests/unit/test_run_analysis_rq1.py::test_unisce_i_file_e_scrive_results_csv PASSED [ 71%]
+tests/unit/test_run_analysis_rq1.py::test_results_csv_non_viene_riaggregato PASSED [ 72%]
+tests/unit/test_run_analysis_rq1.py::test_ogni_evento_contato_una_sola_volta XFAIL [ 72%]
+tests/unit/test_run_analysis_rq1.py::test_senza_dati_termina_con_messaggio PASSED [ 73%]
+tests/unit/test_run_analysis_rq1.py::test_senza_file_results_usa_results_csv_esistente PASSED [ 74%]
+tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash XFAIL [ 74%]
+tests/unit/test_run_analysis_rq1.py::test_cfs_e_soglia_del_20_percento PASSED [ 75%]
+tests/unit/test_run_analysis_rq1.py::test_cfs_usa_il_valore_assoluto_e_scarta_gli_infiniti PASSED [ 75%]
+tests/unit/test_run_analysis_rq1.py::test_sensibilita_dei_sintomi PASSED [ 76%]
+tests/unit/test_run_analysis_rq1.py::test_riproduce_i_risultati_committati PASSED [ 77%]
+tests/unit/test_symptom_calculator.py::TestGini::test_distribuzione_uniforme_vale_zero PASSED [ 77%]
+tests/unit/test_symptom_calculator.py::TestGini::test_distribuzione_sbilanciata PASSED [ 78%]
+tests/unit/test_symptom_calculator.py::TestGini::test_una_sola_categoria_vale_zero PASSED [ 79%]
+tests/unit/test_symptom_calculator.py::TestGini::test_serie_vuota_vale_zero PASSED [ 79%]
+tests/unit/test_symptom_calculator.py::TestShannon::test_uniforme_su_quattro_categorie_vale_ln4 PASSED [ 80%]
+tests/unit/test_symptom_calculator.py::TestShannon::test_una_sola_categoria_vale_zero PASSED [ 80%]
+tests/unit/test_symptom_calculator.py::TestShannon::test_serie_vuota_vale_zero PASSED [ 81%]
+tests/unit/test_symptom_calculator.py::TestSimpson::test_uniforme_su_quattro_categorie PASSED [ 82%]
+tests/unit/test_symptom_calculator.py::TestSimpson::test_una_sola_categoria_vale_uno PASSED [ 82%]
+tests/unit/test_symptom_calculator.py::TestSimpson::test_serie_vuota_vale_zero PASSED [ 83%]
+tests/unit/test_symptom_calculator.py::TestImbalanceRatio::test_distribuzione_sbilanciata PASSED [ 83%]
+tests/unit/test_symptom_calculator.py::TestImbalanceRatio::test_distribuzione_uniforme_vale_uno PASSED [ 84%]
+tests/unit/test_symptom_calculator.py::TestImbalanceRatio::test_una_sola_categoria_vale_uno PASSED [ 85%]
+tests/unit/test_symptom_calculator.py::TestImbalanceRatio::test_serie_vuota_vale_zero PASSED [ 85%]
+tests/unit/test_symptom_calculator.py::test_proprieta_delle_metriche_di_diversita PASSED [ 86%]
+tests/unit/test_symptom_calculator.py::test_costruttore_rifiuta_input_non_dataframe PASSED [ 87%]
+tests/unit/test_symptom_calculator.py::test_costruttore_rifiuta_target_inesistente PASSED [ 87%]
+tests/unit/test_symptom_calculator.py::test_costruttore_lavora_su_una_copia PASSED [ 88%]
+tests/unit/test_symptom_calculator.py::test_gruppi_feature_categorica_binaria PASSED [ 88%]
+tests/unit/test_symptom_calculator.py::test_gruppi_a_parita_di_tasso_vince_il_primo_in_ordine PASSED [ 89%]
+tests/unit/test_symptom_calculator.py::test_numerica_con_pochi_valori_trattata_come_categorica PASSED [ 90%]
+tests/unit/test_symptom_calculator.py::test_numerica_con_molti_valori_divisa_sulla_mediana PASSED [ 90%]
+tests/unit/test_symptom_calculator.py::test_split_alla_mediana_con_meta_alta_svantaggiata PASSED [ 91%]
+tests/unit/test_symptom_calculator.py::test_split_alla_mediana_con_una_meta_vuota_restituisce_none PASSED [ 91%]
+tests/unit/test_symptom_calculator.py::test_valore_limite_20_valori_distinti_trattata_come_categorica PASSED [ 92%]
+tests/unit/test_symptom_calculator.py::test_valore_limite_21_valori_distinti_divisa_sulla_mediana PASSED [ 93%]
+tests/unit/test_symptom_calculator.py::test_nessuna_disparita_restituisce_none PASSED [ 93%]
+tests/unit/test_symptom_calculator.py::test_feature_inesistente_solleva_errore PASSED [ 94%]
+tests/unit/test_symptom_calculator.py::test_restituisce_esattamente_i_13_sintomi PASSED [ 95%]
+tests/unit/test_symptom_calculator.py::test_sintomi_feature_categorica_binaria PASSED [ 95%]
+tests/unit/test_symptom_calculator.py::test_sintomi_feature_categorica_multiclasse PASSED [ 96%]
+tests/unit/test_symptom_calculator.py::test_sintomi_feature_numerica PASSED [ 96%]
+tests/unit/test_symptom_calculator.py::test_sintomi_senza_gruppi_inferibili PASSED [ 97%]
+tests/unit/test_symptom_calculator.py::test_mutual_information_con_target_numerico PASSED [ 98%]
+tests/unit/test_symptom_calculator.py::test_sbilanciamento_con_tasso_positivo_globale_nullo_vale_zero PASSED [ 98%]
+tests/unit/test_symptom_calculator.py::test_mutual_information_ripetibile_con_seed PASSED [ 99%]
+tests/unit/test_symptom_calculator.py::test_positive_label_viene_rispettato XFAIL [100%]
+
+============================== warnings summary ===============================
+tests/golden/test_golden_main.py: 16 warnings
+tests/sistema/test_main_input.py: 8 warnings
+tests/unit/test_preprocessor.py: 48 warnings
+  C:\ISTA\src\data\preprocessor.py:77: Pandas4Warning: is_categorical_dtype is deprecated and will be removed in a future version. Use isinstance(dtype, pd.CategoricalDtype) instead
+    elif pd.api.types.is_categorical_dtype(df[col]) or df[col].dtype == 'object':
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----- generated xml file: C:\ISTA\docs\esecuzione_pre_modifica\pytest.xml -----
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.3-final-0 _______________
+
+Name                                           Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------------
+src\analysis\symptom_calculator.py               135      7     42      3    94%   28, 130, 200, 221-222, 229-230
+src\data\loader.py                                11      0      2      0   100%
+src\data\preprocessor.py                         119     38     38      1    69%   86-87, 181-196, 200-201, 207-218, 224-250, 300-318, 327
+src\main.py                                      143    143     50      0     0%   1-237
+src\mutation\mutation_operator.py                175      2     82      5    97%   215, 327, 331->329, 337->336, 417->398
+src\statistical_analysis\run_analysis_rq1.py      95      1     24      3    97%   119->exit, 157->162, 174
+src\utils\analysis_helpers.py                     36     30     10      0    17%   23-64
+src\utils\file_utils.py                           38     30     12      0    16%   15-57
+src\utils\result_handlers.py                      44     14     18      0    68%   67-106
+------------------------------------------------------------------------------------------
+TOTAL                                            796    265    278     12    66%
+Coverage JSON written to file docs\esecuzione_pre_modifica\coverage.json
+=========================== short test summary info ===========================
+XFAIL tests/golden/test_golden_main.py::test_dataset_trasformati_esportati - A-10: le cartelle sono scritte in results/ senza la cartella del dataset (correzione prevista dalla CR1)
+XFAIL tests/unit/test_mutation_operator.py::test_incremento_intero_mantiene_il_tipo_ed_entro_il_5_percento_del_range - A-03: la riconversione a intero tronca, lo scostamento arriva a 5
+XFAIL tests/unit/test_mutation_operator.py::test_incremento_su_colonna_non_numerica_viene_rifiutato - A-04: con pandas 3 il controllo del tipo solleva TypeError prima del ValueError previsto
+XFAIL tests/unit/test_mutation_operator.py::test_scala_su_colonna_non_numerica_viene_rifiutata - A-04: con pandas 3 il controllo del tipo solleva TypeError prima del ValueError previsto
+XFAIL tests/unit/test_preprocessor.py::test_testo_classificato_come_categorico - con pandas 3 il dtype del testo è 'str', non 'object'
+XFAIL tests/unit/test_run_analysis_rq1.py::test_ogni_evento_contato_una_sola_volta - A-08: il file per dataset e quello con timestamp sono aggregati entrambi
+XFAIL tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash - senza righe valide main() va in crash
+XFAIL tests/unit/test_symptom_calculator.py::test_positive_label_viene_rispettato - positive_label è ignorato: si usa la media del target
+=========== 154 passed, 8 xfailed, 72 warnings in 78.27s (0:01:18) ============

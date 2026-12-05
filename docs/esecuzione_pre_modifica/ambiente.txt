@@ -1,0 +1,16 @@
+﻿Data/ora registrazione ambiente: 2026-12-05 11:51:45 +01:00
+Commit (git rev-parse HEAD): fd0bd2026d3d980703bf346e6e4191f05b2aa5a6
+Branch: Management
+git status --porcelain:
+?? docs/refactoring/
+git diff 33a9dd3 HEAD -- src data requirements.txt (righe): 0
+Python: Python 3.12.3
+Eseguibile: C:\ISTA\.venv\Scripts\python.exe
+Piattaforma Python: Windows-11-10.0.26300-SP0
+Sistema operativo: Microsoft Windows 11 Home 10.0.26300 build 26300 64 bit
+CPU: AMD Ryzen 5 5500U with Radeon Graphics         
+RAM (GB): 7.3
+Shell: Windows PowerShell 5.1.26100.9818
+FADE_AGGIORNA_GOLDEN: []
+Cartella .hypothesis presente: True
+File non tracciati in src tests data results:

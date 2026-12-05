@@ -1,0 +1,5 @@
+﻿Esecuzione 2 (test bug_noto con --runxfail)
+Comando: .venv\Scripts\python -m pytest -v -m bug_noto --runxfail --tb=long --deselect tests/unit/test_preprocessor.py::test_testo_classificato_come_categorico
+Inizio: 2026-12-05 11:53:32 +01:00
+Fine: 2026-12-05 11:54:02 +01:00
+Exit code: 1

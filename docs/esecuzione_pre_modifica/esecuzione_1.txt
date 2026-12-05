@@ -1,0 +1,5 @@
+﻿Esecuzione 1 (suite completa)
+Comando: .venv\Scripts\python -m pytest -v --junitxml=docs\esecuzione_pre_modifica\pytest.xml --cov=src --cov-branch --cov-report=term-missing --cov-report=json:docs\esecuzione_pre_modifica\coverage.json
+Inizio: 2026-12-05 11:51:59 +01:00
+Fine: 2026-12-05 11:53:26 +01:00
+Exit code: 0

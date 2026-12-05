@@ -1,0 +1,638 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- C:\ISTA\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\ISTA
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, hypothesis-6.170.24, cov-7.1.0
+collecting ... collected 162 items / 155 deselected / 7 selected
+
+tests/golden/test_golden_main.py::test_dataset_trasformati_esportati FAILED [ 14%]
+tests/unit/test_mutation_operator.py::test_incremento_intero_mantiene_il_tipo_ed_entro_il_5_percento_del_range FAILED [ 28%]
+tests/unit/test_mutation_operator.py::test_incremento_su_colonna_non_numerica_viene_rifiutato FAILED [ 42%]
+tests/unit/test_mutation_operator.py::test_scala_su_colonna_non_numerica_viene_rifiutata FAILED [ 57%]
+tests/unit/test_run_analysis_rq1.py::test_ogni_evento_contato_una_sola_volta FAILED [ 71%]
+tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash FAILED [ 85%]
+tests/unit/test_symptom_calculator.py::test_positive_label_viene_rispettato FAILED [100%]
+
+================================== FAILURES ===================================
+_____________________ test_dataset_trasformati_esportati ______________________
+
+run_completo = (              column  ...  symptom_percent_change
+0                age  ...               -5.041286
+1                ...ss Robustness Analysis Framework!\n================================================================================\n')
+
+    @pytest.mark.golden
+    @pytest.mark.bug_noto
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
+                       reason="A-10: le cartelle sono scritte in results/ senza la cartella del dataset "
+                              "(correzione prevista dalla CR1)")
+    def test_dataset_trasformati_esportati(run_completo):
+        _, cartella, _ = run_completo
+        # README: results/{dataset}/feature_{feature}_{timestamp}/transformed_*.csv
+        cartella_dataset = cartella / "adult"
+>       assert cartella_dataset.is_dir()
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = WindowsPath('C:/Users/giord/AppData/Local/Temp/pytest-of-giord/pytest-23/test_dataset_trasformati_espor0/results/adult').is_dir
+
+tests\golden\test_golden_main.py:83: AssertionError
+__ test_incremento_intero_mantiene_il_tipo_ed_entro_il_5_percento_del_range ___
+
+df_numerico =        f   i altro
+0    0.0   0     x
+1    1.0   1     x
+2    2.0   2     x
+3    3.0   3     x
+4    4.0   4     x
+..  ...
+95  95.0  95     x
+96  96.0  96     x
+97  97.0  97     x
+98  98.0  98     x
+99  99.0  99     x
+
+[100 rows x 3 columns]
+
+    @pytest.mark.bug_noto
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
+                       reason="A-03: la riconversione a intero tronca, lo scostamento arriva a 5")
+    def test_incremento_intero_mantiene_il_tipo_ed_entro_il_5_percento_del_range(df_numerico):
+        # Con il 50% delle righe e il seed 42 il troncamento porta una riga a |Δ| = 5 > 4,95
+        # (con il 20% non succede: l'anomalia non sarebbe osservabile).
+        dopo = MutationOperator(df_numerico).increment_decrement_feature("i", 50)
+        assert dopo["i"].dtype == df_numerico["i"].dtype
+>       assert (dopo["i"] - df_numerico["i"]).abs().max() <= 0.05 * 99
+E       assert np.int64(5) <= (0.05 * 99)
+E        +  where np.int64(5) = max()
+E        +    where max = 0     4\n1     0\n2     0\n3     0\n4     0\n     ..\n95    3\n96    3\n97    0\n98    0\n99    0\nName: i, Length: 100, dtype: int64.max
+E        +      where 0     4\n1     0\n2     0\n3     0\n4     0\n     ..\n95    3\n96    3\n97    0\n98    0\n99    0\nName: i, Length: 100, dtype: int64 = abs()
+E        +        where abs = (0     -4\n1      1\n2      2\n3      3\n4      4\n      ..\n95    92\n96    99\n97    97\n98    98\n99    99\nName: i, Length: 100, dtype: int64 - 0      0\n1      1\n2      2\n3      3\n4      4\n      ..\n95    95\n96    96\n97    97\n98    98\n99    99\nName: i, Length: 100, dtype: int64).abs
+
+tests\unit\test_mutation_operator.py:125: AssertionError
+---------------------------- Captured stdout call -----------------------------
+
+============================================================
+COMPARISON: Increment/Decrement Feature on feature 'i'
+============================================================
+Modified 50 rows out of 100 total rows
+============================================================
+
+PRE- AND POST-CHANGE COMPARISON:
+------------------------------------------------------------
+Row    0: 0 → -4
+Row    4: 4 → 4
+Row    5: 5 → 9
+Row    7: 7 → 6
+Row    9: 9 → 8
+Row   10: 10 → 9
+Row   11: 11 → 12
+Row   12: 12 → 15
+Row   13: 13 → 17
+Row   15: 15 → 14
+Row   16: 16 → 17
+Row   18: 18 → 16
+Row   19: 19 → 22
+Row   22: 22 → 26
+Row   25: 25 → 21
+Row   26: 26 → 21
+Row   27: 27 → 26
+Row   28: 28 → 28
+Row   30: 30 → 31
+Row   31: 31 → 33
+Row   33: 33 → 33
+Row   34: 34 → 30
+Row   35: 35 → 38
+Row   39: 39 → 40
+Row   40: 40 → 37
+Row   42: 42 → 44
+Row   44: 44 → 48
+Row   45: 45 → 46
+Row   47: 47 → 43
+Row   49: 49 → 46
+Row   53: 53 → 55
+Row   55: 55 → 52
+Row   62: 62 → 60
+Row   65: 65 → 66
+Row   66: 66 → 66
+Row   69: 69 → 65
+Row   70: 70 → 72
+Row   72: 72 → 72
+Row   73: 73 → 74
+Row   76: 76 → 74
+Row   77: 77 → 81
+Row   80: 80 → 83
+Row   81: 81 → 79
+Row   83: 83 → 80
+Row   85: 85 → 86
+Row   88: 88 → 85
+Row   90: 90 → 87
+Row   93: 93 → 90
+Row   95: 95 → 92
+Row   96: 96 → 99
+
+============================================================
+
+___________ test_incremento_su_colonna_non_numerica_viene_rifiutato ___________
+
+df_testo =    colore               frase
+0     red   sentence number 0
+1   green   sentence number 1
+2    blue   sentence number ...56   blue  sentence number 56
+57    red  sentence number 57
+58  green  sentence number 58
+59   blue  sentence number 59
+
+    @pytest.mark.bug_noto
+    @pytest.mark.xfail(strict=True, raises=TypeError,
+                       reason="A-04: con pandas 3 il controllo del tipo solleva TypeError prima del ValueError previsto")
+    def test_incremento_su_colonna_non_numerica_viene_rifiutato(df_testo):
+        with pytest.raises(ValueError):
+>           MutationOperator(df_testo).increment_decrement_feature("colore")
+
+tests\unit\test_mutation_operator.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mutation.mutation_operator.MutationOperator object at 0x000002019230DEB0>
+feature_name = 'colore', percentage = 20
+
+    def increment_decrement_feature(self, feature_name, percentage=20):
+        """
+        Value Increment/Decrement (Numeric)
+        Simulates small measurement errors or natural fluctuations in the data by randomly
+        increasing or decreasing numeric feature values.
+    
+        Configuration: Modify values by a random amount within ±5% of the feature's range,
+        applied to 20% of the instances to simulate minor data noise.
+    
+        Parameters:
+        - feature_name (str): The name of the feature to be modified.
+        - percentage (float): The percentage of rows to be modified (default: 20).
+    
+        Returns:
+        - pd.DataFrame: A new DataFrame with the modified feature values.
+        """
+        # Create a copy of the DataFrame to avoid modifying the original data
+        modified_df = self.dataframe.copy()
+    
+        # Check if the feature_name is valid
+        if feature_name not in modified_df.columns:
+            raise ValueError(f"The feature {feature_name} does not exist in the DataFrame.")
+    
+        # Check if the percentage is valid
+        if percentage < 0 or percentage > 100:
+            raise ValueError("Percentage must be between 0 and 100.")
+    
+        # Check if the feature is numerical
+>       if not np.issubdtype(modified_df[feature_name].dtype, np.number):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\mutation\mutation_operator.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+arg1 = <StringDtype(storage='python', na_value=nan)>
+arg2 = <class 'numpy.number'>
+
+    @set_module('numpy')
+    def issubdtype(arg1, arg2):
+        r"""
+        Returns True if first argument is a typecode lower/equal in type hierarchy.
+    
+        This is like the builtin :func:`issubclass`, but for `dtype`\ s.
+    
+        Parameters
+        ----------
+        arg1, arg2 : dtype_like
+            `dtype` or object coercible to one
+    
+        Returns
+        -------
+        out : bool
+    
+        See Also
+        --------
+        :ref:`arrays.scalars` : Overview of the numpy type hierarchy.
+    
+        Examples
+        --------
+        `issubdtype` can be used to check the type of arrays:
+    
+        >>> ints = np.array([1, 2, 3], dtype=np.int32)
+        >>> np.issubdtype(ints.dtype, np.integer)
+        True
+        >>> np.issubdtype(ints.dtype, np.floating)
+        False
+    
+        >>> floats = np.array([1, 2, 3], dtype=np.float32)
+        >>> np.issubdtype(floats.dtype, np.integer)
+        False
+        >>> np.issubdtype(floats.dtype, np.floating)
+        True
+    
+        Similar types of different sizes are not subdtypes of each other:
+    
+        >>> np.issubdtype(np.float64, np.float32)
+        False
+        >>> np.issubdtype(np.float32, np.float64)
+        False
+    
+        but both are subtypes of `floating`:
+    
+        >>> np.issubdtype(np.float64, np.floating)
+        True
+        >>> np.issubdtype(np.float32, np.floating)
+        True
+    
+        For convenience, dtype-like objects are allowed too:
+    
+        >>> np.issubdtype('S1', np.bytes_)
+        True
+        >>> np.issubdtype('i4', np.signedinteger)
+        True
+    
+        """
+        if not issubclass_(arg1, generic):
+>           arg1 = dtype(arg1).type
+                   ^^^^^^^^^^^
+E           TypeError: Cannot interpret '<StringDtype(storage='python', na_value=nan)>' as a data type
+
+.venv\Lib\site-packages\numpy\_core\numerictypes.py:477: TypeError
+_____________ test_scala_su_colonna_non_numerica_viene_rifiutata ______________
+
+df_testo =    colore               frase
+0     red   sentence number 0
+1   green   sentence number 1
+2    blue   sentence number ...56   blue  sentence number 56
+57    red  sentence number 57
+58  green  sentence number 58
+59   blue  sentence number 59
+
+    @pytest.mark.bug_noto
+    @pytest.mark.xfail(strict=True, raises=TypeError,
+                       reason="A-04: con pandas 3 il controllo del tipo solleva TypeError prima del ValueError previsto")
+    def test_scala_su_colonna_non_numerica_viene_rifiutata(df_testo):
+        with pytest.raises(ValueError):
+>           MutationOperator(df_testo).scale_values("colore")
+
+tests\unit\test_mutation_operator.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mutation.mutation_operator.MutationOperator object at 0x000002019230CE60>
+feature_name = 'colore', percentage = 20
+
+    def scale_values(self, feature_name, percentage=20):
+        """
+        Value Scaling (Numeric)
+        Simulates magnitude or unit changes by multiplying or dividing a numeric feature
+        by a small random factor.
+    
+        Configuration: Scale values by a random factor between 0.8 and 1.2, applied to
+        20% of the instances to assess sensitivity to magnitude shifts.
+    
+        Parameters:
+        - feature_name (str): The name of the feature to be scaled.
+        - percentage (float): The percentage of rows to be modified (default: 20).
+    
+        Returns:
+        - pd.DataFrame: A new DataFrame with scaled values.
+        """
+        # Create a copy of the DataFrame to avoid modifying the original data
+        modified_df = self.dataframe.copy()
+    
+        # Validate the feature_name and parameters
+        if feature_name not in modified_df.columns:
+            raise ValueError(f"The feature {feature_name} does not exist in the DataFrame.")
+        if percentage < 0 or percentage > 100:
+            raise ValueError("Percentage must be between 0 and 100.")
+    
+        # Check if the feature is numerical
+>       if not np.issubdtype(modified_df[feature_name].dtype, np.number):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\mutation\mutation_operator.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+arg1 = <StringDtype(storage='python', na_value=nan)>
+arg2 = <class 'numpy.number'>
+
+    @set_module('numpy')
+    def issubdtype(arg1, arg2):
+        r"""
+        Returns True if first argument is a typecode lower/equal in type hierarchy.
+    
+        This is like the builtin :func:`issubclass`, but for `dtype`\ s.
+    
+        Parameters
+        ----------
+        arg1, arg2 : dtype_like
+            `dtype` or object coercible to one
+    
+        Returns
+        -------
+        out : bool
+    
+        See Also
+        --------
+        :ref:`arrays.scalars` : Overview of the numpy type hierarchy.
+    
+        Examples
+        --------
+        `issubdtype` can be used to check the type of arrays:
+    
+        >>> ints = np.array([1, 2, 3], dtype=np.int32)
+        >>> np.issubdtype(ints.dtype, np.integer)
+        True
+        >>> np.issubdtype(ints.dtype, np.floating)
+        False
+    
+        >>> floats = np.array([1, 2, 3], dtype=np.float32)
+        >>> np.issubdtype(floats.dtype, np.integer)
+        False
+        >>> np.issubdtype(floats.dtype, np.floating)
+        True
+    
+        Similar types of different sizes are not subdtypes of each other:
+    
+        >>> np.issubdtype(np.float64, np.float32)
+        False
+        >>> np.issubdtype(np.float32, np.float64)
+        False
+    
+        but both are subtypes of `floating`:
+    
+        >>> np.issubdtype(np.float64, np.floating)
+        True
+        >>> np.issubdtype(np.float32, np.floating)
+        True
+    
+        For convenience, dtype-like objects are allowed too:
+    
+        >>> np.issubdtype('S1', np.bytes_)
+        True
+        >>> np.issubdtype('i4', np.signedinteger)
+        True
+    
+        """
+        if not issubclass_(arg1, generic):
+>           arg1 = dtype(arg1).type
+                   ^^^^^^^^^^^
+E           TypeError: Cannot interpret '<StringDtype(storage='python', na_value=nan)>' as a data type
+
+.venv\Lib\site-packages\numpy\_core\numerictypes.py:477: TypeError
+___________________ test_ogni_evento_contato_una_sola_volta ___________________
+
+cartella = WindowsPath('C:/Users/giord/AppData/Local/Temp/pytest-of-giord/pytest-23/test_ogni_evento_contato_una_s0')
+
+    @pytest.mark.bug_noto
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
+                       reason="A-08: il file per dataset e quello con timestamp sono aggregati entrambi")
+    def test_ogni_evento_contato_una_sola_volta(cartella):
+        # Il file per-dataset committato e quello con timestamp di un nuovo run
+        # corrispondono entrambi a results_*.csv: oggi adult viene contato due volte.
+        scrivi(cartella, "results_adult.csv", [riga()])
+        scrivi(cartella, "results_adult_20261129_120000.csv", [riga()])
+>       assert len(rq1.aggregate_results()) == 1
+E       assert 2 == 1
+E        +  where 2 = len(  column    dataset  ...  symptom_abs_difference  symptom_percent_change\n0    age  adult.csv  ...                     0.1                    10.0\n1    age  adult.csv  ...                     0.1                    10.0\n\n[2 rows x 12 columns])
+E        +    where   column    dataset  ...  symptom_abs_difference  symptom_percent_change\n0    age  adult.csv  ...                     0.1                    10.0\n1    age  adult.csv  ...                     0.1                    10.0\n\n[2 rows x 12 columns] = <function aggregate_results at 0x0000020189B07380>()
+E        +      where <function aggregate_results at 0x0000020189B07380> = rq1.aggregate_results
+
+tests\unit\test_run_analysis_rq1.py:78: AssertionError
+---------------------------- Captured stdout call -----------------------------
+Aggregating results from C:\Users\giord\AppData\Local\Temp\pytest-of-giord\pytest-23\test_ogni_evento_contato_una_s0...
+Found 2 files: ['results_adult.csv', 'results_adult_20261129_120000.csv']
+Aggregated results saved to: C:\Users\giord\AppData\Local\Temp\pytest-of-giord\pytest-23\test_ogni_evento_contato_una_s0\results.csv
+_________________ test_csv_senza_righe_valide_non_va_in_crash _________________
+
+cartella = WindowsPath('C:/Users/giord/AppData/Local/Temp/pytest-of-giord/pytest-23/test_csv_senza_righe_valide_no0')
+
+    @pytest.mark.bug_noto
+    @pytest.mark.xfail(strict=True, raises=KeyError, reason="senza righe valide main() va in crash")
+    def test_csv_senza_righe_valide_non_va_in_crash(cartella):
+        scrivi(cartella, "results_adult.csv", [riga(percent=np.inf)])   # unica riga, scartata
+>       rq1.main()
+
+tests\unit\test_run_analysis_rq1.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def main():
+        print("="*80)
+        print("   FADE - NORMALIZED FRAGILITY ANALYSIS")
+        print("="*80)
+    
+        # 1. Data Loading (with Dynamic Aggregation)
+        df = aggregate_results()
+    
+        if df is None:
+            # Attempt to load an existing results.csv if aggregation fails (no files found)
+            results_csv = RESULTS_DIR / 'results.csv'
+            if results_csv.exists():
+                print(f"Loading existing {results_csv}...")
+                df = pd.read_csv(results_csv)
+            else:
+                print("Error: No data found to analyze.")
+                return
+    
+        # Cleaning: Remove cases with infinite percentages or NaN (division by zero)
+        df = df.replace([np.inf, -np.inf], np.nan).dropna(subset=['symptom_percent_change'])
+    
+        # 2. Composite Fragility Score (CFS) Calculation
+        df['abs_pct_change'] = df['symptom_percent_change'].abs()
+    
+        # Group by Experiment (Dataset + Feature + Mutation)
+        experiment_fragility = df.groupby(['dataset', 'column', 'mutation_type', 'column_type'])['abs_pct_change'].agg(
+            CFS_Mean='mean',      # Composite Fragility Score (Mean)
+            CFS_Median='median',  # More robust to single outliers
+            Max_Symptom_Change='max'
+        ).reset_index()
+    
+        # -------------------------------------------------------------------------
+        # 3. Statistical Analysis: Identification of "Fairness-Fragile Features"
+        # -------------------------------------------------------------------------
+        fragile_results = []
+        datasets = experiment_fragility['dataset'].unique()
+    
+        for d_name in datasets:
+            d_data = experiment_fragility[experiment_fragility['dataset'] == d_name].copy()
+    
+            # Define as "Fragile" the top 20% of reactivity for that dataset
+            threshold = d_data['CFS_Mean'].quantile(0.80)
+            d_data['Is_Fragile'] = d_data['CFS_Mean'] > threshold
+    
+            for idx, row in d_data.iterrows():
+                fragile_results.append({
+                    'Dataset': d_name,
+                    'Feature': row['column'],
+                    'Mutation': row['mutation_type'],
+                    'CFS_Score': row['CFS_Mean'],
+                    'Is_High_Risk': row['Is_Fragile']
+                })
+    
+        final_df = pd.DataFrame(fragile_results)
+    
+        # -------------------------------------------------------------------------
+        # 4. Output and Saving of RQ1-B Results
+        # -------------------------------------------------------------------------
+>       top_fragile = final_df[final_df['Is_High_Risk']].sort_values(by='CFS_Score', ascending=False)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\statistical_analysis\run_analysis_rq1.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = Empty DataFrame
+Columns: []
+Index: [], key = 'Is_High_Risk'
+
+    def __getitem__(self, key):
+        check_dict_or_set_indexers(key)
+        key = lib.item_from_zerodim(key)
+        key = com.apply_if_callable(key, self)
+    
+        if is_hashable(key, allow_slice=False) and not is_iterator(key):
+            # is_iterator to exclude generator e.g. test_getitem_listlike
+            # As of Python 3.12, slice is hashable which breaks MultiIndex (GH#57500)
+    
+            # Shortcut: return single column as Series when key refers to one column.
+            # Previously we used "key in self.columns.drop_duplicates(keep=False)",
+            # which built a new Index on every access when columns had duplicates.
+            # Using get_loc(key) instead: it returns int iff key appears exactly once,
+            # so we get the same behavior without extra allocation (GH#45316).
+            is_mi = isinstance(self.columns, MultiIndex)
+            if not is_mi:
+                try:
+                    loc = self.columns.get_loc(key)
+                except (KeyError, InvalidIndexError):
+                    # Key missing or invalid; fall through to list/slice/other paths.
+                    pass
+                else:
+                    # int: key unique; slice/array: key duplicated (fall through).
+                    if isinstance(loc, int):
+                        return self._get_item(key)
+            elif is_mi and self.columns.is_unique and key in self.columns:
+                return self._getitem_multilevel(key)
+    
+        # Do we have a slicer (on rows)?
+        if isinstance(key, slice):
+            return self._getitem_slice(key)
+    
+        # Do we have a (boolean) DataFrame?
+        if isinstance(key, DataFrame):
+            return self.where(key)
+    
+        # Do we have a (boolean) 1d indexer?
+        if com.is_bool_indexer(key):
+            return self._getitem_bool_array(key)
+    
+        # We are left with two options: a single key, and a collection of keys,
+        # We interpret tuples as collections only for non-MultiIndex
+        is_single_key = isinstance(key, tuple) or not is_list_like(key)
+    
+        if is_single_key:
+            if self.columns.nlevels > 1:
+                return self._getitem_multilevel(key)
+>           indexer = self.columns.get_loc(key)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pandas\core\frame.py:4330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = RangeIndex(start=0, stop=0, step=1), key = 'Is_High_Risk'
+
+    def get_loc(self, key: int) -> int:  # type: ignore[override]
+        """
+        Get integer location for requested label.
+    
+        Parameters
+        ----------
+        key : int or float
+            Label to locate. Integer-like floats (e.g. 3.0) are accepted and
+            treated as the corresponding integer. Non-integer floats and other
+            non-integer labels are not valid and will raise KeyError or
+            InvalidIndexError.
+    
+        Returns
+        -------
+        int
+            Integer location of the label within the RangeIndex.
+    
+        Raises
+        ------
+        KeyError
+            If the label is not present in the RangeIndex or the label is a
+            non-integer value.
+        InvalidIndexError
+            If the label is of an invalid type for the RangeIndex.
+    
+        See Also
+        --------
+        RangeIndex.get_slice_bound : Calculate slice bound that corresponds to
+            given label.
+        RangeIndex.get_indexer : Computes indexer and mask for new index given
+            the current index.
+        RangeIndex.get_non_unique : Returns indexer and masks for new index given
+            the current index.
+        RangeIndex.get_indexer_for : Returns an indexer even when non-unique.
+    
+        Examples
+        --------
+        >>> idx = pd.RangeIndex(5)
+        >>> idx.get_loc(3)
+        3
+    
+        >>> idx = pd.RangeIndex(2, 10, 2)  # values [2, 4, 6, 8]
+        >>> idx.get_loc(6)
+        2
+        """
+        if is_integer(key) or (is_float(key) and key.is_integer()):
+            new_key = int(key)
+            try:
+                return self._range.index(new_key)
+            except ValueError as err:
+                raise KeyError(key) from err
+        if isinstance(key, Hashable):
+>           raise KeyError(key)
+E           KeyError: 'Is_High_Risk'
+
+.venv\Lib\site-packages\pandas\core\indexes\range.py:549: KeyError
+---------------------------- Captured stdout call -----------------------------
+================================================================================
+   FADE - NORMALIZED FRAGILITY ANALYSIS
+================================================================================
+Aggregating results from C:\Users\giord\AppData\Local\Temp\pytest-of-giord\pytest-23\test_csv_senza_righe_valide_no0...
+Found 1 files: ['results_adult.csv']
+Aggregated results saved to: C:\Users\giord\AppData\Local\Temp\pytest-of-giord\pytest-23\test_csv_senza_righe_valide_no0\results.csv
+____________________ test_positive_label_viene_rispettato _____________________
+
+    @pytest.mark.bug_noto
+    @pytest.mark.xfail(strict=True, reason="positive_label è ignorato: si usa la media del target")
+    def test_positive_label_viene_rispettato():
+        df = pd.DataFrame({"g": list("aabb"), "y": [2, 2, 1, 2]})
+        s = SymptomCalculator(df, "y", positive_label=2).calculate_symptoms_for_feature("g")
+        # Comportamento corretto atteso: P(y=2 | g=b) = 0.5. Oggi il codice restituisce 1.5.
+>       assert s["Unprivileged Positive Probability"] == pytest.approx(0.5)
+E       assert np.float64(1.5) == 0.5 ± 5.0e-07
+E         
+E         comparison failed
+E         Obtained: 1.5
+E         Expected: 0.5 ± 5.0e-07
+
+tests\unit\test_symptom_calculator.py:320: AssertionError
+============================== warnings summary ===============================
+tests/golden/test_golden_main.py::test_dataset_trasformati_esportati
+tests/golden/test_golden_main.py::test_dataset_trasformati_esportati
+tests/golden/test_golden_main.py::test_dataset_trasformati_esportati
+tests/golden/test_golden_main.py::test_dataset_trasformati_esportati
+  C:\ISTA\src\data\preprocessor.py:77: Pandas4Warning: is_categorical_dtype is deprecated and will be removed in a future version. Use isinstance(dtype, pd.CategoricalDtype) instead
+    elif pd.api.types.is_categorical_dtype(df[col]) or df[col].dtype == 'object':
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/golden/test_golden_main.py::test_dataset_trasformati_esportati
+FAILED tests/unit/test_mutation_operator.py::test_incremento_intero_mantiene_il_tipo_ed_entro_il_5_percento_del_range
+FAILED tests/unit/test_mutation_operator.py::test_incremento_su_colonna_non_numerica_viene_rifiutato
+FAILED tests/unit/test_mutation_operator.py::test_scala_su_colonna_non_numerica_viene_rifiutata
+FAILED tests/unit/test_run_analysis_rq1.py::test_ogni_evento_contato_una_sola_volta
+FAILED tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash
+FAILED tests/unit/test_symptom_calculator.py::test_positive_label_viene_rispettato
+=============== 7 failed, 155 deselected, 4 warnings in 25.02s ================

@@ -1,0 +1,16 @@
+﻿Verifica dello stato del repository dopo le esecuzioni
+Data/ora: 2026-12-05 11:55:49 +01:00
+HEAD: fd0bd2026d3d980703bf346e6e4191f05b2aa5a6
+git status --porcelain --untracked-files=all:
+?? docs/esecuzione_pre_modifica/ambiente.txt
+?? docs/esecuzione_pre_modifica/coverage.json
+?? docs/esecuzione_pre_modifica/esecuzione_1.txt
+?? docs/esecuzione_pre_modifica/esecuzione_2.txt
+?? docs/esecuzione_pre_modifica/pytest.xml
+?? docs/esecuzione_pre_modifica/pytest_bug_noto_runxfail.txt
+?? docs/esecuzione_pre_modifica/pytest_suite.txt
+?? docs/esecuzione_pre_modifica/requirements-lock.txt
+?? docs/refactoring/fase1-diagnosi.md
+?? docs/refactoring/fase2-strategia.md
+?? docs/refactoring/fase3-piano.md
+git diff HEAD (righe): 0
