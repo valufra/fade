@@ -19,6 +19,7 @@ MODULI = [
 ]
 
 
+# TC-01 – Ogni modulo si importa
 @pytest.mark.parametrize("nome", MODULI)
 def test_modulo_importabile(nome):
     assert importlib.import_module(nome) is not None

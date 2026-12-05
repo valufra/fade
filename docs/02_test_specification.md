@@ -32,10 +32,11 @@ Engineering and IT Management – insegnamento *Ingegneria del Software – Tecn
 |---|---|---|---|
 | 0.1 | 2026-12-04 | Manuel | Prima stesura: test basis, test model, test coverage item, test case, traceability matrix, in un unico documento di Test Specification |
 | 0.2 | 2026-12-05 | Manuel | Decisioni del gruppo sui punti aperti PA-01…PA-07: introdotta la fonte AS-dec e lo stato delle anomalie (aperta / accettata); TM-09 separa i casi pre = 0 con post ≠ 0 e con post = 0 (nuovi CI-145 e TC-109); aggiornati TC-14, TC-44, TC-52, TC-85, TC-101, TC-102 e §5. File rinominato in `02_test_specification.md` |
+| 0.3 | 2026-12-05 | Manuel | Traceability matrix (§4.2) completata: ogni test case ha almeno un metodo pytest; i test case con anomalia aperta sono implementati con `xfail(strict=True)`. TC-59: percentuale portata da 20 a 50 (sempre classe P1), perché con il 20% l'anomalia A-03 non è osservabile |
 
 ### 0.5 Status
 
-**Draft** (v0.2). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
+**Draft** (v0.3). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
 
 ### 0.6 Introduction
 
@@ -782,7 +783,7 @@ CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 | TC-56 | Ripetibilità a seed fissato | Alta | CI-85…CI-89 | PRE-base | Ciascun operatore come in TC-53, eseguito due volte con `random.seed(7)` e `numpy.random.seed(7)` prima di ogni esecuzione | I due risultati sono identici | AS-oss (prerequisito della strategia, §1.1) |
 | TC-57 | Rifiutare una percentuale fuori dominio | Alta | CI-90…CI-93 | PRE-base | O1 e O2 su DS-02 `f`, O4 su DS-03 `frase` (percentuale di righe), O5 su DS-03 `colore`; percentuale −1 e 101 | Eccezione `ValueError` | Dominio [0, 100]: S (REQ-20, REQ-21, REQ-23, REQ-24); tipo di eccezione AS-oss |
 | TC-58 | Scostamento di una colonna reale | Alta | CI-94 | PRE-base | O1 su DS-02 `f`, percentuale 20 | Righe modificate ≤ 20; per ogni riga \|Δ\| ≤ 0,05 · 99 = 4,95 | S (REQ-20) |
-| TC-59 | Scostamento di una colonna intera | Alta | CI-95 | PRE-base | O1 su DS-02 `i`, percentuale 20 | Tipo della colonna invariato (intero); per ogni riga \|Δ\| ≤ 4,95 | S (REQ-20); ⚠ A-03 |
+| TC-59 | Scostamento di una colonna intera | Alta | CI-95 | PRE-base | O1 su DS-02 `i`, percentuale 50 (con il 20% e i generatori fissati da PRE-02 lo scostamento massimo è 4: l'anomalia non sarebbe osservabile) | Tipo della colonna invariato (intero); per ogni riga \|Δ\| ≤ 4,95 | S (REQ-20); ⚠ A-03 |
 | TC-60 | Rifiutare una colonna non numerica (incremento) | Alta | CI-96 | PRE-base | O1 su DS-03 `colore` | Eccezione `ValueError` | AS-oss (eccezione dichiarata nel codice); ⚠ A-04 |
 | TC-61 | Fattore di scala | Alta | CI-97 | PRE-base | O2 su DS-02 `f`, percentuale 20 | Righe modificate ≤ 20; per ogni riga modificata post / pre ∈ [0,8; 1,2] | S (REQ-21) |
 | TC-62 | Tipo intero conservato dalla scala | Alta | CI-98 | PRE-base | O2 su DS-02 `i`, percentuale 20 | La colonna resta di tipo intero | S (REQ-21) |
@@ -914,7 +915,10 @@ comuni sono le precondizioni di §2.1.1.
 ### 4.2 Test case → coverage item → metodo di test
 
 I percorsi dei metodi sono relativi a `tests/`. Le istanze parametrizzate di un metodo sono indicate tra
-parentesi quadre. "—" indica un test case progettato per il quale non esiste ancora un metodo.
+parentesi quadre. Ogni test case ha almeno un metodo. I test case con un'anomalia aperta (⚠, §5.1.1) sono
+implementati con il risultato atteso della specifica e marcati `xfail(strict=True)` e `bug_noto`: oggi
+falliscono come previsto, e un successo inatteso (anomalia corretta) viene segnalato. Nel codice, ogni metodo
+è preceduto da un commento con l'identificativo del test case.
 
 | Test case | Test model | Coverage item | Requisiti | Metodo pytest |
 |---|---|---|---|---|
@@ -941,7 +945,7 @@ parentesi quadre. "—" indica un test case progettato per il quale non esiste a
 | TC-21 | TM-03 | CI-28 | REQ-06 | `unit/test_preprocessor.py::test_pulizia_azzera_le_statistiche_a_ogni_chiamata` |
 | TC-22 | TM-03 | CI-29 | REQ-03, REQ-04 | `unit/test_preprocessor.py::test_pulizia_dei_dataset_reali` [4 dataset] |
 | TC-23 | TM-04 | CI-30, CI-34, CI-38, CI-42 | REQ-08…REQ-11 | `unit/test_symptom_calculator.py::TestGini::test_serie_vuota_vale_zero`, `TestShannon::test_serie_vuota_vale_zero`, `TestSimpson::test_serie_vuota_vale_zero`, `TestImbalanceRatio::test_serie_vuota_vale_zero` |
-| TC-24 | TM-04 | CI-31, CI-35, CI-39, CI-43 | REQ-08…REQ-11 | `unit/test_symptom_calculator.py::TestGini::test_una_sola_categoria_vale_zero`, `TestShannon::test_una_sola_categoria_vale_zero`, `TestSimpson::test_una_sola_categoria_vale_uno`. CI-43 (Imbalance Ratio): — |
+| TC-24 | TM-04 | CI-31, CI-35, CI-39, CI-43 | REQ-08…REQ-11 | `unit/test_symptom_calculator.py::TestGini::test_una_sola_categoria_vale_zero`, `TestShannon::test_una_sola_categoria_vale_zero`, `TestSimpson::test_una_sola_categoria_vale_uno`, `TestImbalanceRatio::test_una_sola_categoria_vale_uno` |
 | TC-25 | TM-04 | CI-32, CI-36, CI-40, CI-44 | REQ-08…REQ-11 | `unit/test_symptom_calculator.py::TestGini::test_distribuzione_uniforme_vale_zero`, `TestShannon::test_uniforme_su_quattro_categorie_vale_ln4`, `TestSimpson::test_uniforme_su_quattro_categorie`, `TestImbalanceRatio::test_distribuzione_uniforme_vale_uno` |
 | TC-26 | TM-04 | CI-33, CI-45 | REQ-08, REQ-11 | `unit/test_symptom_calculator.py::TestGini::test_distribuzione_sbilanciata`, `TestImbalanceRatio::test_distribuzione_sbilanciata` |
 | TC-27 | TM-04 | CI-46…CI-49 | REQ-08…REQ-11 | `unit/test_symptom_calculator.py::test_proprieta_delle_metriche_di_diversita` |
@@ -949,19 +953,19 @@ parentesi quadre. "—" indica un test case progettato per il quale non esiste a
 | TC-29 | TM-05 | CI-54, CI-56 | REQ-15 | `unit/test_symptom_calculator.py::test_gruppi_a_parita_di_tasso_vince_il_primo_in_ordine` |
 | TC-30 | TM-05 | CI-55, CI-56 | REQ-15 | `unit/test_symptom_calculator.py::test_numerica_con_pochi_valori_trattata_come_categorica` |
 | TC-31 | TM-05 | CI-52 | REQ-15 | `unit/test_symptom_calculator.py::test_numerica_con_molti_valori_divisa_sulla_mediana` |
-| TC-32 | TM-05 | CI-53 | REQ-15 | — |
-| TC-33 | TM-05 | CI-51 | REQ-16 | — |
+| TC-32 | TM-05 | CI-53 | REQ-15 | `unit/test_symptom_calculator.py::test_split_alla_mediana_con_meta_alta_svantaggiata` |
+| TC-33 | TM-05 | CI-51 | REQ-16 | `unit/test_symptom_calculator.py::test_split_alla_mediana_con_una_meta_vuota_restituisce_none` |
 | TC-34 | TM-05 | CI-57 | REQ-16 | `unit/test_symptom_calculator.py::test_nessuna_disparita_restituisce_none` |
 | TC-35 | TM-05 | CI-50 | REQ-15 | `unit/test_symptom_calculator.py::test_feature_inesistente_solleva_errore` |
-| TC-36 | TM-05 | CI-58 | REQ-15 | — |
-| TC-37 | TM-05 | CI-59 | REQ-15 | — |
+| TC-36 | TM-05 | CI-58 | REQ-15 | `unit/test_symptom_calculator.py::test_valore_limite_20_valori_distinti_trattata_come_categorica` |
+| TC-37 | TM-05 | CI-59 | REQ-15 | `unit/test_symptom_calculator.py::test_valore_limite_21_valori_distinti_divisa_sulla_mediana` |
 | TC-38 | TM-06 | CI-60 | REQ-07 | `unit/test_symptom_calculator.py::test_restituisce_esattamente_i_13_sintomi` |
 | TC-39 | TM-06 | CI-61 | REQ-08…REQ-17 | `unit/test_symptom_calculator.py::test_sintomi_feature_categorica_binaria` |
 | TC-40 | TM-06 | CI-62, CI-37, CI-41 | REQ-08…REQ-11, REQ-17 | `unit/test_symptom_calculator.py::test_sintomi_feature_categorica_multiclasse` |
 | TC-41 | TM-06 | CI-63 | REQ-12, REQ-14 | `unit/test_symptom_calculator.py::test_sintomi_feature_numerica` |
-| TC-42 | TM-06 | CI-64 | REQ-12, REQ-14, REQ-16 | — |
-| TC-43 | TM-06 | CI-65 | REQ-13 | — |
-| TC-44 | TM-06 | CI-66 | REQ-17 | — |
+| TC-42 | TM-06 | CI-64 | REQ-12, REQ-14, REQ-16 | `unit/test_symptom_calculator.py::test_sintomi_senza_gruppi_inferibili` |
+| TC-43 | TM-06 | CI-65 | REQ-13 | `unit/test_symptom_calculator.py::test_mutual_information_con_target_numerico` |
+| TC-44 | TM-06 | CI-66 | REQ-17 | `unit/test_symptom_calculator.py::test_sbilanciamento_con_tasso_positivo_globale_nullo_vale_zero` |
 | TC-45 | TM-06 | CI-67 | REQ-18 | `unit/test_symptom_calculator.py::test_positive_label_viene_rispettato` |
 | TC-46 | TM-06 | CI-68 | REQ-13 | `unit/test_symptom_calculator.py::test_mutual_information_ripetibile_con_seed` |
 | TC-47 | TM-06 | CI-69 | REQ-07 | `unit/test_symptom_calculator.py::test_costruttore_rifiuta_input_non_dataframe` |
@@ -969,14 +973,14 @@ parentesi quadre. "—" indica un test case progettato per il quale non esiste a
 | TC-49 | TM-06 | CI-71 | REQ-07 | `unit/test_symptom_calculator.py::test_costruttore_lavora_su_una_copia` |
 | TC-50 | TM-07 | CI-72 | REQ-19 | `unit/test_analysis_helpers.py::test_colonna_numerica_riceve_gli_operatori_numerici` |
 | TC-51 | TM-07 | CI-73 | REQ-19 | `unit/test_analysis_helpers.py::test_colonna_di_testo_riceve_gli_operatori_testuali` |
-| TC-52 | TM-07 | CI-74 | REQ-19 | `unit/test_analysis_helpers.py::test_colonna_booleana_riceve_gli_operatori_numerici` |
+| TC-52 | TM-07 | CI-74 | REQ-19 | `unit/test_analysis_helpers.py::test_colonna_booleana_riceve_gli_operatori_numerici`, `test_colonna_booleana_rifiutata_dagli_operatori_numerici` [2 operatori] |
 | TC-53 | TM-08 | CI-75…CI-79 | REQ-25 | `unit/test_mutation_operator.py::test_non_modifica_il_dataframe_originale` [5 operatori] |
 | TC-54 | TM-08 | CI-75…CI-79 | REQ-25 | `unit/test_mutation_operator.py::test_modifica_solo_la_colonna_scelta` [5 operatori] |
 | TC-55 | TM-08 | CI-80…CI-84 | REQ-20…REQ-24 | `unit/test_mutation_operator.py::test_colonna_inesistente_solleva_value_error` [5 operatori] |
 | TC-56 | TM-08 | CI-85…CI-89 | REQ-20…REQ-24 | `unit/test_mutation_operator.py::test_ripetibile_con_lo_stesso_seed` [5 operatori] |
 | TC-57 | TM-08 | CI-90…CI-93 | REQ-20, REQ-21, REQ-23, REQ-24 | `unit/test_mutation_operator.py::test_percentuale_fuori_intervallo_solleva_value_error` [4 operatori × 2 valori] |
 | TC-58 | TM-08 | CI-94 | REQ-20 | `unit/test_mutation_operator.py::test_incremento_float_entro_il_5_percento_del_range` |
-| TC-59 | TM-08 | CI-95 | REQ-20 | `unit/test_mutation_operator.py::test_incremento_intero_mantiene_il_tipo_ma_puo_superare_il_5_percento` |
+| TC-59 | TM-08 | CI-95 | REQ-20 | `unit/test_mutation_operator.py::test_incremento_intero_mantiene_il_tipo_ed_entro_il_5_percento_del_range` |
 | TC-60 | TM-08 | CI-96 | REQ-20 | `unit/test_mutation_operator.py::test_incremento_su_colonna_non_numerica_viene_rifiutato` |
 | TC-61 | TM-08 | CI-97 | REQ-21 | `unit/test_mutation_operator.py::test_scala_float_con_fattore_tra_0_8_e_1_2` |
 | TC-62 | TM-08 | CI-98 | REQ-21 | `unit/test_mutation_operator.py::test_scala_intera_mantiene_il_tipo` |
@@ -988,10 +992,10 @@ parentesi quadre. "—" indica un test case progettato per il quale non esiste a
 | TC-68 | TM-08 | CI-104 | REQ-23 | `unit/test_mutation_operator.py::test_sinonimi_modificano_al_massimo_la_percentuale_di_righe` |
 | TC-69 | TM-08 | CI-105 | REQ-23 | `unit/test_mutation_operator.py::test_sinonimi_con_percentuale_zero_non_cambiano_nulla` |
 | TC-70 | TM-08 | CI-106 | REQ-23 | `unit/test_mutation_operator.py::test_sinonimi_lasciano_invariati_i_valori_mancanti` |
-| TC-71 | TM-08 | CI-107 | REQ-23 | — |
+| TC-71 | TM-08 | CI-107 | REQ-23 | `unit/test_mutation_operator.py::test_sinonimi_percentuale_di_parole_fuori_intervallo_solleva_value_error` [2 valori] |
 | TC-72 | TM-08 | CI-108 | REQ-24 | `unit/test_mutation_operator.py::test_rumore_categorico_coerente_per_categoria` |
 | TC-73 | TM-08 | CI-110 | REQ-24 | `unit/test_mutation_operator.py::test_rumore_su_testo_libero` |
-| TC-74 | TM-08 | CI-109 | REQ-24 | — |
+| TC-74 | TM-08 | CI-109 | REQ-24 | `unit/test_mutation_operator.py::test_rumore_con_45_valori_distinti_resta_categorico` |
 | TC-75 | TM-08 | CI-111 | REQ-24 | `unit/test_mutation_operator.py::test_rumore_lascia_invariati_i_testi_di_un_carattere` |
 | TC-76 | TM-08 | CI-112 | REQ-24 | `unit/test_mutation_operator.py::test_rumore_cambia_la_lunghezza_al_massimo_di_3` |
 | TC-77 | TM-08 | CI-113 | REQ-26 | `unit/test_mutation_operator.py::test_riepilogo_indica_quante_righe_sono_cambiate` |
@@ -1012,7 +1016,7 @@ parentesi quadre. "—" indica un test case progettato per il quale non esiste a
 | TC-92 | TM-11 | CI-127 | REQ-33 | `unit/test_run_analysis_rq1.py::test_senza_dati_termina_con_messaggio` |
 | TC-93 | TM-11 | CI-128 | REQ-33 | `unit/test_run_analysis_rq1.py::test_unisce_i_file_e_scrive_results_csv` |
 | TC-94 | TM-11 | CI-129 | REQ-33 | `unit/test_run_analysis_rq1.py::test_results_csv_non_viene_riaggregato` |
-| TC-95 | TM-11 | CI-130 | REQ-33, REQ-35 | `unit/test_run_analysis_rq1.py::test_nuovo_run_conta_due_volte_lo_stesso_dataset` |
+| TC-95 | TM-11 | CI-130 | REQ-33, REQ-35 | `unit/test_run_analysis_rq1.py::test_ogni_evento_contato_una_sola_volta` |
 | TC-96 | TM-11 | CI-131 | REQ-33 | `unit/test_run_analysis_rq1.py::test_senza_file_results_usa_results_csv_esistente` |
 | TC-97 | TM-11 | CI-132 | REQ-34 | `unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash` |
 | TC-98 | TM-11 | CI-133 | REQ-34 | `unit/test_run_analysis_rq1.py::test_cfs_e_soglia_del_20_percento` |
@@ -1021,12 +1025,12 @@ parentesi quadre. "—" indica un test case progettato per il quale non esiste a
 | TC-101 | TM-12 | CI-137 | REQ-27, REQ-30 | `golden/test_golden_main.py::test_risultati_uguali_al_riferimento` |
 | TC-102 | TM-12 | CI-138 | REQ-03, REQ-19, REQ-29, REQ-30 | `golden/test_golden_main.py::test_dataset_trasformati_esportati` |
 | TC-103 | TM-12 | CI-139 | REQ-30 | `golden/test_golden_main.py::test_nessun_operatore_fallisce` |
-| TC-104 | TM-12 | CI-140 | REQ-31 | — |
-| TC-105 | TM-12 | CI-141 | REQ-02, REQ-30 | — |
-| TC-106 | TM-12 | CI-142 | REQ-30 | — |
-| TC-107 | TM-12 | CI-143 | REQ-32 | — |
+| TC-104 | TM-12 | CI-140 | REQ-31 | `golden/test_golden_main.py::test_report_delle_variazioni_a_console` |
+| TC-105 | TM-12 | CI-141 | REQ-02, REQ-30 | `sistema/test_main_input.py::test_file_inesistente` |
+| TC-106 | TM-12 | CI-142 | REQ-30 | `sistema/test_main_input.py::test_target_inesistente` |
+| TC-107 | TM-12 | CI-143 | REQ-32 | `sistema/test_main_input.py::test_etichetta_positiva_non_valida_usa_il_default` |
 | TC-108 | TM-12 | CI-144 | REQ-33, REQ-34, REQ-35 | `unit/test_run_analysis_rq1.py::test_riproduce_i_risultati_committati` |
-| TC-109 | TM-09 | CI-145 | REQ-27, REQ-34 | — |
+| TC-109 | TM-09 | CI-145 | REQ-27, REQ-34 | `unit/test_result_handlers.py::test_variazione_percentuale_con_valori_iniziale_e_finale_zero_vale_zero` |
 
 ---
 

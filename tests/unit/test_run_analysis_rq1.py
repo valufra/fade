@@ -44,10 +44,12 @@ def esegui(cartella):
 
 # --- 1. aggregate_results ---------------------------------------------------------------
 
+# TC-91 – Aggregazione senza file
 def test_nessun_file_restituisce_none(cartella):
     assert rq1.aggregate_results() is None
 
 
+# TC-93 – Aggregare più file
 def test_unisce_i_file_e_scrive_results_csv(cartella):
     scrivi(cartella, "results_adult.csv", [riga(), riga(column="sex")])
     scrivi(cartella, "results_bank.csv", [riga(dataset="bank.csv")])
@@ -56,6 +58,7 @@ def test_unisce_i_file_e_scrive_results_csv(cartella):
     assert len(pd.read_csv(cartella / "results.csv")) == 3
 
 
+# TC-94 – Non riaggregare `results.csv`
 def test_results_csv_non_viene_riaggregato(cartella):
     # "results.csv" non corrisponde a "results_*.csv": rieseguire non lo raddoppia.
     scrivi(cartella, "results_adult.csv", [riga()])
@@ -63,28 +66,35 @@ def test_results_csv_non_viene_riaggregato(cartella):
     assert len(rq1.aggregate_results()) == 1
 
 
+# TC-95 – Contare una sola volta ogni evento
 @pytest.mark.bug_noto
-def test_nuovo_run_conta_due_volte_lo_stesso_dataset(cartella):
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="A-08: il file per dataset e quello con timestamp sono aggregati entrambi")
+def test_ogni_evento_contato_una_sola_volta(cartella):
     # Il file per-dataset committato e quello con timestamp di un nuovo run
-    # corrispondono entrambi a results_*.csv: adult viene contato due volte.
+    # corrispondono entrambi a results_*.csv: oggi adult viene contato due volte.
     scrivi(cartella, "results_adult.csv", [riga()])
     scrivi(cartella, "results_adult_20261129_120000.csv", [riga()])
-    assert len(rq1.aggregate_results()) == 2
+    assert len(rq1.aggregate_results()) == 1
 
 
 # --- 2. main: caricamento dei dati -------------------------------------------------------
 
+# TC-92 – Analisi senza dati
 def test_senza_dati_termina_con_messaggio(cartella, capsys):
     assert rq1.main() is None
     assert "No data found" in capsys.readouterr().out
+    assert list(cartella.iterdir()) == []
 
 
+# TC-96 – Usare `results.csv` esistente
 def test_senza_file_results_usa_results_csv_esistente(cartella):
     scrivi(cartella, "results.csv", [riga(column=f"c{i}", post=1.0 + i / 10) for i in range(1, 6)])
     fragilita, _ = esegui(cartella)
     assert len(fragilita) == 5
 
 
+# TC-97 – Nessuna riga valida
 @pytest.mark.bug_noto
 @pytest.mark.xfail(strict=True, raises=KeyError, reason="senza righe valide main() va in crash")
 def test_csv_senza_righe_valide_non_va_in_crash(cartella):
@@ -94,6 +104,7 @@ def test_csv_senza_righe_valide_non_va_in_crash(cartella):
 
 # --- 3. main: Composite Fragility Score -----------------------------------------------------
 
+# TC-98 – Soglia dei fragili
 def test_cfs_e_soglia_del_20_percento(cartella):
     # 5 esperimenti con variazione percentuale 10, 20, 30, 40, 50:
     # il quantile 0.8 è 42, quindi solo l'esperimento da 50 è ad alto rischio.
@@ -106,6 +117,7 @@ def test_cfs_e_soglia_del_20_percento(cartella):
     assert fragilita.loc[fragilita["Is_High_Risk"], "Feature"].tolist() == ["c5"]
 
 
+# TC-99 – Valore assoluto ed esclusione degli infiniti
 def test_cfs_usa_il_valore_assoluto_e_scarta_gli_infiniti(cartella):
     scrivi(cartella, "results_adult.csv", [
         riga(column="c1", percent=-30.0), riga(column="c1", percent=10.0),
@@ -117,6 +129,7 @@ def test_cfs_usa_il_valore_assoluto_e_scarta_gli_infiniti(cartella):
 
 # --- 4. main: analisi di sensibilità dei sintomi ----------------------------------------------
 
+# TC-100 – Sensibilità dei sintomi
 def test_sensibilita_dei_sintomi(cartella):
     righe = []
     for i in range(1, 7):
@@ -138,6 +151,7 @@ def test_sensibilita_dei_sintomi(cartella):
 
 # --- 5. Regressione sui risultati pubblicati in results/ --------------------------------------
 
+# TC-108 – Riprodurre i risultati pubblicati
 @pytest.mark.golden
 def test_riproduce_i_risultati_committati(cartella, pytestconfig):
     """Rieseguendo l'analisi sui results_*.csv committati si ottengono gli stessi
