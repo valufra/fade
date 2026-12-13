@@ -6,9 +6,10 @@
 |---|---|
 | ID | CR2 |
 | Titolo | Interfaccia a riga di comando non interattiva, file di configurazione dell'esecuzione e seed riproducibile |
-| Versione | 0.1 |
+| Versione | 0.2 |
 | Data | 2026-11-17 |
-| Stato | Proposta |
+| Stato | Approvata |
+| Approvazione | 2026-11-25, Dott. Alfonso Cannavale per e-mail (in copia il Prof. Andrea De Lucia); accolte le soluzioni proposte per le decisioni aperte (§4) |
 | Priorità | Media |
 | Tipo di manutenzione | Adattativa / perfettiva (adattamento dell'interfaccia) |
 | Autori | Gruppo FADE ISTA 2026/27 |
@@ -139,3 +140,10 @@ Circa il **15–20% del codice esistente**, toccato con profondità prevalenteme
 
 I test unitari dei sintomi deterministici e quelli del registro (fuori dal CIS) non vanno rieseguiti
 obbligatoriamente, ma si consiglia comunque l'esecuzione completa prima del merge, dato il costo basso.
+
+## Cronologia
+
+| Versione | Data | Autore | Descrizione |
+|---|---|---|---|
+| 0.1 | 2026-11-17 | Gruppo FADE ISTA 2026/27 | Prima stesura, inviata per l'approvazione il 2026-11-18 |
+| 0.2 | 2026-12-13 | Manuel Giordano | Stato portato ad *Approvata* (approvazione del 2026-11-25) |

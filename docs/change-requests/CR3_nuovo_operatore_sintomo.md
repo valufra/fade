@@ -6,9 +6,10 @@
 |---|---|
 | ID | CR3 |
 | Titolo | Dimostrazione dell'estendibilità: aggiunta di un operatore di mutazione e di un bias symptom |
-| Versione | 0.1 |
+| Versione | 0.2 |
 | Data | 2026-11-17 |
-| Stato | Proposta |
+| Stato | Approvata |
+| Approvazione | 2026-11-25, Dott. Alfonso Cannavale per e-mail (in copia il Prof. Andrea De Lucia); accolte le soluzioni proposte per le decisioni aperte (§4) |
 | Priorità | Media |
 | Tipo di manutenzione | Perfettiva (estensione funzionale) |
 | Autori | Gruppo FADE ISTA 2026/27 |
@@ -121,3 +122,10 @@ Il nucleo non cambia, quindi il CIS è minimo:
 | Analisi statistica (C10) | Trattamento dei nuovi nomi e dei valori anomali |
 
 I test unitari e di proprietà dei componenti esistenti sono fuori dal CIS.
+
+## Cronologia
+
+| Versione | Data | Autore | Descrizione |
+|---|---|---|---|
+| 0.1 | 2026-11-17 | Gruppo FADE ISTA 2026/27 | Prima stesura, inviata per l'approvazione il 2026-11-18 |
+| 0.2 | 2026-12-13 | Manuel Giordano | Stato portato ad *Approvata* (approvazione del 2026-11-25) |

@@ -1,12 +1,13 @@
 # FADE – Change Request: panoramica e convenzioni
 
-> Versione 0.1 – 2026-11-17. Baseline: commit `33a9dd3`, branch `Management`.
+> Versione 0.2 – 2026-12-13. Baseline: commit `33a9dd3`, branch `Management`.
+> Le tre CR sono state **approvate il 2026-11-25**.
 >
 > Questo documento raccoglie ciò che è comune alle tre Change Request (CR): convenzioni, vincoli
 > trasversali, attività preliminare, vista d'insieme degli impatti e ordine di lavoro.
 > Ogni CR, con la propria analisi d'impatto preliminare, sta in un file a sé:
 >
-> - [CR1 – Componenti registrabili e configurabili + refactoring generale](CR1_registrabilita_refactoring.md)
+> - [CR1 – Componenti registrabili e configurabili + refactoring generale](CR1/CR1_registrabilita_refactoring.md)
 > - [CR2 – CLI non interattiva, file di configurazione, seed riproducibile](CR2_cli_config_seed.md)
 > - [CR3 – Nuovo operatore di mutazione e nuovo sintomo](CR3_nuovo_operatore_sintomo.md)
 >
@@ -132,3 +133,10 @@ partenza, descritta in dettaglio nel test plan.
 | CR1 | ~75–80% | Alta | medio | **Alto** |
 | CR2 | ~15–20% | Bassa (dopo la CR1) | ~200–300 LOC | Medio |
 | CR3 | ~0% | — | ~100–200 LOC | Basso |
+
+## Cronologia
+
+| Versione | Data | Autore | Descrizione |
+|---|---|---|---|
+| 0.1 | 2026-11-17 | Gruppo FADE ISTA 2026/27 | Prima stesura |
+| 0.2 | 2026-12-13 | Manuel Giordano | Registrata l'approvazione delle tre CR (2026-11-25) |

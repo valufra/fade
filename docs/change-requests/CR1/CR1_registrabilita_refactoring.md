@@ -6,18 +6,19 @@
 |---|---|
 | ID | CR1 |
 | Titolo | Operatori di mutazione e sintomi come componenti registrabili e configurabili; refactoring generale del codice |
-| Versione | 0.1 |
+| Versione | 0.2 |
 | Data | 2026-11-17 |
-| Stato | Proposta |
+| Stato | Approvata |
+| Approvazione | 2026-11-25, Dott. Alfonso Cannavale per e-mail (in copia il Prof. Andrea De Lucia); accolte le soluzioni proposte per le decisioni aperte (§4) |
 | Priorità | Alta (prerequisito di CR2 e CR3) |
 | Tipo di manutenzione | Preventiva / perfettiva (ristrutturazione) |
 | Autori | Gruppo FADE ISTA 2026/27 |
 | Baseline | commit `33a9dd3`, branch `Management` |
-| Dipende da | Test preliminari di caratterizzazione ([panoramica §4](00_panoramica.md)) |
+| Dipende da | Test preliminari di caratterizzazione ([panoramica §4](../00_panoramica.md)) |
 | Abilita | CR2, CR3 |
 
-Convenzioni (profondità B/M/A/N/X, SIS/CIS) e vincoli trasversali: [00_panoramica.md](00_panoramica.md).
-Componenti e rischi: [01_reverse_engineering.md](../01_reverse_engineering.md).
+Convenzioni (profondità B/M/A/N/X, SIS/CIS) e vincoli trasversali: [00_panoramica.md](../00_panoramica.md).
+Componenti e rischi: [01_reverse_engineering.md](../../01_reverse_engineering.md).
 
 ## 1. Descrizione e motivazione
 
@@ -196,3 +197,10 @@ Il CIS copre quasi tutto il programma principale, quindi per la CR1 si riesegue 
 | Schema del CSV (C8) | Contratto verso C10 e D2 |
 | Golden master end-to-end | Comportamento complessivo (rigenerato in modo controllato) |
 | Analisi statistica (C10) | Solo se si applica la correzione di R5 o la scomposizione in funzioni |
+
+## Cronologia
+
+| Versione | Data | Autore | Descrizione |
+|---|---|---|---|
+| 0.1 | 2026-11-17 | Gruppo FADE ISTA 2026/27 | Prima stesura, inviata per l'approvazione il 2026-11-18 |
+| 0.2 | 2026-12-13 | Manuel Giordano | Stato portato ad *Approvata* (approvazione del 2026-11-25) |

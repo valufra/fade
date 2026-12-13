@@ -395,6 +395,6 @@ Componenti (C1–C10, D1–D2), matrice delle dipendenze (§2.3), rischi (R1–R
 usati dall'analisi d'impatto preliminare di ciascuna CR (SIS, CIS con profondità, rischi, test di
 regressione). Le CR sono in [change-requests/](change-requests/00_panoramica.md):
 
-- [CR1 – Componenti registrabili e configurabili + refactoring generale](change-requests/CR1_registrabilita_refactoring.md)
+- [CR1 – Componenti registrabili e configurabili + refactoring generale](change-requests/CR1/CR1_registrabilita_refactoring.md)
 - [CR2 – CLI non interattiva, file di configurazione, seed riproducibile](change-requests/CR2_cli_config_seed.md)
 - [CR3 – Nuovo operatore di mutazione e nuovo sintomo](change-requests/CR3_nuovo_operatore_sintomo.md)
