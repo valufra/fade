@@ -6,7 +6,7 @@
 - **Commit misurato:** `4d91351` (codice di `src/` invariato dal commit iniziale `33a9dd3`; suite di test
   allineata alla Test Specification FADE-TS-01 v0.3).
 - **Comando:** `powershell -ExecutionPolicy Bypass -File scripts\istantanea.ps1 00_baseline`
-- **Stato:** non committata, in attesa di decisione del gruppo.
+- **Stato:** committata il 2026-12-05 (commit bff8ac6); riferimento ufficiale per il confronto con le istantanee successive.
 - **Sostituisce** la baseline del 2026-11-29 (commit `b20a155`, 144 test, coverage 64%), presa prima che la
   suite venisse completata e allineata alla Test Specification.
 
