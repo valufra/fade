@@ -1,0 +1,55 @@
+# Verifica automatica della test suite (piano di gestione della configurazione, §5).
+#
+# Gira a ogni pull request verso Management o main e a ogni push su Management.
+# Usa l'ambiente di riferimento: Windows (come la baseline), Python 3.12 e le
+# versioni esatte di requirements-lock.txt. Il merge si fa solo se è verde.
+name: Test
+
+on:
+  pull_request:
+    branches: [Management, main]
+  push:
+    branches: [Management]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un nuovo push sulla stessa pull request annulla l'esecuzione precedente.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest (Windows, Python 3.12)
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      # Alcune dipendenze (orbax, via flax) hanno percorsi oltre i 260 caratteri.
+      # Non serve più quando il passo P1 della CR1 le rimuove.
+      - name: Abilita i percorsi lunghi di Windows
+        shell: pwsh
+        run: New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force | Out-Null
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Installa l'ambiente di riferimento
+        run: python -m pip install -r requirements-lock.txt
+
+      - name: Registra le versioni installate
+        run: |
+          python --version
+          python -m pip freeze
+
+      - name: Esegui la test suite
+        run: python -m pytest
