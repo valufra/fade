@@ -1,0 +1,32 @@
+************* Module symptom_calculator
+analysis\symptom_calculator.py:152:15: W0718: Catching too general exception Exception (broad-exception-caught)
+analysis\symptom_calculator.py:155:4: R0914: Too many local variables (20/15) (too-many-locals)
+analysis\symptom_calculator.py:190:8: C0415: Import outside toplevel (sklearn.feature_selection.mutual_info_classif, sklearn.feature_selection.mutual_info_regression) (import-outside-toplevel)
+analysis\symptom_calculator.py:221:15: W0718: Catching too general exception Exception (broad-exception-caught)
+analysis\symptom_calculator.py:229:12: W0702: No exception type(s) specified (bare-except)
+analysis\symptom_calculator.py:155:4: R0912: Too many branches (18/12) (too-many-branches)
+analysis\symptom_calculator.py:155:4: R0915: Too many statements (66/50) (too-many-statements)
+analysis\symptom_calculator.py:4:0: W0611: Unused mutual_info_score imported from sklearn.metrics (unused-import)
+************* Module preprocessor
+data\preprocessor.py:43:15: W0718: Catching too general exception Exception (broad-exception-caught)
+data\preprocessor.py:249:8: W0706: The except handler raises immediately (try-except-raise)
+data\preprocessor.py:249:8: W0612: Unused variable 'e' (unused-variable)
+************* Module main
+main.py:181:19: W0718: Catching too general exception Exception (broad-exception-caught)
+main.py:1:0: W0611: Unused numpy imported as np (unused-import)
+************* Module mutation_operator
+mutation\mutation_operator.py:8:0: W0611: Unused import torch (unused-import)
+************* Module run_analysis_rq1
+statistical_analysis\run_analysis_rq1.py:40:0: R0914: Too many local variables (31/15) (too-many-locals)
+statistical_analysis\run_analysis_rq1.py:40:0: R0915: Too many statements (70/50) (too-many-statements)
+statistical_analysis\run_analysis_rq1.py:84:12: W0612: Unused variable 'idx' (unused-variable)
+statistical_analysis\run_analysis_rq1.py:135:12: W0612: Unused variable 'w_stat' (unused-variable)
+statistical_analysis\run_analysis_rq1.py:158:8: W0612: Unused variable 'reject' (unused-variable)
+statistical_analysis\run_analysis_rq1.py:6:0: W0611: Unused import glob (unused-import)
+************* Module analysis_helpers
+utils\analysis_helpers.py:59:11: W0718: Catching too general exception Exception (broad-exception-caught)
+************* Module file_utils
+utils\file_utils.py:13:0: R0914: Too many local variables (16/15) (too-many-locals)
+utils\file_utils.py:13:0: R1710: Either all return statements in a function should return an expression, or none of them should. (inconsistent-return-statements)
+************* Module result_handlers
+utils\result_handlers.py:6:0: R1710: Either all return statements in a function should return an expression, or none of them should. (inconsistent-return-statements)
