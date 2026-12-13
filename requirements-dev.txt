@@ -1,6 +1,14 @@
 # Dipendenze per eseguire la test suite: quelle originali di FADE
-# più gli strumenti di test.
+# più gli strumenti di test e di misura.
 -r requirements.txt
 pytest
 pytest-cov
 hypothesis
+# Metriche del codice usate da scripts/istantanea.ps1. Versione fissata:
+# è quella della baseline (docs/regressione/00_baseline), così le
+# istantanee successive restano confrontabili.
+radon==6.0.1
+# Analisi statica per il catalogo degli smell (docs/analisi_statica).
+# Versioni fissate per lo stesso motivo.
+pylint==4.2.0
+vulture==2.16
