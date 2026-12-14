@@ -1,6 +1,6 @@
 # CR1 – Catalogo smell → refactoring
 
-> Versione 0.1 – 2026-12-12. **Stato: bozza, da rivedere dal gruppo.**
+> Versione 0.2 – 2026-12-14. **Stato: bozza, da rivedere dal gruppo.**
 > Codice analizzato: `src/` al commit `dc5ce14` (identico alla baseline `33a9dd3`).
 >
 > Collega i rischi del [reverse engineering](../../01_reverse_engineering.md) (R1–R12) agli smell del codice,
@@ -20,6 +20,7 @@
 | pylint | Funzioni troppo lunghe o complesse, import e variabili inutilizzati, eccezioni generiche | [analisi_statica/00_pre_CR1](../../analisi_statica/00_pre_CR1/nota.md) |
 | vulture | Codice morto | [analisi_statica/00_pre_CR1](../../analisi_statica/00_pre_CR1/nota.md) |
 | Lettura del codice | Smell che gli strumenti non vedono (dispatch sui nomi, stato globale, dati primitivi, responsabilità mescolate) | — |
+| Verifiche mirate | Esecuzioni brevi per confermare un comportamento (generatore casuale, codifica della console, rami d'errore), con Python 3.12.3 e le versioni della baseline | §2.1, B5, S23, S31 |
 
 I nomi degli smell e dei refactoring sono quelli del catalogo di M. Fowler, *Refactoring* (2ª ed., 2018).
 Dove uno smell non ha un nome in quel catalogo è indicato come *Altro*.
@@ -39,6 +40,32 @@ L'ordine va dal meno rischioso al più invasivo; ogni passo è un gruppo di comm
 | **P7** | Scomposizione in funzioni dell'analisi statistica (C10) | analisi |
 | **F** | Correzioni di bug approvate, in commit `fix` separati (§4) | vari |
 
+### 2.1 Vincolo per P1–P5: l'ordine dei numeri casuali
+
+Il golden master confronta un run completo con seed fisso, e per il criterio 2 della CR1 si rigenera una
+sola volta, in P6. Fino ad allora **ogni passo deve lasciarlo identico**, quindi non deve cambiare la
+sequenza dei numeri casuali. Consumano il generatore globale:
+
+| Chi | Generatore | Verifica |
+|---|---|---|
+| Operatori di C6 | `random` e `np.random` (S34) | lettura |
+| `df.sample()` senza `random_state` (`mutation_operator.py:270`, `318`) | `np.random` globale | verificato: due chiamate dopo lo stesso `np.random.seed` danno le stesse righe |
+| `mutual_info_classif`/`mutual_info_regression` **su feature numeriche** (`symptom_calculator.py:205`, `218`) | `np.random` globale (`random_state=None`) | verificato: dopo la chiamata lo stato di `np.random` è cambiato |
+| `mutual_info_classif` su feature discrete (`symptom_calculator.py:216`) | nessuno | verificato |
+| Import di `sklearn.feature_selection` | nessuno | verificato: spostarlo in testa al modulo (S09) è sicuro |
+
+Conseguenze per i passi:
+
+- **P3:** gli operatori nel registro restano nell'ordine di oggi (numerici: `increment_decrement_feature`,
+  `scale_values`; categorici: `category_flip`, `replace_synonyms`, `add_noise`). Le chiamate casuali di ogni
+  operatore non si spostano e non si unificano (vedi S16).
+- **P4:** i sintomi nel registro restano nell'ordine delle 13 chiavi attuali, che è anche l'ordine delle righe
+  del CSV. La Mutual Information si calcola una sola volta per feature, nella stessa posizione della sequenza.
+- **P5:** l'ordine delle feature, quello degli operatori e quello delle feature analizzate restano invariati.
+
+Se il golden master cambia in uno di questi passi, il passo si annulla e si divide in passi più piccoli:
+non si rigenera.
+
 ## 3. Catalogo
 
 Colonne: **Rif.** = rischio del reverse engineering; **Evidenza** = come è stato trovato;
@@ -49,7 +76,7 @@ Colonne: **Rif.** = rischio del reverse engineering; **Evidenza** = come è stat
 | ID | Smell | Dove | Rif. | Evidenza | Refactoring | Perim. |
 |---|---|---|---|---|---|---|
 | S01 | Dead Code | `data/preprocessor.py`: `encode_categorical_features` 171–196, `fit` 198–201, `transform` 203–218, `fit_transform` 220–250 (con `except … raise` inutile 249–250), `apply_temporary_encoding` 286–318, `get_preprocessing_summary` 320–333 | R8 | vulture (4 metodi); pylint W0706; coverage del modulo 69% | *Remove Dead Code* | sì |
-| S02 | Dead Code | `data/preprocessor.py`: `identify_feature_types` 47–92, attributo `feature_types` 28, chiave `categorical_encoded` 32 e 270. Il risultato serviva solo all'encoding (S01). Con lui sparisce `is_categorical_dtype` deprecato (77) | R8, R12 | lettura; test già marcato fuori ambito nella baseline | *Remove Dead Code* | sì |
+| S02 | Dead Code | `data/preprocessor.py`: `identify_feature_types` 47–92, attributo `feature_types` 28, chiave `categorical_encoded` 32 e 270. Il risultato serviva solo all'encoding (S01). Con lui sparisce `is_categorical_dtype` deprecato (77) | R8, R12 | lettura; test già marcato fuori ambito nella baseline | *Remove Dead Code*. Nello stesso commit si eliminano i 4 test di `tests/unit/test_preprocessor.py` marcati "da eliminare con la CR1" (uno è xfail): i conteggi della suite cambiano (avvertenza 4 della baseline) | sì |
 | S03 | Dead Code | `utils/result_handlers.py`: `generate_comprehensive_final_dataset` 65–106 | R8 | vulture; radon CC 15 (C, il valore più alto del sistema); coverage 68% | *Remove Dead Code* | sì |
 | S04 | Dead Code | `utils/file_utils.py`: `export_transformed_datasets_hierarchical` 13–57 | R8 | vulture; pylint R1710; coverage 16% | *Remove Dead Code* | sì |
 | S05 | Dead Code | `utils/analysis_helpers.py`: `get_user_defined_conditions` 12–64 | R8 | coverage 17% (vulture non lo vede: è importato) | *Remove Dead Code* (decisione §4 della CR1) | sì |
@@ -66,14 +93,14 @@ Colonne: **Rif.** = rischio del reverse engineering; **Evidenza** = come è stat
 | S11 | Repeated Switches | `main.py:112–125` (`if/elif` sul nome dell'operatore) e `utils/analysis_helpers.py:6–9` (liste di nomi per tipo di colonna) | R6 | lettura | *Replace Conditional with Polymorphism*: `is_applicable` + registro `@register` | sì |
 | S12 | Shotgun Surgery | aggiungere un operatore tocca `main.py:112–125`, `analysis_helpers.py:6–9` e `mutation_operator.py`; aggiungere un sintomo tocca `symptom_calculator.py:155–277` | R6 | reverse engineering | si risolve con S11, S15 e S20. Verifica: test con un operatore e un sintomo fittizi (criterio 4) | sì |
 | S13 | Data Clumps | `df`, `target_attribute`, `positive_label` viaggiano sempre insieme (`main.py:83`, `141`; `symptom_calculator.py:76–85`); nella CR2 si aggiungeranno generatore e parametri | R3 | lettura | *Introduce Parameter Object* (`context.py`) | sì |
-| S14 | Primitive Obsession (type code ripetuto) | la scelta numerica/categorica è ripetuta in `main.py:100` e `157`, `analysis_helpers.py:6`, `symptom_calculator.py:99` e `170`, `mutation_operator.py:95` e `155` | — | lettura | *Extract Function* (un solo punto che classifica la feature) | sì |
+| S14 | Primitive Obsession (type code ripetuto) | la scelta numerica/categorica è ripetuta in `main.py:100` e `157`, `analysis_helpers.py:6`, `symptom_calculator.py:99` e `170`, `mutation_operator.py:95` e `155` | — | lettura | *Extract Function* **solo per i punti con lo stesso criterio** (`pd.api.types.is_numeric_dtype`: `main.py:100` e `157`, `analysis_helpers.py:6`, `symptom_calculator.py:99` e `170`). Restano distinti, con un nome esplicito: `np.issubdtype(…, np.number)` in `mutation_operator.py:95` e `155`, che per una colonna `bool` dà un risultato diverso (verificato: `bool` è numerico per pandas e non per numpy); le soglie sul numero di valori distinti (20 a `symptom_calculator.py:103` e `203`, 45 a `mutation_operator.py:311`). Unificarli cambierebbe l'output su colonne `bool`: sarebbe un `fix`, non un `refactor` | sì |
 
 ### P3 – Operatori di mutazione
 
 | ID | Smell | Dove | Rif. | Evidenza | Refactoring | Perim. |
 |---|---|---|---|---|---|---|
 | S15 | Large Class | `mutation/mutation_operator.py:16–423`, `MutationOperator`: 5 operatori, 2 funzioni di supporto e la stampa del confronto | R6 | 422 LOC; MI 48.2 (il più basso del sistema) | *Extract Class*: una classe per operatore (Strategy) con base astratta | sì |
-| S16 | Duplicated Code | validazione ripetuta in ogni operatore (87–96, 149–156, 197–198, 258–263, 305–308) e selezione delle righe (104–109, 158–160, 265–270, 313–318) | — | lettura | *Extract Function*, *Pull Up Method* nella classe base (Template Method) | sì |
+| S16 | Duplicated Code | validazione ripetuta in ogni operatore (87–96, 149–156, 197–198, 258–263, 305–308) e selezione delle righe (104–109, 158–160, 265–270, 313–318) | — | lettura | *Extract Function*, *Pull Up Method* nella classe base (Template Method). In P3 si unifica **solo la validazione**: la selezione delle righe usa due generatori diversi (`np.random.choice` e `df.sample`), quindi unificarla cambia i numeri casuali (§2.1) e va fatta in **P6**, insieme a S34 | sì |
 | S17 | Divergent Change | calcolo e stampa nello stesso metodo: `_show_comparison` 27–65, chiamato a 125, 174, 233, 278, 341 | — | lettura | *Move Function* verso `reporting/console.py`; l'operatore restituisce anche gli indici modificati. Output a console invariato | sì |
 | S18 | Magic Number | 0.05 (102), 0.8 e 1.2 (164), 45 (311), 1–3 operazioni (396); le percentuali stanno sia nelle firme (67, 129, 178, 237, 282) sia, ripetute, in `main.py:113–122` | R7 | lettura | *Replace Magic Literal*: parametri dichiarati dal componente, con i valori attuali come default | sì |
 | S19 | Altro: effetti collaterali all'import | `mutation_operator.py:11` (`logging.basicConfig`), `14` (`nltk.download`, accesso alla rete all'import) | — | lettura | *Move Statements* in una configurazione esplicita (entry point o primo uso di WordNet) | sì |
@@ -85,7 +112,7 @@ Colonne: **Rif.** = rischio del reverse engineering; **Evidenza** = come è stat
 | S20 | Long Function | `analysis/symptom_calculator.py:155–277`, `calculate_symptoms_for_feature` | R7 | radon CC 14 (C); pylint: 66 istruzioni, 18 rami, 20 variabili locali | *Replace Function with Command*: 13 classi registrate, formule invariate | sì |
 | S21 | Large Class (due responsabilità) | `SymptomCalculator` calcola i sintomi e inferisce i gruppi: `infer_group_conditions` 87–144, `_get_groups` 146–153 | R3 | radon CC 11 (C) per `infer_group_conditions` | *Extract Class* / *Move Function* verso `symptoms/groups.py` | sì |
 | S22 | Magic Number | 20 valori distinti (103 e 203), 1e-12 (44) | R7 | lettura | *Replace Magic Literal* (parametri) | sì |
-| S23 | Altro: gestione generica delle eccezioni | `symptom_calculator.py:152–153` (query fallita → gruppi vuoti), `221–222` (MI → 0.0), `229–230` (`except:` → Kendall `None`) | R10 | pylint W0718, W0702 | il fallback resta (è comportamento), ma l'eccezione viene registrata nel log; si restringe il tipo solo se i test lo confermano | sì |
+| S23 | Altro: gestione generica delle eccezioni | `symptom_calculator.py:152–153` (query fallita → gruppi vuoti), `221–222` (MI → 0.0), `229–230` (`except:` → Kendall `None`) | R10 | pylint W0718, W0702 | il fallback resta (è comportamento), ma l'eccezione viene registrata nel log; si restringe il tipo solo se i test lo confermano. **Prima di modificarli servono test:** le righe 221–222 e 229–230 sono le uniche righe vive di C5 non coperte (baseline 00). 221–222 si raggiungono con un NaN o un `inf` in una feature numerica (verificato: MI = 0.0). Per 229–230 non è stato trovato un input realistico che le attivi: o si trova, o lo si dichiara nel commit | sì |
 | S24 | Primitive Obsession | i gruppi sono stringhe di query costruite a 119–144 e rilette con `df.query` a 146–153 | R3 | lettura | *Replace Primitive with Object* (maschere booleane) | **da decidere**: con valori che contengono apici oggi la query fallisce e i gruppi risultano vuoti, quindi l'output cambierebbe → se si fa, è un `fix` |
 
 ### P5 – Runner, I/O, reporting
@@ -96,9 +123,9 @@ Colonne: **Rif.** = rischio del reverse engineering; **Evidenza** = come è stat
 | S26 | Divergent Change | calcolo e stampe mescolati: report dei delta `main.py:163–179`, riepilogo 186–237, stampe a 30–48 e 85–107 | — | lettura | *Move Function* verso `reporting/console.py` | sì |
 | S27 | Magic Number | soglie del report: 0.01 (`main.py:171`), 0.1 (173) | R7 | lettura | *Replace Magic Literal* | sì |
 | S28 | Primitive Obsession | il risultato è un dizionario con prefissi `pre_`/`post_` (`main.py:151–160`), rielaborato con operazioni su stringhe in `result_handlers.py:19–20` | — (contratto implicito C1 → C8) | lettura | *Encapsulate Record* (classe di risultato). Schema CSV invariato (V1) | sì |
-| S29 | Duplicated Code | percorsi calcolati da `__file__` in più punti: `main.py:22–23` e `203`, `preprocessor.py:39–40`, `result_handlers.py:54–55`, `run_analysis_rq1.py:11–13` | R4 | lettura | *Extract Function* in `io/paths.py` | sì |
+| S29 | Duplicated Code | percorsi calcolati da `__file__` in più punti: `main.py:22–23` e `203`, `preprocessor.py:39–40`, `result_handlers.py:54–55`, `run_analysis_rq1.py:11–13` | R4 | lettura | *Extract Function* in `io/paths.py`. **Attenzione al golden master:** l'harness (`tests/golden/test_golden_main.py`) copia solo `main.py` in una cartella temporanea e sostituisce `result_handlers.__file__`, quindi i path calcolati dal `__file__` di un altro modulo punterebbero alle cartelle `data/` e `results/` vere. Nello stesso commit o si passano i path dall'entry point, o si adatta l'harness | sì |
 | S30 | Duplicated Code | `main.py:63` e `65`: due liste identiche | — | lettura | *Inline Variable* | sì |
-| S31 | Altro: gestione generica delle eccezioni | `main.py:181–183`: ogni errore di un operatore viene solo stampato | R10 | pylint W0718 | registrazione nel log con traccia; il ciclo continua come oggi | sì |
+| S31 | Altro: gestione generica delle eccezioni | `main.py:181–183`: ogni errore di un operatore viene solo stampato | R10 | pylint W0718 | registrazione nel log con traccia; il ciclo continua come oggi. **Prima serve un test:** il ramo 179–183 non è eseguito da nessun test (il golden master non ha operatori che falliscono; i test di sistema coprono file, target ed etichetta). Un dataset con una colonna categorica costante lo attiva (`category_flip` solleva `ValueError` con una sola categoria, `mutation_operator.py:203–204`): da verificare scrivendo il test. Vedi anche B5 | sì |
 | S32 | Long Function | `utils/result_handlers.py:6–62`, `export_streamlined_results` | — | radon CC 13 (C); pylint R1710 | *Split Phase*: trasformazione in righe separata dalla scrittura del file; valori di ritorno coerenti | sì |
 | S33 | Altro: I/O e eccezioni nel caricamento | `data/loader.py:19` (stampa dentro una funzione di libreria), `22` (`raise` senza `from`) | — | pylint W0707 (in `pylint_completo.txt`) | *Move Statements* (stampa al chiamante); `raise … from e` | sì |
 
@@ -126,6 +153,7 @@ Cambiano gli output, quindi vanno in commit `fix(CR1/…)` separati, ciascuno co
 | B2 | La struttura delle cartelle prodotta (`feature_<f>_<timestamp>`) è diversa da quella pubblicata (`results/<ds>/feature_<f>/`) | `main.py:202–221`, `file_utils.py:6–10` | **Allineare** (R4, §4 CR1) |
 | B3 | `glob('results_*.csv')` conta due volte i risultati dopo un nuovo run | `run_analysis_rq1.py:22` | **Correggere** (R5, §4 CR1) |
 | B4 | `sort_values('p_adj')` fallisce se non ci sono sintomi (la colonna non esiste) | `run_analysis_rq1.py:157–162` | **Da decidere** (R12): non compare tra le decisioni della CR1 |
+| B5 | Con una console non UTF-8 (su Windows cp1252, per esempio con l'output rediretto su file) `print` solleva `UnicodeEncodeError` sui caratteri `→`, `Δ`, `⚠️`, `✓`. Il primo errore nasce in `_show_comparison` ed è catturato da `main.py:181`, quindi **tutte le mutazioni falliscono in silenzio** (16 su 16 nel run del golden master); poi `print("✓ …")` a `main.py:189` solleva fuori da ogni `try` e il programma termina con codice 1 **senza scrivere il CSV**. I test non lo vedono perché `capsys` cattura l'output | `mutation_operator.py:54`; `main.py:172`, `174`, `189`, `223–226`; `result_handlers.py:59` (stampato dopo aver scritto il CSV) | **Da decidere**: non è tra le decisioni della CR1, quindi è uno scostamento (§4 del piano di gestione della configurazione). Verificato eseguendo una copia di `main.py` sul campione del golden master con l'output rediretto su file; con `PYTHONIOENCODING=utf-8` lo stesso run produce il CSV di riferimento. Correzione possibile senza cambiare il testo stampato: riconfigurare `sys.stdout` in UTF-8 nell'entry point. Stessa famiglia, oggi senza effetti: `preprocessor.py:41` apre il JSON di configurazione senza `encoding` (pylint W1514) |
 | D1 | `symptom_percent_change = 0` quando il valore pre è 0 | `result_handlers.py:44` | **Lasciare com'è** e documentarlo (§4 CR1) |
 
 ## 5. Fuori perimetro (visti, ma non si toccano)
@@ -151,12 +179,13 @@ Si compila durante il lavoro: un commit può chiudere più smell, uno smell può
 | S34 | P6 | | | aperto |
 | S35–S37 | P7 | | | aperto |
 | B1–B3 | F | | | aperto |
+| B4, B5 | F (solo se approvati) | | | da decidere |
 
 *(All'inizio di ogni passo le righe si dividono per singolo ID.)*
 
 ## 7. Riepilogo
 
-**37 smell** e 4 bug (più una decisione di non intervento).
+**37 smell** e 5 bug (più una decisione di non intervento).
 
 | Smell | N. | ID |
 |---|---|---|
@@ -196,3 +225,4 @@ della [nota della baseline](../../regressione/00_baseline/nota.md)).
 | Versione | Data | Autore | Descrizione |
 |---|---|---|---|
 | 0.1 | 2026-12-12 | Manuel Giordano | Prima stesura da reverse engineering, baseline, pylint, vulture e lettura del codice |
+| 0.2 | 2026-12-14 | Manuel Giordano | Aggiunti il vincolo sull'ordine dei numeri casuali (§2.1) e il bug B5 (codifica della console); precisati S02 (test da eliminare), S14 (solo criteri identici), S16 (selezione delle righe in P6), S23 e S31 (test da scrivere prima), S29 (harness del golden master) |
