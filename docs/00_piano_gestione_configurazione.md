@@ -1,6 +1,6 @@
 # FADE – Piano di gestione della configurazione
 
-> `FADE-SCMP-01` · versione 0.5 · **bozza, da approvare dal gruppo**
+> `FADE-SCMP-01` · versione 0.6 · **bozza, da approvare dal gruppo**
 > Gruppo: Gennaro Francesco Coppola, Manuel Giordano, Claudio Giuseppe Palma – ISTA, Università di Salerno
 
 ---
@@ -215,12 +215,17 @@ Quando tutto il lavoro di una CR è in `Management`, chi fa la verifica (§2) se
 2. **Misure** – si lancia `scripts\istantanea.ps1` con il nome della nuova misura (es. `01_dopo_CR1`) e si
    rifà l'analisi statica con gli stessi comandi di [00_pre_CR1](analisi_statica/00_pre_CR1/nota.md), poi si
    confronta con le misure precedenti.
-3. **Verifica dell'analisi d'impatto** – dal `git diff --stat` tra il tag della baseline precedente e
-   `Management` (es. `git diff --stat BL1-pre-CR1 Management`) si ricava l'elenco dei file davvero
-   modificati (*Actual Impact Set*, AIS) e lo si confronta con quello previsto nella CR (*Candidate Impact
-   Set*, CIS):
-   - precisione = file previsti e davvero modificati ÷ file previsti;
-   - recall = file previsti e davvero modificati ÷ file davvero modificati;
+3. **Verifica dell'analisi d'impatto** – dal diff tra il tag della baseline precedente e `Management`
+   si ricava l'elenco dei file davvero modificati (*Actual Impact Set*, AIS), per esempio con
+   `git diff --stat -M BL1-pre-CR1 Management`. L'opzione `-M` riconosce i file spostati o rinominati, che
+   altrimenti risulterebbero cancellati e ricreati. Ogni file del diff si associa al suo componente
+   (C1–C10; N per i moduli nuovi; `tests/`, `requirements*.txt`, `README.md` come voci a sé), perché con
+   una ristrutturazione i file si spostano e si dividono e il confronto per nome di file non ha senso.
+   L'AIS così ottenuto si confronta con il CIS previsto nella CR (*Candidate Impact Set*): sia con quello
+   approvato (§3.2 della CR) sia con l'ultima revisione registrata, se c'è (§3.4):
+   - precisione = componenti previsti e davvero modificati ÷ componenti previsti;
+   - recall = componenti previsti e davvero modificati ÷ componenti davvero modificati;
+   - per i componenti modificati, la profondità prevista (B/M/A/N/X) confrontata con quella reale;
    - un breve commento su cosa avevamo previsto male e perché.
 4. **Controllo del diff** – contiene solo file previsti dalla CR o da scostamenti registrati, e nessuna
    modifica a misure, dataset o risultati pubblicati.
@@ -255,12 +260,24 @@ Si aggiorna all'inizio di ogni CR. In caso di dubbio fa fede il
 - **R4 / B2** – il codice va allineato alla struttura pubblicata di `results/`: commit `fix` e test;
 - **R5 / B3** – il doppio conteggio nell'analisi statistica si corregge: commit `fix` e test;
 - **R8** – `get_user_defined_conditions` si rimuove insieme al resto del codice morto;
-- **D1** – `symptom_percent_change` vale 0 quando il valore iniziale è 0: si lascia così e si documenta.
+- **D1** – `symptom_percent_change` vale 0 quando il valore iniziale è 0: si lascia così e si documenta;
+- **D2–D4** – le limitazioni accettate nella Test Specification (§5.1.2: A-05, A-06, A-07) si conservano:
+  il refactoring non le corregge.
 
-**Ancora da decidere** (vedi il [catalogo](change-requests/CR1/CR1_catalogo_refactoring.md)):
+**Ancora da decidere** (vedi il [catalogo](change-requests/CR1/CR1_catalogo_refactoring.md), §4):
 
+- **SC-01** – scostamento proposto sul criterio di accettazione 1: le chiamate nei test si aggiornano insieme
+  al refactoring, le asserzioni no ([CR1 §9](change-requests/CR1/CR1_registrabilita_refactoring.md)). Va
+  confermato tra noi e comunicato al Dott. Cannavale;
 - **S24** – sostituire le stringhe di query dei gruppi: cambierebbe l'output in alcuni casi, quindi sarebbe un `fix`;
-- **B4** – `sort_values('p_adj')` fallisce se non ci sono sintomi: non è tra le decisioni approvate.
+- **B4** – `sort_values('p_adj')` fallisce se non ci sono sintomi: non è tra le decisioni approvate;
+- **B5** – con una console non UTF-8 le mutazioni falliscono in silenzio e il CSV non viene scritto;
+- **B6** – su una colonna intera l'incremento tronca il valore e può uscire dal ±5% del range (A-03);
+- **B7** – con pandas 3 una colonna di testo solleva `TypeError` invece del `ValueError` dichiarato (A-04);
+- **B8** – un target inesistente fa terminare il programma con un'eccezione non gestita (A-11).
+
+**Analisi d'impatto:** la stima approvata è nel §3.2 della CR1; la revisione 1 (SIS e CIS) è nel §3.4.
+Alla chiusura si confrontano entrambe con l'AIS (§7 qui sopra).
 
 **Criteri di accettazione:** §7 del documento della CR1, da verificare alla chiusura (§7 qui sopra).
 
@@ -283,3 +300,4 @@ Si aggiorna all'inizio di ogni CR. In caso di dubbio fa fede il
 | 0.3 | 2026-12-13 | Manuel Giordano | Riscritto in forma discorsiva con un riassunto iniziale; aggiunti il verificatore a rotazione e il rapporto di chiusura, perché le CR sono validate dal gruppo |
 | 0.4 | 2026-12-13 | Manuel Giordano | Nuovo modello dei branch: `main` contiene solo le baseline validate (con i tag), `Management` è il branch di lavoro; eliminati i branch intermedi per CR |
 | 0.5 | 2026-12-13 | Manuel Giordano | Aggiunta la CI (GitHub Actions) che esegue i test a ogni pull request; l'ambiente di riferimento è definito da `requirements-lock.txt` ed è quello della CI |
+| 0.6 | 2026-12-14 | Manuel Giordano | §7: l'AIS si ricava con `git diff -M` e si confronta per componente, sia con il CIS approvato sia con la revisione registrata nella CR. Appendice: aggiunti D2–D4, lo scostamento SC-01 e i bug B5–B8 da decidere |
