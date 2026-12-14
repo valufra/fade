@@ -6,7 +6,7 @@
 |---|---|
 | ID | CR1 |
 | Titolo | Operatori di mutazione e sintomi come componenti registrabili e configurabili; refactoring generale del codice |
-| Versione | 0.2 |
+| Versione | 0.3 |
 | Data | 2026-11-17 |
 | Stato | Approvata |
 | Approvazione | 2026-11-25, Dott. Alfonso Cannavale per e-mail (in copia il Prof. Andrea De Lucia); accolte le soluzioni proposte per le decisioni aperte (§4) |
@@ -135,6 +135,64 @@ Circa il **75–80% del codice sorgente** (≈1.300 delle ≈1.700 LOC) viene to
 profondità alta (C1, C5, C6, C7). Il codice nuovo riguarda soprattutto `core/`, le classi base e il
 registro.
 
+### 3.4 Revisioni dell'analisi d'impatto
+
+Le stime dei §3.1–3.3 sono quelle approvate e restano invariate come riferimento. Le revisioni successive
+si registrano qui: le stime dell'analisi d'impatto sono indicative e si possono cambiare, purché
+registrato (§4 del [piano di gestione della configurazione](../../00_piano_gestione_configurazione.md)).
+Alla chiusura della CR precisione e recall si calcolano sia sulla stima approvata sia sull'ultima
+revisione.
+
+#### Revisione 1 – 2026-12-14
+
+Proposta da Manuel Giordano, da rivedere con il gruppo.
+
+**SIS**
+
+| | Componenti |
+|---|---|
+| Approvato (§3.1) | C1, C5, C6, C7 |
+| Rivisto | C1, C2, C3, C5, C6, C7, C8, C9, C10, `requirements.txt`, `README.md` |
+
+Motivo: lo SIS comprende i componenti modificati direttamente per realizzare la CR
+([panoramica §2](../00_panoramica.md)). Quello approvato copre solo registro e parametri, ma il §2 modifica
+direttamente anche:
+
+- C3: codice morto e `is_categorical_dtype`;
+- C8: codice morto e oggetto risultato;
+- C9: codice morto;
+- C10: scomposizione in funzioni e correzione di R5;
+- C2: spostamento, più stampa e rilancio dell'eccezione (S33 del
+  [catalogo](CR1_catalogo_refactoring.md));
+- `requirements.txt` (R9) e `README.md`.
+
+C4 resta fuori, perché il suo contenuto non cambia. In una CR di ristrutturazione lo SIS coincide quasi
+con il CIS.
+
+**CIS: propagazione**
+
+La frase approvata ("C1 → C5, C6, C7, C8, C9 (import) … C3 → C4") segue le dipendenze nel verso opposto
+a quello dell'impatto. Una modifica a un componente si propaga a chi lo usa (matrice §2.3 del reverse
+engineering):
+
+- C5, C6, C7 → C1 (import);
+- C5 e C7 → C8 e C10, tramite i nomi di sintomi e operatori (S); C8 → C10, tramite lo schema del CSV (F).
+  I vincoli trasversali bloccano queste due propagazioni, quindi C10 cambia solo per le modifiche dirette;
+- tutti i moduli → `tests/` (import);
+- `requirements.txt` → `requirements-lock.txt`, che la CI usa per installare l'ambiente;
+- ordine dei numeri casuali (iniezione del generatore) → riferimento del golden master.
+
+**CIS: tabella** (solo le righe che cambiano rispetto al §3.2)
+
+| Comp. | File | Approvato | Rivisto | Motivo |
+|---|---|---|---|---|
+| C10 | `statistical_analysis/run_analysis_rq1.py` | B | **M** | La scomposizione di `main()` in funzioni e la correzione di R5 cambiano funzioni e firme: nella scala della [panoramica §2](../00_panoramica.md) è M |
+| C4 | `config/dataset_config.json` | B | **— (B se si sposta)** | Il contenuto non cambia: il file è modificato solo se viene spostato (da decidere) |
+| C2 | `data/loader.py` | B | B | Oltre a spostamento e import: stampa spostata al chiamante, `raise … from` (S33 del catalogo) |
+| — | `core/`, `mutation/base.py` e moduli degli operatori, `symptoms/`, `io/`, `reporting/` | assente | **N** | Registro, contesto, classi base, runner, I/O e reporting (architettura target, §2). Previsto anche nella [panoramica §5.1](../00_panoramica.md) |
+| — | `requirements-lock.txt` | assente | **M** | Va rigenerato dopo la modifica di `requirements.txt`: la CI installa da questo file, quindi senza rigenerarlo il criterio 7 non è verificato |
+| — | `tests/` | M | M | Import e chiamate aggiornati, asserzioni invariate (scostamento SC-01, §9); eliminazione dei 4 test su `identify_feature_types` (S02); rimozione degli `xfail` dei bug corretti; riferimento del golden master rigenerato una volta (P6) |
+
 ## 4. Decisioni aperte
 
 Il refactoring dovrebbe **preservare il comportamento**. Alcuni difetti emersi, però, sono veri bug:
@@ -198,9 +256,60 @@ Il CIS copre quasi tutto il programma principale, quindi per la CR1 si riesegue 
 | Golden master end-to-end | Comportamento complessivo (rigenerato in modo controllato) |
 | Analisi statistica (C10) | Solo se si applica la correzione di R5 o la scomposizione in funzioni |
 
+## 9. Scostamenti
+
+Modifiche a quanto approvato che cambiano l'output o l'uso, escono dal perimetro o toccano un criterio di
+accettazione (§4 del [piano di gestione della configurazione](../../00_piano_gestione_configurazione.md),
+"le tre domande"). Il testo approvato dei §1–8 resta invariato: in caso di conflitto vale lo scostamento.
+
+### SC-01 – Criterio 1: adattamento dei test nel punto di chiamata
+
+| Campo | Valore |
+|---|---|
+| Data | 2026-12-14 |
+| Stato | **Proposto**, da confermare con il gruppo; da comunicare al Dott. Cannavale (il criterio è stato approvato da lui) |
+| Proposto da | Manuel Giordano |
+| Tocca | Criterio di accettazione 1 (§7). Non tocca V1–V4 né il perimetro |
+
+**Testo approvato:** "Tutti i test unitari e di proprietà preliminari passano senza modifiche alla loro
+logica (sono ammessi solo aggiornamenti degli import)."
+
+**Testo rivisto:**
+
+> I test preliminari passano senza modifiche agli input e alle asserzioni. Sono ammessi: l'aggiornamento
+> degli import; l'aggiornamento del modo in cui i test creano gli oggetti, chiamano le funzioni o
+> reindirizzano i percorsi, nello stesso commit del refactoring che lo rende necessario; l'eliminazione dei
+> test sul codice morto rimosso (S02 del catalogo); la rimozione del marcatore `xfail` quando un bug
+> approvato viene corretto. Verifica: nel diff dei test non cambia nessuna asserzione né alcun dato di input.
+
+**Perché.** Alcuni refactoring del [catalogo](CR1_catalogo_refactoring.md) cambiano il modo in cui i test
+chiamano il codice, senza cambiarne il comportamento:
+
+| Test | Oggi chiama | Dopo il refactoring | Smell |
+|---|---|---|---|
+| `tests/unit/test_mutation_operator.py` | `MutationOperator(df)` e i metodi privati `_introduce_noise`, `_synonym_replacement` | una classe per operatore | S15 |
+| `tests/unit/test_analysis_helpers.py` | `get_applicable_operators(df, col)` | `is_applicable` + registro | S11 |
+| `tests/unit/test_result_handlers.py` | dict con prefissi `pre_`/`post_`; percorsi reindirizzati cambiando `result_handlers.__file__` | oggetto risultato; percorsi centralizzati | S28, S29 |
+| `tests/golden/test_golden_main.py`, `tests/sistema/test_main_input.py` | copia di `main.py` e `result_handlers.__file__` cambiato | runner e percorsi centralizzati | S25, S29 |
+| `tests/unit/test_preprocessor.py` | 4 test su `identify_feature_types` | funzione rimossa | S02 |
+
+Con il testo approvato restavano due strade: rinunciare a una parte del refactoring, oppure conservare
+delle facciate di compatibilità (`MutationOperator` che delega alle nuove classi, metodi privati compresi;
+percorsi ancora calcolati da `result_handlers.__file__`). Le facciate lascerebbero nel codice finale degli
+smell *Middle Man* e impedirebbero S29. Inoltre, con il testo approvato, anche eliminare i test del codice
+morto o togliere un `xfail` dopo una correzione approvata (criterio 8) violerebbe il criterio.
+
+**Come si applica.** Il commit del refactoring aggiorna anche le chiamate nei test che ne dipendono;
+le asserzioni e i dati di input non si toccano. Chi rivede la pull request lo verifica con
+`git diff <base> -- tests`: nessuna riga con `assert` deve risultare aggiunta o tolta. Dove le chiamate
+uguali sono molte (28 in `test_mutation_operator.py`) conviene raccoglierle in una funzione di supporto,
+così si aggiornano in un punto solo. `tests/unit/test_run_analysis_rq1.py` non richiede modifiche se
+`run_analysis_rq1.py` mantiene la costante `RESULTS_DIR`.
+
 ## Cronologia
 
 | Versione | Data | Autore | Descrizione |
 |---|---|---|---|
 | 0.1 | 2026-11-17 | Gruppo FADE ISTA 2026/27 | Prima stesura, inviata per l'approvazione il 2026-11-18 |
 | 0.2 | 2026-12-13 | Manuel Giordano | Stato portato ad *Approvata* (approvazione del 2026-11-25) |
+| 0.3 | 2026-12-14 | Manuel Giordano | Aggiunto il §3.4 con la prima revisione dell'analisi d'impatto (SIS e CIS) e il §9 *Scostamenti* con SC-01 (criterio 1, proposto). Il testo approvato dei §1–8 e il perimetro della CR non cambiano |
