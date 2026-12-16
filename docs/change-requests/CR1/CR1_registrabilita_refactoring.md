@@ -6,7 +6,7 @@
 |---|---|
 | ID | CR1 |
 | Titolo | Operatori di mutazione e sintomi come componenti registrabili e configurabili; refactoring generale del codice |
-| Versione | 0.3 |
+| Versione | 1.1 |
 | Data | 2026-11-17 |
 | Stato | Approvata |
 | Approvazione | 2026-11-25, Dott. Alfonso Cannavale per e-mail (in copia il Prof. Andrea De Lucia); accolte le soluzioni proposte per le decisioni aperte (§4) |
@@ -267,7 +267,7 @@ accettazione (§4 del [piano di gestione della configurazione](../../00_piano_ge
 | Campo | Valore |
 |---|---|
 | Data | 2026-12-14 |
-| Stato | **Proposto**, da confermare con il gruppo; da comunicare al Dott. Cannavale (il criterio è stato approvato da lui) |
+| Stato | **Approvato** dal gruppo il 2026-12-16 |
 | Proposto da | Manuel Giordano |
 | Tocca | Criterio di accettazione 1 (§7). Non tocca V1–V4 né il perimetro |
 
@@ -313,3 +313,4 @@ così si aggiornano in un punto solo. `tests/unit/test_run_analysis_rq1.py` non 
 | 0.1 | 2026-11-17 | Gruppo FADE ISTA 2026/27 | Prima stesura, inviata per l'approvazione il 2026-11-18 |
 | 0.2 | 2026-12-13 | Manuel Giordano | Stato portato ad *Approvata* (approvazione del 2026-11-25) |
 | 0.3 | 2026-12-14 | Manuel Giordano | Aggiunto il §3.4 con la prima revisione dell'analisi d'impatto (SIS e CIS) e il §9 *Scostamenti* con SC-01 (criterio 1, proposto). Il testo approvato dei §1–8 e il perimetro della CR non cambiano |
+| 1.1 | 2026-12-15 | Manuel Giordano | Numerazione allineata alla regola delle versioni del piano di gestione della configurazione: la 0.2 approvata vale come 1.0, la 0.3 diventa 1.1. Lo scostamento SC-01 è deciso dal gruppo, senza comunicazione al Dott. Cannavale, e approvato il 2026-12-16 |

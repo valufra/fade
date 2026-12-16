@@ -1,6 +1,6 @@
 # CR1 – Catalogo smell → refactoring
 
-> Versione 0.3 – 2026-12-14. **Stato: bozza, da rivedere dal gruppo.**
+> Versione 1.0 – 2026-12-16. **Stato: approvato dal gruppo.** Documento interno di lavoro, non inviato ai docenti.
 > Codice analizzato: `src/` al commit `dc5ce14` (identico alla baseline `33a9dd3`).
 >
 > Collega i rischi del [reverse engineering](../../01_reverse_engineering.md) (R1–R12) agli smell del codice,
@@ -252,3 +252,4 @@ della [nota della baseline](../../regressione/00_baseline/nota.md)).
 | 0.1 | 2026-12-12 | Manuel Giordano | Prima stesura da reverse engineering, baseline, pylint, vulture e lettura del codice |
 | 0.2 | 2026-12-14 | Manuel Giordano | Aggiunti il vincolo sull'ordine dei numeri casuali (§2.1) e il bug B5 (codifica della console); precisati S02 (test da eliminare), S14 (solo criteri identici), S16 (selezione delle righe in P6), S23 e S31 (test da scrivere prima), S29 (harness del golden master) |
 | 0.3 | 2026-12-14 | Manuel Giordano | Aggiunti le anomalie della Test Specification al §4 (colonne *Anomalia* e *Quando*; nuovi B6–B8 e D2–D4), il §2.2 sui test (scostamento SC-01 della CR1) e S38 (`_load_config`); S11 spostato in P3 e S12 in P4; S31 mantiene il messaggio a console; R11 tra i fuori perimetro |
+| 1.0 | 2026-12-16 | Manuel Giordano | Approvato dal gruppo. Contenuto identico alla 0.3 |

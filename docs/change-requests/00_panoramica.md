@@ -1,6 +1,6 @@
 # FADE – Change Request: panoramica e convenzioni
 
-> Versione 0.2 – 2026-12-13. Baseline: commit `33a9dd3`, branch `Management`.
+> Versione 1.0 – 2026-12-15. Baseline: commit `33a9dd3`, branch `Management`.
 > Le tre CR sono state **approvate il 2026-11-25**.
 >
 > Questo documento raccoglie ciò che è comune alle tre Change Request (CR): convenzioni, vincoli
@@ -140,3 +140,4 @@ partenza, descritta in dettaglio nel test plan.
 |---|---|---|---|
 | 0.1 | 2026-11-17 | Gruppo FADE ISTA 2026/27 | Prima stesura |
 | 0.2 | 2026-12-13 | Manuel Giordano | Registrata l'approvazione delle tre CR (2026-11-25) |
+| 1.0 | 2026-12-15 | Manuel Giordano | Versione portata a 1.0 perché il documento è approvato insieme alle tre CR (regola delle versioni del piano di gestione della configurazione). Contenuto identico alla 0.2 |

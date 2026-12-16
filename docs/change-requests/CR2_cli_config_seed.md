@@ -6,7 +6,7 @@
 |---|---|
 | ID | CR2 |
 | Titolo | Interfaccia a riga di comando non interattiva, file di configurazione dell'esecuzione e seed riproducibile |
-| Versione | 0.2 |
+| Versione | 1.0 |
 | Data | 2026-11-17 |
 | Stato | Approvata |
 | Approvazione | 2026-11-25, Dott. Alfonso Cannavale per e-mail (in copia il Prof. Andrea De Lucia); accolte le soluzioni proposte per le decisioni aperte (§4) |
@@ -147,3 +147,4 @@ obbligatoriamente, ma si consiglia comunque l'esecuzione completa prima del merg
 |---|---|---|---|
 | 0.1 | 2026-11-17 | Gruppo FADE ISTA 2026/27 | Prima stesura, inviata per l'approvazione il 2026-11-18 |
 | 0.2 | 2026-12-13 | Manuel Giordano | Stato portato ad *Approvata* (approvazione del 2026-11-25) |
+| 1.0 | 2026-12-15 | Manuel Giordano | Versione portata a 1.0 perché il documento è approvato (regola delle versioni del piano di gestione della configurazione). Contenuto identico alla 0.2 |

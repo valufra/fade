@@ -1,6 +1,6 @@
 # FADE – Piano di gestione della configurazione
 
-> `FADE-SCMP-01` · versione 0.6 · **bozza, da approvare dal gruppo**
+> `FADE-SCMP-01` · versione 0.7 · **bozza, da approvare dal gruppo**
 > Gruppo: Gennaro Francesco Coppola, Manuel Giordano, Claudio Giuseppe Palma – ISTA, Università di Salerno
 
 ---
@@ -63,7 +63,8 @@ Due attenzioni:
 
 - i test preliminari si toccano solo negli import; il **golden master** si rigenera al massimo una volta
   per CR, in un commit dedicato;
-- ogni documento ha una versione (`0.x` finché è bozza, `1.0` quando è approvato) e una cronologia in fondo.
+- ogni documento ha una versione (`0.x` finché è bozza, `1.0` quando è approvato, poi `1.1`, `1.2`… per le
+  revisioni successive) e una cronologia in fondo.
 
 **Non si modificano mai:** le misure già registrate (`docs/regressione/`, `docs/analisi_statica/`,
 `docs/esecuzione_pre_modifica/`; una nuova misura va in una cartella nuova), i dataset in `data/` e i
@@ -92,7 +93,8 @@ Ogni baseline, da `BL1-pre-CR1` in poi, si porta su `main` e il suo tag si mette
 al §4): `main` contiene sempre l'ultima baseline. Il sistema originale resta recuperabile dal tag `BL0-originale`.
 
 I tag si creano con `git tag -a <nome> -m "<descrizione>"` e si pubblicano sul remoto con
-`git push origin <nome>`. Per ora non ne esiste ancora nessuno.
+`git push origin <nome>`. Per ora esiste solo `BL0-originale`, sul commit `33a9dd3`: è il commit da cui
+è stato creato il fork (`alfcan/fade`, branch `main`).
 
 ## 4. Come si fa una modifica
 
@@ -135,8 +137,6 @@ Alcune cose della CR sono indicative per natura e cambiarle è normale, purché 
 target, le firme delle interfacce, le stime dell'analisi d'impatto, l'ordine dei passi.
 
 ### Branch e commit
-
-*I branch sono ancora da confermare tra noi.*
 
 Usiamo due branch fissi, ciascuno con un compito preciso:
 
@@ -261,14 +261,14 @@ Si aggiorna all'inizio di ogni CR. In caso di dubbio fa fede il
 - **R5 / B3** – il doppio conteggio nell'analisi statistica si corregge: commit `fix` e test;
 - **R8** – `get_user_defined_conditions` si rimuove insieme al resto del codice morto;
 - **D1** – `symptom_percent_change` vale 0 quando il valore iniziale è 0: si lascia così e si documenta;
+- **SC-01** – criterio di accettazione 1: le chiamate nei test si aggiornano insieme al refactoring, le
+  asserzioni e i dati di input no ([CR1 §9](change-requests/CR1/CR1_registrabilita_refactoring.md)).
+  Approvato dal gruppo il 2026-12-16;
 - **D2–D4** – le limitazioni accettate nella Test Specification (§5.1.2: A-05, A-06, A-07) si conservano:
   il refactoring non le corregge.
 
 **Ancora da decidere** (vedi il [catalogo](change-requests/CR1/CR1_catalogo_refactoring.md), §4):
 
-- **SC-01** – scostamento proposto sul criterio di accettazione 1: le chiamate nei test si aggiornano insieme
-  al refactoring, le asserzioni no ([CR1 §9](change-requests/CR1/CR1_registrabilita_refactoring.md)). Va
-  confermato tra noi e comunicato al Dott. Cannavale;
 - **S24** – sostituire le stringhe di query dei gruppi: cambierebbe l'output in alcuni casi, quindi sarebbe un `fix`;
 - **B4** – `sort_values('p_adj')` fallisce se non ci sono sintomi: non è tra le decisioni approvate;
 - **B5** – con una console non UTF-8 le mutazioni falliscono in silenzio e il CSV non viene scritto;
@@ -301,3 +301,4 @@ Alla chiusura si confrontano entrambe con l'AIS (§7 qui sopra).
 | 0.4 | 2026-12-13 | Manuel Giordano | Nuovo modello dei branch: `main` contiene solo le baseline validate (con i tag), `Management` è il branch di lavoro; eliminati i branch intermedi per CR |
 | 0.5 | 2026-12-13 | Manuel Giordano | Aggiunta la CI (GitHub Actions) che esegue i test a ogni pull request; l'ambiente di riferimento è definito da `requirements-lock.txt` ed è quello della CI |
 | 0.6 | 2026-12-14 | Manuel Giordano | §7: l'AIS si ricava con `git diff -M` e si confronta per componente, sia con il CIS approvato sia con la revisione registrata nella CR. Appendice: aggiunti D2–D4, lo scostamento SC-01 e i bug B5–B8 da decidere |
+| 0.7 | 2026-12-15 | Manuel Giordano | Branch confermati dal gruppo; creato il tag `BL0-originale`; regola delle versioni estesa alle revisioni (1.1, 1.2…); SC-01 approvato dal gruppo (2026-12-16) e spostato tra le decisioni prese |
