@@ -31,16 +31,17 @@ Engineering and IT Management – insegnamento *Ingegneria del Software – Tecn
 | Versione | Data | Autore   | Descrizione |
 |---|---|----------|---|
 | 0.1 | 2026-12-05 | Manuel Giordano | Prima stesura: esecuzione della suite di test sul sistema originale, prima di qualsiasi Change Request |
+| 0.2 | 2026-12-17 | Manuel Giordano | Riferimenti aggiornati: la Test Specification è stata divisa in Test Case Specification e Test Model Specification ([R2]), con la stessa numerazione delle sezioni; file rinominato in `04_test_execution_report.md`. Esiti e contenuto invariati |
 
 ### 0.5 Status
 
-**Draft** (v0.1).
+**Draft** (v0.2).
 
 ### 0.6 Introduction
 
 Il documento riporta l'esecuzione dei test di **FADE** (*Fairness Assessment under Dataset Evolution*) sul
 sistema così come è stato fornito, **prima** delle Change Request CR1–CR3 ([R4]). I test case eseguiti sono
-quelli della Test Specification FADE-TS-01 ([R2]), con gli stessi identificatori TC-xx.
+quelli della Test Case Specification FADE-TCS-01 ([R2]), con gli stessi identificatori TC-xx.
 
 Il documento è la **baseline** dei test: dopo ogni Change Request la suite verrà rieseguita nello stesso
 ambiente e gli esiti saranno confrontati con quelli registrati qui. I test che falliscono già sul sistema
@@ -94,7 +95,7 @@ suoi esiti sono ricondotti ai test case tramite la traceability matrix di [R2] �
 | ID | Riferimento |
 |---|---|
 | [R1] | ISO/IEC/IEEE 29119-3:2021, *Software and systems engineering – Software testing – Part 3: Test documentation* |
-| [R2] | `docs/02_test_specification.md` – Test Specification FADE-TS-01, v0.4 (commit `fd0bd20`): test case, risultati attesi, traceability matrix (§4.2), anomalie A-xx (§5.1) |
+| [R2] | Test specification del sistema: `docs/03_test_case_specification.md` – Test Case Specification FADE-TCS-01 (test case, risultati attesi, traceability matrix §4.2, anomalie A-xx §5.1) e `docs/03_test_model_specification.md` – Test Model Specification FADE-TMS-01 (test model, §1). Al momento dell'esecuzione erano un unico documento, `docs/02_test_specification.md` – Test Specification FADE-TS-01 v0.4 (commit `fd0bd20`); la divisione non ha cambiato la numerazione delle sezioni |
 | [R3] | `docs/01_reverse_engineering.md` – architettura, comportamento, rischi R1–R12 |
 | [R4] | `docs/change-requests/00_panoramica.md` e CR1–CR3 |
 | [R5] | Output integrale dell'esecuzione, in `docs/esecuzione_pre_modifica/`: `ambiente.txt`, `requirements-lock.txt`, `esecuzione_1.txt`, `pytest_suite.txt`, `pytest.xml`, `coverage.json`, `esecuzione_2.txt`, `pytest_bug_noto_runxfail.txt`, `verifica_finale.txt` |
@@ -111,7 +112,7 @@ suoi esiti sono ricondotti ai test case tramite la traceability matrix di [R2] �
 | Esecuzione 1, Esecuzione 2 | Le due procedure eseguite (§2.1) |
 | EV-xx | Evento del test execution log (§2.2) |
 | IR-xx | Test incident report (§3) |
-| A-xx | Anomalia della Test Specification ([R2] §5.1) |
+| A-xx | Anomalia della Test Case Specification ([R2] §5.1) |
 | TC-xx, TM-xx, CI-xx, DS-xx, PRE-xx | Test case, test model, coverage item, dato di test, precondizione di [R2] |
 
 ### 0.10 Convenzioni per gli incident report

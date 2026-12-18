@@ -1,8 +1,9 @@
-# FADE – Test Specification
+# FADE – Test Case Specification
 
-> Parte I – Test Model Specification (§1) · Parte II – Test Case Specification (§2)
+> Test coverage item e test case (§2) · Traceability matrix (§4) · Anomalie e punti aperti (§5).
+> I test model (§1) sono nella Test Model Specification [R8].
 >
-> Documento redatto secondo la ISO/IEC/IEEE 29119-3:2021 (sezioni 5.2, 8.2, 8.3).
+> Documento redatto secondo la ISO/IEC/IEEE 29119-3:2021 (sezioni 5.2, 8.3).
 > Le sezioni e i campi dello standard sono indicati con il loro nome inglese.
 
 ---
@@ -11,7 +12,7 @@
 
 ### 0.1 Unique identifier
 
-`FADE-TS-01`
+`FADE-TCS-01` 
 
 ### 0.2 Issuing organization
 
@@ -35,10 +36,11 @@ Engineering and IT Management – insegnamento *Ingegneria del Software – Tecn
 | 0.3 | 2026-12-05 | Manuel Giordano | Traceability matrix (§4.2) completata: ogni test case ha almeno un metodo pytest; i test case con anomalia aperta sono implementati con `xfail(strict=True)`. TC-59: percentuale portata da 20 a 50 (sempre classe P1), perché con il 20% l'anomalia A-03 non è osservabile |
 | 0.4 | 2026-12-05 | Manuel Giordano | Strategia comune (§1.1): dichiarata l'eccezione alla ripetibilità per TC-27 e TC-76 (input generati da hypothesis), richiamata anche in TC-27, TC-76 e nel tailored conformance; corretto il rimando alla precondizione sui generatori casuali (PRE-02, non PRE-03) |
 | 0.5 | 2026-12-05 | Manuel Giordano | Test item (§0.7) e [R3] identificati con il commit `33a9dd3`, l'unico che ha modificato `src/` e `README.md`, invece di `b20a155`, che era solo l'ultimo commit al momento della prima stesura |
+| 0.6 | 2026-12-17 | Manuel Giordano | Test Specification divisa in due documenti: questo, la Test Case Specification (`FADE-TCS-01`, file `03_test_case_specification.md`), e la Test Model Specification [R8] (`FADE-TMS-01`), che riceve la Parte I. La numerazione delle sezioni non cambia. Aggiornati §0.6, il tailored conformance e i rimandi al §1 |
 
 ### 0.5 Status
 
-**Draft** (v0.5). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
+**Draft** (v0.6). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
 
 ### 0.6 Introduction
 
@@ -46,7 +48,7 @@ Il documento specifica i test di **FADE** (*Fairness Assessment under Dataset Ev
 esistente su cui il gruppo applicherà tre Change Request (CR1–CR3, [R5]). Prima di modificarlo serve una
 rete di test di regressione che descriva il comportamento richiesto del sistema attuale.
 
-I test sono progettati **in avanti**: dalla test basis (§0.10) si ricavano i test model (§1), dai test model i
+I test sono progettati **in avanti**: dalla test basis (§0.10) si ricavano i test model ([R8] §1), dai test model i
 test coverage item (§2.2), dai coverage item i test case (§2.3). Solo alla fine la traceability matrix (§4)
 associa ogni test case al metodo pytest che lo implementa. Le parti del sistema per cui la specifica non
 dice nulla sono coperte con risultati attesi presi dal comportamento osservato, dichiarati come
@@ -56,8 +58,9 @@ Fa eccezione un piccolo insieme di **limitazioni accettate**: il gruppo ha decis
 refactoring (§5.2), quindi il loro risultato atteso è il comportamento attuale, dichiarato come *another
 source* (AS-dec) e accompagnato da una possibile soluzione (§5.1).
 
-Il documento è la **test specification** (3.23) del test item. Riunisce la Test Model Specification
-(Parte I, §1) e la Test Case Specification (Parte II, §2), con la traceability matrix (§4).
+Il documento è la **test case specification** del test item e contiene anche la traceability matrix (§4).
+Insieme alla Test Model Specification [R8] forma la **test specification** (3.23). La test basis (§0.10), il
+glossario (§0.9) e le convenzioni (§0.11) di questo documento valgono anche per [R8].
 
 ### 0.7 Scope
 
@@ -72,18 +75,14 @@ Il documento è la **test specification** (3.23) del test item. Riunisce la Test
 
 Il documento dichiara una conformità *tailored* alla ISO/IEC/IEEE 29119-3:2021.
 
-Lo standard descrive la Test model specification e la Test case specification come documenti distinti.
-Qui sono **combinate in un unico documento**: condividono informazioni comuni, test basis, glossario e
-convenzioni, e così la catena TM → CI → TC resta tracciabile in un solo documento.
-
 | Documento dello standard | Stato | Motivazione |
 |---|---|---|
-| Test model specification (8.2) | **Prodotto** (Parte I, §1) | Combinato con la Test case specification |
-| Test case specification (8.3) | **Prodotto** (Parte II, §2) | Combinato con la Test model specification |
+| Test model specification (8.2) | **Prodotto** in un documento separato, [R8] | |
+| Test case specification (8.3) | **Prodotto** (§2) | Contiene la test basis, il glossario e le convenzioni comuni anche a [R8] |
 | Test traceability matrix (3.26) | **Prodotta** (§4) | |
-| Test procedure specification (8.4) | Omesso | I test case sono automatici e indipendenti: ognuno fissa i generatori casuali (salvo gli input generati di TC-27 e TC-76, §1.1) e usa una propria cartella temporanea, quindi l'ordine di esecuzione non influisce sugli esiti. Le condizioni comuni di esecuzione sono le precondizioni di §2.1.1, richiamate dai test case |
+| Test procedure specification (8.4) | Omesso | I test case sono automatici e indipendenti: ognuno fissa i generatori casuali (salvo gli input generati di TC-27 e TC-76, [R8] §1.1) e usa una propria cartella temporanea, quindi l'ordine di esecuzione non influisce sugli esiti. Le condizioni comuni di esecuzione sono le precondizioni di §2.1.1, richiamate dai test case |
 | Test data requirements, Test environment requirements | Omessi come documenti separati | I dati di test sono definiti in §2.1.2 e negli input dei test case; i requisiti d'ambiente sono le precondizioni di §2.1.1 |
-| Organizational test policy, Organizational test practices, Test plan | Non prodotti in questo documento | Fuori dall'ambito della specifica. Per l'estratto di strategia si usa [R5] §4 (§1.1) |
+| Organizational test policy, Organizational test practices, Test plan | Non prodotti in questo documento | Fuori dall'ambito della specifica. Per l'estratto di strategia si usa [R5] §4 ([R8] §1.1) |
 | Test status report, Test completion report, Test execution log, readiness report, Incident report | Non prodotti in questo documento | Riguardano l'esecuzione e sono trattati nel report di esecuzione. Le anomalie di §5 non sono incident report: segnalano dove il comportamento osservato contraddice la specifica |
 
 ### 0.8 References
@@ -97,6 +96,7 @@ convenzioni, e così la catena TM → CI → TC resta tracciabile in un solo doc
 | [R5] | `docs/change-requests/00_panoramica.md` e CR1–CR3 |
 | [R6] | Codice sorgente `src/` (docstring e commenti) e `src/config/dataset_config.json` |
 | [R7] | Dati versionati usati come oracolo: `results/*.csv` (risultati pubblicati dagli autori), `tests/golden/` (campione e riferimento) |
+| [R8] | `docs/03_test_model_specification.md` – Test Model Specification FADE-TMS-01: strategia comune (§1.1) e test model TM-01…TM-12 (§1.2–§1.13) |
 
 ### 0.9 Glossary
 
@@ -185,260 +185,14 @@ ai vincoli trasversali ([R5] §3):
 | Bassa | Componenti con modifiche superficiali (C2, C9) |
 
 ---
-## 1. Parte I – Test model specification (8.2)
+## 1. Test model specification (8.2)
 
-### 1.1 Estratto di strategia comune a tutti i test model
-
-Non esiste un test plan. Il *test strategy extract* di ogni test model parte da questi elementi comuni,
-ricavati da [R5] §4 (attività preliminare: test di caratterizzazione):
-
-| Elemento | Contenuto |
-|---|---|
-| Obiettivo | Fissare il comportamento richiesto del sistema prima delle CR1–CR3, in modo da rilevare ogni regressione introdotta dalle modifiche |
-| Progettazione | Black-box, dai requisiti di §0.10, con una sola tecnica dichiarata per ogni test model ([R2]) |
-| Oracolo | La specifica (REQ-xx). Dove la specifica non dice nulla: comportamento osservato, dichiarato (AS-oss). I difetti sono segnalati (§5), non fissati come attesi, salvo le limitazioni che il gruppo ha deciso di conservare (AS-dec) |
-| Casualità | Il sistema non ha un seed ([R4] rischio R2): i generatori casuali sono fissati dall'esterno (PRE-02). Per gli operatori casuali si verificano proprietà (limiti, conteggi, invarianti) invece di valori esatti. **Eccezione: TC-27 e TC-76** sono test basati su proprietà, con input generati dalla libreria hypothesis. hypothesis usa un proprio generatore, non fissato da PRE-02: a ogni esecuzione prova esempi diversi (circa 100) e ripropone per primi quelli che in passato hanno fatto fallire il test, conservati nella cartella locale `.hypothesis/`. Non sono resi ripetibili per scelta: la proprietà deve valere per ogni input, quindi su un codice corretto l'esito non cambia e il numero di test resta lo stesso; un fallimento che compare in una sola esecuzione indica un difetto reale, e l'input che lo provoca, riportato da hypothesis, va registrato |
-| Automazione | pytest, con i dati di test di §2.1.2 |
-| Criterio di completamento | Ogni test coverage item del test model è esercitato da almeno un test case |
-| Limite noto | L'oracolo del golden master (TC-101) dipende dall'ordine in cui il codice consuma il generatore casuale: CR1 e CR2 lo cambieranno e il riferimento andrà rigenerato una volta, in modo controllato ([R5] §4) |
-
-### 1.2 TM-01 – Importabilità dei moduli
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-01 |
-| Objective | Verificare che tutti i moduli del sistema si importino con le dipendenze dichiarate, prima di ogni altro test |
-| Priority | Alta |
-| Test strategy extract | Livello di sistema (verifica di installazione). Tecnica: test basato sui requisiti, un coverage item per ogni modulo dell'architettura documentata. Criterio: 100% dei moduli |
-| Test model | Elenco dei moduli di [R3] *Architecture*: `data.loader`, `data.preprocessor`, `analysis.symptom_calculator`, `mutation.mutation_operator`, `utils.analysis_helpers`, `utils.file_utils`, `utils.result_handlers`, `statistical_analysis.run_analysis_rq1`. `main.py` è escluso: è uno script, esercitato dagli scenari di TM-12 |
-| Traceability | REQ-01 |
-
-### 1.3 TM-02 – Caricamento del dataset (C2)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-02 |
-| Objective | Verificare il caricamento di un CSV e la segnalazione dei file non caricabili |
-| Priority | Bassa |
-| Test strategy extract | Livello di unità. Tecnica: partizione in classi di equivalenza (valide e non valide) sull'input. Criterio: ogni classe almeno una volta |
-| Test model | Vedi tabella sotto |
-| Traceability | REQ-02 |
-
-| Input | Classe | Tipo |
-|---|---|---|
-| Percorso del file | EC-02.1 file esistente con contenuto CSV valido | Valida |
-| | EC-02.2 file inesistente | Non valida |
-| | EC-02.3 file esistente non interpretabile come CSV (vuoto) | Non valida |
-
-### 1.4 TM-03 – Pulizia del dataset (C3)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-03 |
-| Objective | Verificare esclusione delle feature configurate, rimozione dei valori mancanti e assenza di trasformazioni non richieste |
-| Priority | Media |
-| Test strategy extract | Livello di unità (`clean_data_only` e i metodi che usa: `_load_config`, `drop_ignored_features`, `handle_missing_values`). Tecnica: partizione in classi di equivalenza per ciascuna condizione di input, più le proprietà dell'uscita verificate su una classe valida. Criterio: ogni classe almeno una volta; le classi non valide una alla volta. Si aggiunge una classe per ciascuno dei 4 dataset reali, perché la pulizia determina le righe su cui lavora tutto il sistema |
-| Test model | Vedi tabella sotto |
-| Traceability | REQ-03, REQ-04, REQ-05, REQ-06 |
-
-| Condizione | Classe | Tipo |
-|---|---|---|
-| File di configurazione | EC-03.1 presente e leggibile | Valida |
-| | EC-03.2 assente o illeggibile | Valida (ripiego sui valori di default) |
-| Nome del dataset | EC-03.3 non indicato (`None`) | Valida |
-| | EC-03.4 configurato, tutte le feature da escludere presenti | Valida |
-| | EC-03.5 configurato, feature da escludere in parte assenti | Valida |
-| | EC-03.6 non configurato | Valida |
-| Valori mancanti | EC-03.7 nessuno | Valida |
-| | EC-03.8 `?` | Valida |
-| | EC-03.9 NaN / `None` | Valida |
-| | EC-03.10 più celle mancanti nella stessa riga | Valida |
-| | EC-03.11 `?` in una colonna altrimenti numerica | Valida |
-| | EC-03.12 tutte le righe con almeno un mancante | Non valida |
-| Input | EC-03.13 DataFrame vuoto | Non valida |
-| | EC-03.14 oggetto che non è un DataFrame | Non valida |
-| Proprietà dell'uscita | EC-03.15 il DataFrame di input non è modificato | – |
-| | EC-03.16 nessun one-hot encoding (colonne invariate) | – |
-| | EC-03.17 le statistiche di pulizia sono azzerate a ogni chiamata | – |
-| Dataset reali | EC-03.18 `adult.csv`, `bank.csv`, `compas.csv`, `diabetic.csv` | Valida |
-
-### 1.5 TM-04 – Metriche di distribuzione (C5)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-04 |
-| Objective | Verificare i valori di Gini Index, Shannon Entropy, Simpson Diversity e Imbalance Ratio e i loro intervalli documentati |
-| Priority | Alta |
-| Test strategy extract | Livello di unità (le 4 funzioni di modulo). Tecnica: classi di equivalenza sulla forma della distribuzione, con analisi dei valori limite (0 elementi, 1 categoria); proprietà degli intervalli verificate su input generati. Criterio: ogni classe per ciascuna delle 4 metriche, più la proprietà di intervallo di ciascuna metrica |
-| Test model | Vedi tabella sotto |
-| Traceability | REQ-08, REQ-09, REQ-10, REQ-11 |
-
-| Input | Classe | Nota |
-|---|---|---|
-| Serie di valori categorici | D0 vuota | Limite inferiore: 0 elementi |
-| | D1 una sola categoria | Limite: S = 1 |
-| | D2 S ≥ 2 categorie con frequenze uguali | |
-| | D3 S ≥ 2 categorie con frequenze diverse | |
-| Uscita | Intervalli: Gini ∈ [0, 1); Shannon ∈ [0, ln S]; Simpson ∈ [1/S, 1]; Imbalance Ratio ∈ (0, 1] | Per serie non vuote |
-
-### 1.6 TM-05 – Inferenza dei gruppi (C5)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-05 |
-| Objective | Verificare la scelta dei gruppi privilegiato e non privilegiato per ogni combinazione di condizioni |
-| Priority | Alta |
-| Test strategy extract | Livello di unità (`infer_group_conditions`). Tecnica: tabella di decisione, più analisi dei valori limite sulla soglia dei 20 valori distinti. Criterio: ogni regola della tabella e ciascuno dei due valori limite |
-| Test model | Tabella di decisione sotto |
-| Traceability | REQ-15, REQ-16 |
-
-| Condizione | R1 | R2 | R3 | R4 | R5 | R6 | R7 |
-|---|---|---|---|---|---|---|---|
-| C1 la feature esiste | F | T | T | T | T | T | T |
-| C2 numerica con > 20 valori distinti | – | T | T | T | F | F | F |
-| C3 entrambe le metà (≤ mediana, > mediana) non vuote | – | F | T | T | – | – | – |
-| C4 tasso positivo della metà ≤ mediana < tasso della metà > mediana | – | – | T | F | – | – | – |
-| C5 esistono categorie con tasso positivo diverso | – | – | – | – | T | T | F |
-| C6 il tasso minimo o massimo è condiviso da più categorie | – | – | – | – | F | T | – |
-| **Azione** | errore | nessun gruppo | U = ≤ mediana, P = > mediana | U = > mediana, P = ≤ mediana | U = categoria a tasso minimo, P = a tasso massimo | come R5, tra pari merito la prima in ordine | nessun gruppo |
-
-U = condizione del gruppo non privilegiato, P = del privilegiato. "Nessun gruppo" = `(None, None)`.
-Valori limite su C2: feature numerica con esattamente 20 valori distinti (C2 = F) e con 21 (C2 = T).
-R5 si applica anche alle feature numeriche con ≤ 20 valori distinti ("categorical/discrete", [R3]).
-
-### 1.7 TM-06 – Calcolo dei sintomi di una feature (C5)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-06 |
-| Objective | Verificare l'insieme e i valori dei 13 sintomi al variare del tipo di feature e di target, e la validazione dell'input |
-| Priority | Alta |
-| Test strategy extract | Livello di unità (`SymptomCalculator`). Tecnica: classi di equivalenza su feature analizzata, target e input del costruttore, più valore limite sul denominatore delle metriche di sbilanciamento (tasso positivo globale = 0). Criterio: ogni classe almeno una volta |
-| Test model | Vedi tabella sotto |
-| Traceability | REQ-07, REQ-08…REQ-14, REQ-16, REQ-17, REQ-18 |
-
-| Condizione | Classe | Tipo |
-|---|---|---|
-| Feature analizzata | F1 categorica binaria | Valida |
-| | F2 categorica con più di 2 categorie | Valida |
-| | F3 numerica | Valida |
-| | F4 senza gruppi inferibili | Valida |
-| Target | T1 binario 0/1 | Valida |
-| | T2 numerico con > 20 valori distinti | Valida |
-| | T3 binario con tasso positivo globale = 0 | Valida (valore limite del denominatore) |
-| | T4 etichetta positiva diversa da 1 | Valida |
-| Costruttore | K1 input che non è un DataFrame | Non valida |
-| | K2 target non presente | Non valida |
-| | K3 input valido | Valida |
-| Proprietà | insieme dei nomi dei sintomi; ripetibilità della Mutual Information a seed fissato | – |
-
-### 1.8 TM-07 – Selezione degli operatori applicabili (C7)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-07 |
-| Objective | Verificare che a ogni tipo di feature siano associati gli operatori previsti e applicabili |
-| Priority | Alta |
-| Test strategy extract | Livello di unità (`get_applicable_operators`). Tecnica: classi di equivalenza sul tipo della colonna. Criterio: ogni classe almeno una volta |
-| Test model | Classi: E1 numerica (intera); E2 testuale; E3 booleana (binaria, ma considerata numerica da pandas) |
-| Traceability | REQ-19 |
-
-### 1.9 TM-08 – Operatori di mutazione (C6)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-08 |
-| Objective | Verificare che ogni operatore rispetti i limiti documentati, non abbia effetti collaterali e rifiuti gli input non validi |
-| Priority | Alta |
-| Test strategy extract | Livello di unità (`MutationOperator`). Tecnica: category partition. Le scelte `[error]` sono provate una volta per operatore, le scelte `[single]` una volta sola. Gli operatori sono casuali: l'oracolo verifica proprietà (conteggi, limiti, tipo, invarianti). Criterio: tutti i frame di test elencati in §2.2 |
-| Test model | Categorie e scelte sotto |
-| Traceability | REQ-20…REQ-26 |
-
-| Categoria | Scelte |
-|---|---|
-| Operatore | O1 `increment_decrement_feature` · O2 `scale_values` · O3 `category_flip` · O4 `replace_synonyms` · O5 `add_noise` |
-| Colonna | K1 esistente e di tipo adatto · K2 inesistente `[error]` · K3 di tipo non adatto `[error]` (O1, O2: colonna testuale; O3: una sola categoria) |
-| Tipo numerico `[if O1 o O2]` | N1 reale · N2 intero |
-| Percentuale di righe `[if O1, O2, O4, O5]` | P1 interna a (0, 100) · P2 = 0 `[single]` · P3 < 0 `[error]` · P4 > 100 `[error]` |
-| Percentuale di parole `[if O4]` | W1 in [0, 100] · W2 fuori da [0, 100] `[error]` |
-| Contenuto `[if O4]` | T1 parole con sinonimi WordNet · T2 parola senza sinonimi `[single]` · T3 valori mancanti `[single]` |
-| Valori distinti `[if O5]` | V1 ≤ 45 (modalità categorica) · V2 esattamente 45 `[single]` (valore limite) · V3 > 45 (testo libero) · V4 valori di 1 carattere `[single]` |
-| Generatori casuali | G1 stesso seed in due esecuzioni |
-
-Proprietà verificate dall'oracolo: DataFrame di partenza invariato; modificata solo la colonna indicata;
-righe modificate ≤ percentuale; scostamento ≤ 5% del range (O1); fattore in [0,8; 1,2] (O2); tipo intero
-conservato (O1, O2); valori ⊆ categorie esistenti (O3); sostituzioni con sinonimi WordNet (O4); stessa
-mutazione per categoria (O5, modalità categorica); riepilogo a console.
-
-### 1.10 TM-09 – Export dei risultati (C8)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-09 |
-| Objective | Verificare il contratto del CSV dei risultati: schema, nome del file, contenuto delle righe, casi limite |
-| Priority | Alta |
-| Test strategy extract | Livello di unità (`export_streamlined_results`). Tecnica: classi di equivalenza sui valori dei sintomi, sulla lista dei risultati e sulla cartella di destinazione, con valore limite sul denominatore della variazione percentuale (pre = 0). Criterio: ogni classe almeno una volta |
-| Test model | Vedi tabella sotto |
-| Traceability | REQ-27, REQ-28 |
-
-| Condizione | Classe |
-|---|---|
-| Coppia (pre, post) di un sintomo | X1 entrambi numerici con pre ≠ 0 · X2 entrambi `None` · X3 solo pre presente · X4 pre = 0 e post ≠ 0 (valore limite) · X5 pre = 0 e post = 0 (valore limite) |
-| Lista dei risultati | L1 con almeno un valore esportabile · L2 vuota · L3 con soli valori `None` |
-| Cartella `results/` | Y1 esistente · Y2 mancante |
-| Proprietà dell'uscita | schema delle colonne; nome del file; metadati copiati; `is_sensitive` |
-
-### 1.11 TM-10 – Cartelle dei dataset trasformati (C9)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-10 |
-| Objective | Verificare la creazione della cartella di una feature |
-| Priority | Bassa |
-| Test strategy extract | Livello di unità (`create_feature_directory_structure`). Tecnica: classi di equivalenza sullo stato della cartella. Criterio: ogni classe |
-| Test model | Classi: Z1 cartella non ancora esistente; Z2 cartella già esistente |
-| Traceability | REQ-29 |
-
-### 1.12 TM-11 – Analisi statistica RQ1 (C10)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-11 |
-| Objective | Verificare aggregazione dei risultati, calcolo del CFS e analisi di sensibilità al variare dello stato della cartella dei risultati e del suo contenuto |
-| Priority | Media |
-| Test strategy extract | Livello di unità (`aggregate_results`, `main` con cartella dei risultati reindirizzata). Tecnica: category partition. Criterio: tutti i frame di test elencati in §2.2 |
-| Test model | Categorie e scelte sotto |
-| Traceability | REQ-33, REQ-34, REQ-35 |
-
-| Categoria | Scelte |
-|---|---|
-| File `results_*.csv` | F0 nessuno · F1 uno o più, di dataset diversi · F2 baseline e nuova esecuzione dello stesso dataset |
-| `results.csv` già presente | E0 no · E1 sì `[if F0]` · E2 sì, prodotto da un'aggregazione precedente `[if F1]` |
-| Contenuto | C1 righe valide · C2 alcune variazioni percentuali infinite · C3 nessuna riga valida `[error]` |
-| Distribuzione del CFS | D1 almeno 5 esperimenti con CFS distinti (soglia dell'80° percentile) |
-| Andamento di un sintomo | S1 sempre in aumento · S2 invariato |
-
-### 1.13 TM-12 – Scenari end-to-end (sistema)
-
-| Campo | Valore |
-|---|---|
-| Unique identifier | TM-12 |
-| Objective | Verificare i due programmi eseguiti per intero: flusso principale, flussi alternativi di input e riproduzione dei risultati pubblicati |
-| Priority | Alta |
-| Test strategy extract | Livello di sistema. Tecnica: scenario testing (flusso principale e alternativi). L'oracolo del contenuto dei risultati è un riferimento salvato (golden master, AS-rif); le altre verifiche derivano dai requisiti. Criterio: ogni scenario, e per S1 ogni uscita prevista da REQ-30 |
-| Test model | Scenari sotto |
-| Traceability | REQ-03, REQ-19, REQ-27, REQ-29, REQ-30, REQ-31, REQ-32, REQ-33, REQ-34, REQ-35 |
-
-| Scenario | Passi |
-|---|---|
-| S1 flusso principale di `main.py` | 1. l'utente indica il file; 2. caricamento e pulizia; 3. l'utente indica target ed etichetta positiva; 4. baseline delle feature ≠ target; 5. per ogni feature, ogni operatore applicabile, ricalcolo dei sintomi di tutte le feature, report a console; 6. export dei risultati e dei dataset trasformati ([R3] *Workflow*) |
-| S1-A1 | Al passo 1 il file non esiste |
-| S1-A2 | Al passo 3 il target non è una colonna del dataset |
-| S1-A3 | Al passo 3 l'etichetta positiva non è un intero |
-| S2 analisi RQ1 sui risultati pubblicati | Esecuzione di `run_analysis_rq1` sui file `results_*.csv` pubblicati dagli autori |
+Il test model è specificato in un documento separato, la Test Model Specification [R8]. Questo documento
+conserva la numerazione delle sezioni: i test model TM-xx citati nei coverage item e nei test case sono
+quelli di [R8] §1.
 
 ---
-## 2. Parte II – Test case specification (8.3)
+## 2. Test case specification (8.3)
 
 ### 2.1 Elementi comuni ai test case
 
@@ -731,7 +485,7 @@ Valgono queste convenzioni:
 | TC-24 | Metriche su una sola categoria | Alta | CI-31, CI-35, CI-39, CI-43 | PRE-base | Serie "aaaa" | Gini = 0; Shannon = 0; Simpson = 1; Imbalance Ratio = 1 | S (REQ-08…REQ-11) |
 | TC-25 | Metriche su una distribuzione uniforme | Alta | CI-32, CI-36, CI-40, CI-44 | PRE-base | Gini su "aabbcc"; Shannon e Simpson su "abcd"; Imbalance Ratio su "aabb" | Gini ≈ 0; Shannon ≈ ln 4 ≈ 1,3863; Simpson ≈ 0,25; Imbalance Ratio ≈ 1 | S (REQ-08…REQ-11); base naturale del logaritmo AS-oss (PA-05) |
 | TC-26 | Metriche su una distribuzione sbilanciata | Alta | CI-33, CI-45 | PRE-base | Serie con 9 "a" e 1 "b" | Gini ≈ 0,4; Imbalance Ratio ≈ 1/9 | S (REQ-08, REQ-11) |
-| TC-27 | Rispettare gli intervalli documentati | Alta | CI-46…CI-49 | PRE-base | Liste generate di 1…50 valori in {a, b, c, d, e} (S = numero di valori distinti); generate da hypothesis, diverse a ogni esecuzione (§1.1) | 0 ≤ Gini < 1; 0 ≤ Shannon ≤ ln S; 1/S ≤ Simpson ≤ 1; 0 < Imbalance Ratio ≤ 1 (tolleranza 10⁻⁹) | S (REQ-08, REQ-10, REQ-11; per Shannon proprietà dell'entropia) |
+| TC-27 | Rispettare gli intervalli documentati | Alta | CI-46…CI-49 | PRE-base | Liste generate di 1…50 valori in {a, b, c, d, e} (S = numero di valori distinti); generate da hypothesis, diverse a ogni esecuzione ([R8] §1.1) | 0 ≤ Gini < 1; 0 ≤ Shannon ≤ ln S; 1/S ≤ Simpson ≤ 1; 0 < Imbalance Ratio ≤ 1 (tolleranza 10⁻⁹) | S (REQ-08, REQ-10, REQ-11; per Shannon proprietà dell'entropia) |
 
 CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 
@@ -762,7 +516,7 @@ CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 | TC-43 | Mutual Information con target numerico | Alta | CI-65 | PRE-base | `x` = 0,0…29,0, `y` = 0…29 (30 valori distinti); feature `x` | Nessuna eccezione; 13 chiavi; Mutual Information finita e ≥ 0 | S (REQ-13) |
 | TC-44 | Sbilanciamento con tasso positivo globale nullo | Alta | CI-66 | PRE-base | `x` = 0…29, `y` = 0 su tutte le righe; feature `x` | DSP = 0; UPP = 0; PPP = 0; Unprivileged e Privileged Group Unbalance = 0 (il rapporto 0/0 non è definito: il sistema restituisce 0) | S (REQ-17) per DSP, UPP e PPP; indici di sbilanciamento AS-dec (PA-01); A-07 (accettata) |
 | TC-45 | Rispettare l'etichetta positiva | Alta | CI-67 | PRE-base | `g` = [a, a, b, b], `y` = [2, 2, 1, 2], `positive_label` = 2; feature `g` | UPP = P(y = 2 \| g = b) ≈ 0,5 | S (REQ-18); ⚠ A-01 |
-| TC-46 | Mutual Information ripetibile | Alta | CI-68 | PRE-base | `x` = 40 valori equispaziati in [0, 1], `y` = 20 volte 0 poi 20 volte 1; `numpy.random.seed(0)` prima di ciascuno di due calcoli | I due valori di Mutual Information sono identici e ≥ 0 | AS-oss (prerequisito della strategia, §1.1) |
+| TC-46 | Mutual Information ripetibile | Alta | CI-68 | PRE-base | `x` = 40 valori equispaziati in [0, 1], `y` = 20 volte 0 poi 20 volte 1; `numpy.random.seed(0)` prima di ciascuno di due calcoli | I due valori di Mutual Information sono identici e ≥ 0 | AS-oss (prerequisito della strategia, [R8] §1.1) |
 | TC-47 | Rifiutare un input che non è un DataFrame | Alta | CI-69 | PRE-base | `SymptomCalculator([[1, 0]], "income")` | Eccezione `TypeError` | AS-oss |
 | TC-48 | Rifiutare un target inesistente | Alta | CI-70 | PRE-base | `SymptomCalculator(DS-01, "non_esiste")` | Eccezione `ValueError` | AS-oss |
 | TC-49 | Lavorare su una copia dei dati | Alta | CI-71 | PRE-base | `SymptomCalculator(DS-01, "income")`, poi `age` della riga 0 di DS-01 posta a 999 | Nei dati del calcolatore `age` della riga 0 vale ancora 25 | AS-oss |
@@ -782,7 +536,7 @@ CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 | TC-53 | Non modificare il DataFrame di partenza | Alta | CI-75…CI-79 | PRE-base | Parametri di default: O1 e O2 su DS-02 `f`; O3 e O5 su DS-03 `colore`; O4 su DS-03 `frase` | Il DataFrame di partenza è uguale a una copia presa prima della chiamata | S (REQ-25) |
 | TC-54 | Modificare solo la colonna indicata | Alta | CI-75…CI-79 | PRE-base | Come TC-53 | Nel risultato tutte le colonne diverse da quella indicata sono uguali a quelle di partenza | S (REQ-25) |
 | TC-55 | Rifiutare una colonna inesistente | Alta | CI-80…CI-84 | PRE-base | Ciascuno dei 5 operatori sul DataFrame di TC-53, colonna "non_esiste" | Eccezione `ValueError` | AS-oss |
-| TC-56 | Ripetibilità a seed fissato | Alta | CI-85…CI-89 | PRE-base | Ciascun operatore come in TC-53, eseguito due volte con `random.seed(7)` e `numpy.random.seed(7)` prima di ogni esecuzione | I due risultati sono identici | AS-oss (prerequisito della strategia, §1.1) |
+| TC-56 | Ripetibilità a seed fissato | Alta | CI-85…CI-89 | PRE-base | Ciascun operatore come in TC-53, eseguito due volte con `random.seed(7)` e `numpy.random.seed(7)` prima di ogni esecuzione | I due risultati sono identici | AS-oss (prerequisito della strategia, [R8] §1.1) |
 | TC-57 | Rifiutare una percentuale fuori dominio | Alta | CI-90…CI-93 | PRE-base | O1 e O2 su DS-02 `f`, O4 su DS-03 `frase` (percentuale di righe), O5 su DS-03 `colore`; percentuale −1 e 101 | Eccezione `ValueError` | Dominio [0, 100]: S (REQ-20, REQ-21, REQ-23, REQ-24); tipo di eccezione AS-oss |
 | TC-58 | Scostamento di una colonna reale | Alta | CI-94 | PRE-base | O1 su DS-02 `f`, percentuale 20 | Righe modificate ≤ 20; per ogni riga \|Δ\| ≤ 0,05 · 99 = 4,95 | S (REQ-20) |
 | TC-59 | Scostamento di una colonna intera | Alta | CI-95 | PRE-base | O1 su DS-02 `i`, percentuale 50 (con il 20% e i generatori fissati da PRE-02 lo scostamento massimo è 4: l'anomalia non sarebbe osservabile) | Tipo della colonna invariato (intero); per ogni riga \|Δ\| ≤ 4,95 | S (REQ-20); ⚠ A-03 |
@@ -802,7 +556,7 @@ CI-37 e CI-41 (Shannon e Simpson su D3) sono esercitati da TC-40.
 | TC-73 | Rumore su testo libero | Alta | CI-110 | PRE-base | O5 su DS-03 `frase`, percentuale 20 | Righe modificate tra 1 e 12 | S (REQ-24) |
 | TC-74 | Valore limite: 45 valori distinti | Alta | CI-109 | PRE-base | O5 su una colonna di 90 righe con i valori "val0"…"val44", ciascuno ripetuto 2 volte; percentuale 100 | Modalità categorica: le occorrenze modificate dello stesso valore originale hanno tutte lo stesso valore mutato | S (REQ-24) |
 | TC-75 | Testo di un carattere | Alta | CI-111 | PRE-base | Rumore sul testo "a" (metodo interno `_introduce_noise`) | "a" | AS-oss |
-| TC-76 | Variazione di lunghezza limitata | Alta | CI-112 | PRE-base | Testi generati di 2…30 caratteri in {a…j}, generati da hypothesis e diversi a ogni esecuzione (§1.1); rumore con `_introduce_noise` | \|lunghezza dopo − lunghezza prima\| ≤ 3 | AS-oss (da 1 a 3 operazioni di un carattere, commento del codice) |
+| TC-76 | Variazione di lunghezza limitata | Alta | CI-112 | PRE-base | Testi generati di 2…30 caratteri in {a…j}, generati da hypothesis e diversi a ogni esecuzione ([R8] §1.1); rumore con `_introduce_noise` | \|lunghezza dopo − lunghezza prima\| ≤ 3 | AS-oss (da 1 a 3 operazioni di un carattere, commento del codice) |
 | TC-77 | Riepilogo a console | Alta | CI-113 | PRE-base | O2 su DS-01 `age`, percentuale 20 | A console "Modified 2 rows out of 10 total rows" (int(10 · 0,20) = 2) | S (REQ-26) |
 
 #### TM-09 – Export dei risultati

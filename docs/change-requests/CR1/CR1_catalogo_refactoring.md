@@ -1,6 +1,6 @@
 # CR1 – Catalogo smell → refactoring
 
-> Versione 1.0 – 2026-12-16. **Stato: approvato dal gruppo.** Documento interno di lavoro, non inviato ai docenti.
+> Versione 1.1 – 2026-12-17. **Stato: approvato dal gruppo.** Documento interno di lavoro, non inviato ai docenti.
 > Codice analizzato: `src/` al commit `dc5ce14` (identico alla baseline `33a9dd3`).
 >
 > Collega i rischi del [reverse engineering](../../01_reverse_engineering.md) (R1–R12) agli smell del codice,
@@ -20,7 +20,7 @@
 | pylint | Funzioni troppo lunghe o complesse, import e variabili inutilizzati, eccezioni generiche | [analisi_statica/00_pre_CR1](../../analisi_statica/00_pre_CR1/nota.md) |
 | vulture | Codice morto | [analisi_statica/00_pre_CR1](../../analisi_statica/00_pre_CR1/nota.md) |
 | Lettura del codice | Smell che gli strumenti non vedono (dispatch sui nomi, stato globale, dati primitivi, responsabilità mescolate) | — |
-| Test Specification | Anomalie aperte (A-01, A-03, A-04, A-08…A-11) e limitazioni accettate (A-02, A-05…A-07) | [02_test_specification.md](../../02_test_specification.md) §5.1 |
+| Test Case Specification | Anomalie aperte (A-01, A-03, A-04, A-08…A-11) e limitazioni accettate (A-02, A-05…A-07) | [03_test_case_specification.md](../../03_test_case_specification.md) §5.1 |
 | Verifiche mirate | Esecuzioni brevi per confermare un comportamento (generatore casuale, codifica della console, rami d'errore), con Python 3.12.3 e le versioni della baseline | §2.1, B5, S23, S31 |
 
 I nomi degli smell e dei refactoring sono quelli del catalogo di M. Fowler, *Refactoring* (2ª ed., 2018).
@@ -73,7 +73,7 @@ I test si adattano secondo lo scostamento SC-01 della CR1 (§9): input e asserzi
 Quando un refactoring cambia il modo in cui i test chiamano il codice, lo stesso commit aggiorna anche
 quelle chiamate; nel diff dei test non deve cambiare nessuna riga con `assert`. Riguarda S02 (eliminazione dei 4 test su
 `identify_feature_types`), S11, S15, S25, S28 e S29. Ogni correzione del §4 toglie il marcatore `xfail` del
-proprio test e aggiorna la Test Specification (avvertenza 4 della
+proprio test e aggiorna la Test Case Specification (avvertenza 4 della
 [nota della baseline](../../regressione/00_baseline/nota.md)).
 
 Un refactoring non deve correggere per sbaglio un'anomalia aperta o una limitazione accettata (§4): se un
@@ -161,7 +161,7 @@ Colonne: **Rif.** = rischio del reverse engineering; **Evidenza** = come è stat
 
 Cambiano gli output, quindi vanno in commit `fix(CR1/…)` separati, ciascuno con un test (criterio 8). Le
 righe D sono comportamenti che il gruppo ha deciso di conservare: il refactoring non deve correggerli.
-La colonna **Anomalia** rimanda alla [Test Specification](../../02_test_specification.md) §5.1; **Quando**
+La colonna **Anomalia** rimanda alla [Test Case Specification](../../03_test_case_specification.md) §5.1; **Quando**
 colloca la correzione nella sequenza dei passi.
 
 | ID | Anomalia | Problema | Dove | Decisione | Quando |
@@ -253,3 +253,4 @@ della [nota della baseline](../../regressione/00_baseline/nota.md)).
 | 0.2 | 2026-12-14 | Manuel Giordano | Aggiunti il vincolo sull'ordine dei numeri casuali (§2.1) e il bug B5 (codifica della console); precisati S02 (test da eliminare), S14 (solo criteri identici), S16 (selezione delle righe in P6), S23 e S31 (test da scrivere prima), S29 (harness del golden master) |
 | 0.3 | 2026-12-14 | Manuel Giordano | Aggiunti le anomalie della Test Specification al §4 (colonne *Anomalia* e *Quando*; nuovi B6–B8 e D2–D4), il §2.2 sui test (scostamento SC-01 della CR1) e S38 (`_load_config`); S11 spostato in P3 e S12 in P4; S31 mantiene il messaggio a console; R11 tra i fuori perimetro |
 | 1.0 | 2026-12-16 | Manuel Giordano | Approvato dal gruppo. Contenuto identico alla 0.3 |
+| 1.1 | 2026-12-17 | Manuel Giordano | Rimandi alla Test Specification aggiornati alla Test Case Specification (`03_test_case_specification.md`), nata dalla sua divisione; nessun cambiamento di contenuto |
