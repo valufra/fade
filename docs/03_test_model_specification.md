@@ -84,7 +84,7 @@ Il documento dichiara una conformità *tailored* alla ISO/IEC/IEEE 29119-3:2021.
 
 ### 1.1 Estratto di strategia comune a tutti i test model
 
-Non esiste un test plan. Il *test strategy extract* di ogni test model parte da questi elementi comuni,
+Il *test strategy extract* di ogni test model parte da questi elementi comuni,
 ricavati da [R5] §4 (attività preliminare: test di caratterizzazione):
 
 | Elemento | Contenuto |
