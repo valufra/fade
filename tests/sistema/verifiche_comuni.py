@@ -126,12 +126,13 @@ def verifica_tabella_base(run):
 
 
 def verifica_termina_e_salva(run, righe, etichetta=1, target="esito",
-                             puo_non_cambiare=False, senza_gruppi=()):
+                             puo_non_cambiare=False, senza_gruppi=(), saltate=()):
     """Tutte le verifiche di B.2 e B.3.
 
     righe: righe attese nel CSV per feature analizzata (O5); None se la scheda esclude O5.
     puo_non_cambiare: eccezione a S2 per le schede NR-2 e NR-3.
     senza_gruppi: feature di cui la scheda esclude le metriche di gruppo.
+    saltate: coppie (colonna, operatore) che la scheda dice non applicate (TC-05.7, TC-06.4).
     """
     # O1
     assert run.codice == 0, f"main.py si è fermato: {run.eccezione!r}"
@@ -145,7 +146,7 @@ def verifica_termina_e_salva(run, righe, etichetta=1, target="esito",
     assert f"After cleaning (dropped features + missing values): {len(puliti)} rows" in run.output
     # O4
     feature = [c for c in puliti.columns if c != target]
-    mutazioni = [(c, op) for c in feature for op in OPERATORI[tipo(puliti[c])]]
+    mutazioni = [(c, op) for c in feature for op in OPERATORI[tipo(puliti[c])] if (c, op) not in saltate]
     assert (sorted(f.name for f in run.risultati.glob("feature_*/*"))
             == sorted(f"transformed_base_{c}_{op}.csv" for c, op in mutazioni))
     assert set(zip(ris["column"], ris["mutation_type"])) == set(mutazioni)
