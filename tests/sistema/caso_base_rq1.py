@@ -6,9 +6,11 @@ Il modulo offre la fixture `analisi`: un file di test la rende disponibile con
 """
 import contextlib
 import io
+import itertools
 import random
 import runpy
 import shutil
+import stat
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -29,17 +31,18 @@ COPPIE = [("eta", "numeric", "increment_decrement_feature"), ("eta", "numeric", 
 ATTRIBUTI = ["eta", "reddito"]
 
 
-def righe_risultati(dataset="a.csv", da=1):
+def righe_risultati(dataset="a.csv", da=1, coppie=COPPIE, attributi=ATTRIBUTI, variazioni=None):
     """Il file results_a.csv di A.4: 13 sintomi × 5 coppie × 2 attributi = 130 righe.
 
     Per ogni sintomo le 10 variazioni vanno da +da% a +(da + 9)%; il caso base usa da = 1.
+    `variazioni` cambia quelle di alcuni sintomi: {sintomo: [percentuali, nell'ordine delle righe]}.
     """
     righe = []
     for sintomo in SINTOMI:
-        n = da
-        for colonna, tipo, mutazione in COPPIE:
-            for attributo in ATTRIBUTI:
-                prima, dopo = 1.0, 1 + 0.01 * n
+        percentuali = iter((variazioni or {}).get(sintomo, itertools.count(da)))
+        for colonna, tipo, mutazione in coppie:
+            for attributo in attributi:
+                prima, dopo = 1.0, 1 + 0.01 * next(percentuali)
                 righe.append({
                     "column": colonna, "dataset": dataset, "column_type": tipo, "mutation_type": mutazione,
                     "is_sensitive": False, "sensitive_attr_analyzed": attributo, "symptom_name": sintomo,
@@ -47,7 +50,6 @@ def righe_risultati(dataset="a.csv", da=1):
                     "symptom_difference": dopo - prima, "symptom_abs_difference": abs(dopo - prima),
                     "symptom_percent_change": (dopo - prima) / prima * 100,
                 })
-                n += 1
     return pd.DataFrame(righe)
 
 
@@ -75,14 +77,17 @@ def analisi(tmp_path, pytestconfig):
 
     Senza argomenti esegue il caso base; ogni test passa solo i file che cambiano:
     {nome: DataFrame, testo del CSV, oppure None se il file non deve esserci}.
+    I file elencati in `sola_lettura` sono bloccati prima dell'avvio e sbloccati alla fine
+    del test, anche se il test fallisce.
     """
     script = tmp_path / "src" / "statistical_analysis" / "run_analysis_rq1.py"
     script.parent.mkdir(parents=True)
     shutil.copy(pytestconfig.rootpath / "src" / "statistical_analysis" / "run_analysis_rq1.py", script)
     risultati = tmp_path / "results"
     risultati.mkdir()
+    bloccati = []
 
-    def _esegui(file=None):
+    def _esegui(file=None, sola_lettura=()):
         tutti = {**file_caso_base(), **(file or {})}
         iniziali = {}
         for nome, contenuto in tutti.items():
@@ -91,6 +96,9 @@ def analisi(tmp_path, pytestconfig):
             testo = contenuto if isinstance(contenuto, str) else contenuto.to_csv(index=False)
             (risultati / nome).write_text(testo, encoding="utf-8")
             iniziali[nome] = (risultati / nome).read_bytes()
+        for nome in sola_lettura:
+            bloccati.append(risultati / nome)
+            bloccati[-1].chmod(stat.S_IREAD)
 
         random.seed(SEME)
         np.random.seed(SEME)
@@ -104,4 +112,6 @@ def analisi(tmp_path, pytestconfig):
                 codice, eccezione = 1, errore
         return Analisi(codice, eccezione, output.getvalue(), risultati, iniziali)
 
-    return _esegui
+    yield _esegui
+    for file_bloccato in bloccati:
+        file_bloccato.chmod(stat.S_IREAD | stat.S_IWRITE)

@@ -39,23 +39,25 @@ def sensibilita(run):
     return run.leggi("symptom_sensitivity_results.csv").set_index("Symptom")
 
 
-def verifica_tabella_base(run, dataset="a.csv"):
-    """CFS e coppie fragili di un dataset sono quelli della tabella della sottosezione 2.2."""
+def verifica_tabella_base(run, dataset="a.csv", tabella=TABELLA_BASE):
+    """CFS e coppie fragili di un dataset sono quelli della tabella della sottosezione 2.2,
+    o della tabella con i valori che la scheda cambia."""
     trovati = fragilita(run)
-    for (feature, mutazione), (cfs, fragile) in TABELLA_BASE.items():
+    for (feature, mutazione), (cfs, fragile) in tabella.items():
         assert trovati[dataset, feature, mutazione] == (circa(cfs), fragile), f"{dataset}, {feature}/{mutazione}"
 
 
-def verifica_sintomo(riga, p, r, tendenza, differenze):
+def verifica_sintomo(riga, p, r, tendenza, differenze, significativo=True):
     assert tre_cifre(riga["Wilcoxon_p"]) == p
     assert riga["Effect_Size_r"] == circa(r)
     assert riga["Trend"] == tendenza
     assert riga["Non_Zero_Count"] == differenze
-    assert bool(riga["Significant"])
+    assert bool(riga["Significant"]) == significativo
 
 
-def verifica_ogni_sintomo(run, p, r, tendenza, differenze):
-    for sintomo, riga in sensibilita(run).iterrows():
+def verifica_ogni_sintomo(run, p, r, tendenza, differenze, tranne=()):
+    """tranne: i sintomi che la scheda nomina, da verificare a parte."""
+    for sintomo, riga in sensibilita(run).drop(index=list(tranne)).iterrows():
         try:
             verifica_sintomo(riga, p, r, tendenza, differenze)
         except AssertionError as errore:
@@ -85,6 +87,16 @@ def _benjamini_hochberg(p):
     return risultato
 
 
+def verifica_aggregazione(run):
+    """A2: results.csv contiene tutte e sole le righe dei file results_*.csv.
+
+    Una riga ripetuta in più file conta una volta, come chiede la scheda di TC-08.6.
+    """
+    parti = [run.leggi(nome) for nome in run.iniziali if nome.startswith("results_")]
+    assert parti, "la scheda non mette nessun file results_*.csv"
+    assert _ordinate(run.leggi("results.csv")) == _ordinate(pd.concat(parti).drop_duplicates())
+
+
 def verifica_termina_analisi(run, aggrega=True):
     """Tutte le verifiche di B.4.
 
@@ -92,12 +104,12 @@ def verifica_termina_analisi(run, aggrega=True):
     """
     # A1
     assert run.codice == 0, f"run_analysis_rq1.py si è fermato: {run.eccezione!r}"
-    dati = run.leggi("results.csv")
-    # A2
+    # A2, su tutte le righe
     if aggrega:
-        parti = [run.leggi(nome) for nome in run.iniziali if nome.startswith("results_")]
-        assert parti, "la scheda non mette nessun file results_*.csv"
-        assert _ordinate(dati) == _ordinate(pd.concat(parti))
+        verifica_aggregazione(run)
+    # A3 e A4 riguardano le sole righe con una percentuale valida (flusso della sezione 5.9)
+    dati = run.leggi("results.csv")
+    dati = dati[np.isfinite(dati["symptom_percent_change"])].copy()
     # A3
     fragili = run.leggi("fade_analysis.csv")
     assert list(fragili.columns) == COLONNE_FRAGILITA

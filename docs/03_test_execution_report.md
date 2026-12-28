@@ -31,10 +31,11 @@ Engineering and IT Management – insegnamento *Ingegneria del Software – Tecn
 | Versione | Data | Autore   | Descrizione |
 |---|---|----------|---|
 | 0.1 | 2026-12-05 | Manuel Giordano | Prima stesura: esecuzione della suite di test sul sistema originale, prima di qualsiasi Change Request |
+| 0.2 | 2026-12-28 | Manuel Giordano | Tolti TC-97, TC-98, TC-99 e TC-100, eliminati dalla Test Specification v0.6. L'esecuzione non è stata ripetuta: i quattro test erano stati eseguiti (3 passed, 1 xfailed), quindi i conteggi dello strumento e gli output in `docs/esecuzione_pre_modifica/` li comprendono ancora, mentre i totali dei TC no. IR-06 resta aperto |
 
 ### 0.5 Status
 
-**Draft** (v0.1).
+**Draft** (v0.2).
 
 ### 0.6 Introduction
 
@@ -53,7 +54,7 @@ attribuiti alle modifiche successive.
 |---|---|
 | Test item | FADE, codice di `src/` al commit iniziale `33a9dd3` (autore: Alfonso Cannavale, 2026-10-01). `git diff 33a9dd3 HEAD -- src data requirements.txt` è vuoto: codice, dati e dipendenze sono quelli originali |
 | Versione del repository al momento dell'esecuzione | Branch `Management`, commit `fd0bd2026d3d980703bf346e6e4191f05b2aa5a6` (`fd0bd20`). Rispetto a `33a9dd3` contiene solo documentazione, la suite di test e lo script `scripts/istantanea.ps1` |
-| Test case eseguiti | TC-01…TC-109 di [R2] §2.3, implementati dai metodi pytest della traceability matrix di [R2] §4.2 |
+| Test case eseguiti | TC-01…TC-96 e TC-101…TC-109 di [R2] §2.3, implementati dai metodi pytest della traceability matrix di [R2] §4.2 |
 | Esclusi | La specifica dei test case (è in [R2]), il test plan, la test policy e le organizational test practices |
 
 #### Ambiente di esecuzione
@@ -81,7 +82,7 @@ test item e lo stesso ambiente, e così la baseline è consultabile in un solo p
 |---|---|---|
 | Actual results and test result (8.9) | **Prodotto** (§1) | |
 | Test execution log (8.10) | **Prodotto** (§2) | |
-| Test incident report (8.11) | **Prodotto** (§3), uno per ogni test case fallito e per l'evento anomalo registrato | |
+| Test incident report (8.11) | **Prodotto** (§3), uno per ogni test case fallito, uno per il difetto di IR-06 e uno per l'evento anomalo registrato | |
 | Test model specification, Test case specification (8.2, 8.3) | Non prodotti in questo documento | Sono in [R2] |
 | Test procedure specification (8.4) | Non prodotta | Omessa in [R2] (§0.7). Le procedure eseguite sono i comandi riportati nel test execution log (§2.1) |
 | Test plan, Test status report, Test completion report, Organizational test policy, Organizational test practices | Non prodotti | Fuori dall'ambito di questo documento |
@@ -94,7 +95,7 @@ suoi esiti sono ricondotti ai test case tramite la traceability matrix di [R2] �
 | ID | Riferimento |
 |---|---|
 | [R1] | ISO/IEC/IEEE 29119-3:2021, *Software and systems engineering – Software testing – Part 3: Test documentation* |
-| [R2] | `docs/02_test_specification.md` – Test Specification FADE-TS-01, v0.4 (commit `fd0bd20`): test case, risultati attesi, traceability matrix (§4.2), anomalie A-xx (§5.1) |
+| [R2] | `docs/02_test_specification.md` – Test Specification FADE-TS-01, v0.4 (commit `fd0bd20`), esclusi i test case tolti nella v0.6: test case, risultati attesi, traceability matrix (§4.2), anomalie A-xx (§5.1) |
 | [R3] | `docs/01_reverse_engineering.md` – architettura, comportamento, rischi R1–R12 |
 | [R4] | `docs/change-requests/00_panoramica.md` e CR1–CR3 |
 | [R5] | Output integrale dell'esecuzione, in `docs/esecuzione_pre_modifica/`: `ambiente.txt`, `requirements-lock.txt`, `esecuzione_1.txt`, `pytest_suite.txt`, `pytest.xml`, `coverage.json`, `esecuzione_2.txt`, `pytest_bug_noto_runxfail.txt`, `verifica_finale.txt` |
@@ -296,10 +297,6 @@ esecuzioni dei metodi pytest associati al TC in [R2] §4.2.
 | TC-94 | Non riaggregare `results.csv` | 1 | 1 passed | Comportamento conforme al risultato atteso di [R2] §2.3: tutte le asserzioni soddisfatte |
 | TC-95 | Contare una sola volta ogni evento | 1 | 1 xfailed | Esecuzione 1: xfailed. Esecuzione 2: aggregato di 2 righe invece di 1 (`assert 2 == 1`); a console "Found 2 files: ['results_adult.csv', 'results_adult_20261129_120000.csv']". Vedi IR-05 |
 | TC-96 | Usare `results.csv` esistente | 1 | 1 passed | Comportamento conforme al risultato atteso di [R2] §2.3: tutte le asserzioni soddisfatte |
-| TC-97 | Nessuna riga valida | 1 | 1 xfailed | Esecuzione 1: xfailed. Esecuzione 2: `main()` termina con l'eccezione non gestita `KeyError: 'Is_High_Risk'` (`src/statistical_analysis/run_analysis_rq1.py:98`, DataFrame dei risultati vuoto); prima dell'errore, a console "Found 1 files: ['results_adult.csv']" e "Aggregated results saved to: …\results.csv". Vedi IR-06 |
-| TC-98 | Soglia dei fragili | 1 | 1 passed | Comportamento conforme al risultato atteso di [R2] §2.3: tutte le asserzioni soddisfatte |
-| TC-99 | Valore assoluto ed esclusione degli infiniti | 1 | 1 passed | Comportamento conforme al risultato atteso di [R2] §2.3: tutte le asserzioni soddisfatte |
-| TC-100 | Sensibilità dei sintomi | 1 | 1 passed | Comportamento conforme al risultato atteso di [R2] §2.3: tutte le asserzioni soddisfatte |
 
 #### TM-12 – Scenari end-to-end
 
@@ -414,10 +411,6 @@ esecuzioni dei metodi pytest associati al TC in [R2] §4.2.
 | TC-94 | passed | Actual results corrispondenti al risultato atteso |
 | TC-95 | **failed** | Actual results diversi dal risultato atteso (anomalia aperta di [R2]). IR-05 |
 | TC-96 | passed | Actual results corrispondenti al risultato atteso |
-| TC-97 | **failed** | Actual results diversi dal risultato atteso (anomalia aperta di [R2]). IR-06 |
-| TC-98 | passed | Actual results corrispondenti al risultato atteso |
-| TC-99 | passed | Actual results corrispondenti al risultato atteso |
-| TC-100 | passed | Actual results corrispondenti al risultato atteso |
 | TC-101 | passed | Actual results corrispondenti al risultato atteso |
 | TC-102 | **failed** | Actual results diversi dal risultato atteso (anomalia aperta di [R2]). IR-07 |
 | TC-103 | passed | Actual results corrispondenti al risultato atteso |
@@ -440,7 +433,7 @@ esecuzioni dei metodi pytest associati al TC in [R2] §4.2.
 | Esecuzione 2 – test con anomalia aperta, senza xfail | `.venv\Scripts\python -m pytest -v -m bug_noto --runxfail --tb=long --deselect tests/unit/test_preprocessor.py::test_testo_classificato_come_categorico` | `pytest_bug_noto_runxfail.txt`, `esecuzione_2.txt` |
 
 L'Esecuzione 2 serve solo a osservare gli actual results dei TC failed: gli esiti di §1.2 sono quelli
-dell'Esecuzione 1. Il `--deselect` esclude l'unico test marcato `bug_noto` che non implementa un TC di [R2].
+dell'Esecuzione 1. Il `--deselect` esclude un test marcato `bug_noto` che non implementa un TC di [R2].
 
 ### 2.2 Eventi
 
@@ -451,11 +444,11 @@ durante un'esecuzione hanno come riferimento l'intervallo dell'esecuzione.
 |---|---|---|---|
 | EV-01 | 2026-12-05 11:51:45 | Verifica delle precondizioni e registrazione dell'ambiente (`ambiente.txt`, `requirements-lock.txt`). HEAD = `fd0bd20`; nessun file tracciato modificato; unico file non tracciato `docs/refactoring/` (documentazione); nessun file non tracciato in `src/`, `tests/`, `data/`, `results/`; `git diff 33a9dd3 HEAD -- src data requirements.txt` vuoto; `FADE_AGGIORNA_GOLDEN` non impostata; cartella `.hypothesis/` presente | Precondizioni PRE-05 e PRE-06 di [R2] soddisfatte; codice in esame identico all'originale |
 | EV-02 | 2026-12-05 11:51:59 | Avvio dell'Esecuzione 1: 162 istanze raccolte | – |
-| EV-03 | Durante l'Esecuzione 1 (11:51:59–11:53:26) | 7 test case con esito dello strumento "xfailed": TC-45, TC-59, TC-60, TC-63, TC-95, TC-97, TC-102 | I 7 TC sono failed (§1.2). Incident report IR-01…IR-07 |
+| EV-03 | Durante l'Esecuzione 1 (11:51:59–11:53:26) | 6 test case con esito dello strumento "xfailed": TC-45, TC-59, TC-60, TC-63, TC-95, TC-102 | I 6 TC sono failed (§1.2). Incident report IR-01…IR-05 e IR-07 |
 | EV-04 | Durante l'Esecuzione 1 (11:51:59–11:53:26) | 72 avvisi `Pandas4Warning` emessi da `src/data/preprocessor.py:77`: "is_categorical_dtype is deprecated and will be removed in a future version. Use isinstance(dtype, pd.CategoricalDtype) instead" (16 in `tests/golden/test_golden_main.py`, 8 in `tests/sistema/test_main_input.py`, 48 in `tests/unit/test_preprocessor.py`) | Nessun effetto sugli esiti. Evento anomalo da investigare: incident report IR-08 |
-| EV-05 | 2026-12-05 11:53:26 | Fine dell'Esecuzione 1, exit code 0. Riepilogo dello strumento: "154 passed, 8 xfailed, 72 warnings in 78.27s". Degli 8 xfailed, 7 sono i TC di EV-03 e 1 è un test che non implementa un TC di [R2]. Coverage dei rami misurata (§4.2) | L'exit code 0 indica solo che gli xfail sono avvenuti come previsto dai marcatori, non che tutti i TC siano passed |
+| EV-05 | 2026-12-05 11:53:26 | Fine dell'Esecuzione 1, exit code 0. Riepilogo dello strumento: "154 passed, 8 xfailed, 72 warnings in 78.27s". Degli 8 xfailed, 6 sono i TC di EV-03 e 2 sono test che non implementano un TC di [R2]: uno è quello di IR-06. Coverage dei rami misurata (§4.2) | L'exit code 0 indica solo che gli xfail sono avvenuti come previsto dai marcatori, non che tutti i TC siano passed |
 | EV-06 | 2026-12-05 11:53:32 | Avvio dell'Esecuzione 2: 162 istanze raccolte, 155 deselezionate, 7 selezionate | – |
-| EV-07 | 2026-12-05 11:54:02 | Fine dell'Esecuzione 2, exit code 1. Riepilogo dello strumento: "7 failed, 155 deselected, 4 warnings in 25.02s". Falliscono i metodi dei 7 TC di EV-03, con il traceback riportato in `pytest_bug_noto_runxfail.txt`. I 4 avvisi sono lo stesso `Pandas4Warning` di EV-04 | Esito previsto: con `--runxfail` le anomalie aperte risultano come fallimenti. Fornisce gli actual results di §1.1 per i TC failed |
+| EV-07 | 2026-12-05 11:54:02 | Fine dell'Esecuzione 2, exit code 1. Riepilogo dello strumento: "7 failed, 155 deselected, 4 warnings in 25.02s". Falliscono i metodi dei 6 TC di EV-03 e quello di IR-06, con il traceback riportato in `pytest_bug_noto_runxfail.txt`. I 4 avvisi sono lo stesso `Pandas4Warning` di EV-04 | Esito previsto: con `--runxfail` le anomalie aperte risultano come fallimenti. Fornisce gli actual results di §1.1 per i TC failed |
 | EV-08 | 2026-12-05 11:55:49 | Verifica finale (`verifica_finale.txt`): HEAD ancora `fd0bd20`; `git diff HEAD` vuoto; file non tracciati: solo l'output in `docs/esecuzione_pre_modifica/` e `docs/refactoring/`, già presente prima dell'esecuzione | L'esecuzione non ha modificato il repository (PRE-03) |
 
 ---
@@ -534,14 +527,14 @@ comando indicato nel campo *Description of the incident*.
 | Risk | Ogni riesecuzione del sistema prima dell'analisi statistica (necessaria per verificare le CR) produce CFS e test di Wilcoxon calcolati su dati duplicati. Il golden master di TC-108 non lo rileva, perché lavora solo sui file pubblicati |
 | Status of the incident | **Open** |
 
-### IR-06 – Analisi statistica interrotta senza righe valide (TC-97)
+### IR-06 – Analisi statistica interrotta senza righe valide
 
 | Campo | Valore |
 |---|---|
 | Timing information | Rilevato nell'Esecuzione 1 (2026-12-05, 11:51:59–11:53:26); comportamento osservato nell'Esecuzione 2 (11:53:32–11:54:02). Commit `fd0bd20` |
 | Originator | Manuel (gruppo di progetto ISTA) |
-| Context | Test item: `statistical_analysis/run_analysis_rq1.py` (C10), `main`. TC-97 (TM-11, CI-132), metodo `tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash`. Precondizioni PRE-base; cartella dei risultati reindirizzata in una cartella temporanea. Ambiente di §0.7. Anomalia [R2] A-09; rischio [R3] R12 |
-| Description of the incident | **Input:** nella cartella dei risultati solo `results_adult.csv` con una riga (DS-09) con `symptom_percent_change` = +∞; `main()`. **Expected results** ([R2] TC-97, AS-oss): l'analisi termina senza eccezioni non gestite, come nel caso senza dati (TC-92). **Actual results:** dopo aver stampato "Found 1 files: ['results_adult.csv']" e "Aggregated results saved to: …\results.csv", `main()` termina con l'eccezione non gestita `KeyError: 'Is_High_Risk'` in `src/statistical_analysis/run_analysis_rq1.py:98` (`final_df[final_df['Is_High_Risk']]` su un DataFrame vuoto, perché l'unica riga è scartata come infinita). **Riproduzione:** `.venv\Scripts\python -m pytest -v --runxfail "tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash"` |
+| Context | Test item: `statistical_analysis/run_analysis_rq1.py` (C10), `main`. TM-11, CI-132, metodo `tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash`, presente al commit `fd0bd20` e poi tolto dalla suite: il difetto è ora verificato da TC-09.3 della *Test Case Specification, pre modifica*. Precondizioni PRE-base; cartella dei risultati reindirizzata in una cartella temporanea. Ambiente di §0.7. Anomalia [R2] A-09; rischio [R3] R12 |
+| Description of the incident | **Input:** nella cartella dei risultati solo `results_adult.csv` con una riga (DS-09) con `symptom_percent_change` = +∞; `main()`. **Expected results** (AS-oss): l'analisi termina senza eccezioni non gestite, come nel caso senza dati (TC-92). **Actual results:** dopo aver stampato "Found 1 files: ['results_adult.csv']" e "Aggregated results saved to: …\results.csv", `main()` termina con l'eccezione non gestita `KeyError: 'Is_High_Risk'` in `src/statistical_analysis/run_analysis_rq1.py:98` (`final_df[final_df['Is_High_Risk']]` su un DataFrame vuoto, perché l'unica riga è scartata come infinita). **Riproduzione:** `.venv\Scripts\python -m pytest -v --runxfail "tests/unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash"` |
 | Originator's assessment of severity | **Media**: il programma si interrompe, ma solo quando nessuna riga è utilizzabile; nell'uso normale (TC-108) l'analisi termina |
 | Originator's assessment of priority | **Bassa**: nessuna correzione proposta finora |
 | Risk | Su un insieme di risultati senza righe valide l'utente riceve un traceback invece di un messaggio. Il file `results.csv` viene comunque scritto prima dell'errore |
@@ -591,19 +584,19 @@ comando indicato nel campo *Description of the incident*.
 | TM-08 – Operatori di mutazione | 25 | 25 | 22 | 3 | 0 |
 | TM-09 – Export dei risultati | 12 | 12 | 12 | 0 | 0 |
 | TM-10 – Cartelle dei dataset trasformati | 2 | 2 | 2 | 0 | 0 |
-| TM-11 – Analisi statistica RQ1 | 10 | 10 | 8 | 2 | 0 |
+| TM-11 – Analisi statistica RQ1 | 6 | 6 | 5 | 1 | 0 |
 | TM-12 – Scenari end-to-end | 8 | 8 | 7 | 1 | 0 |
-| **Totale** | **109** | **109** | **102** | **7** | **0** |
+| **Totale** | **105** | **105** | **99** | **6** | **0** |
 
-Test case failed: TC-45, TC-59, TC-60, TC-63, TC-95, TC-97, TC-102. Sono tutti e soli i test case che [R2]
-segnala con un'anomalia aperta (⚠), e corrispondono agli incident report IR-01…IR-07. Nessun test case è
+Test case failed: TC-45, TC-59, TC-60, TC-63, TC-95, TC-102. Sono tutti e soli i test case che [R2]
+segnala con un'anomalia aperta (⚠), e corrispondono agli incident report IR-01…IR-05 e IR-07. Nessun test case è
 fallito per un motivo diverso da quelli già previsti dalla specifica. I TC con una limitazione accettata
 ([R2] §5.1.2: TC-14, TC-44, TC-52, TC-85, TC-101, TC-109) sono passed, perché il loro risultato atteso è il
 comportamento attuale.
 
-A livello dello strumento l'Esecuzione 1 ha eseguito 162 istanze: 154 passed e 8 xfailed. Le 156 istanze
-associate ai 109 TC (molti TC sono implementati da metodi parametrizzati o da più metodi, [R2] §4.2) hanno
-dato 149 passed e 7 xfailed; le altre 6 istanze non implementano TC di [R2].
+A livello dello strumento l'Esecuzione 1 ha eseguito 162 istanze: 154 passed e 8 xfailed. Le 152 istanze
+associate ai 105 TC (molti TC sono implementati da metodi parametrizzati o da più metodi, [R2] §4.2) hanno
+dato 146 passed e 6 xfailed; le altre 10 istanze non implementano TC di [R2].
 
 ### 4.2 Copertura misurata
 
@@ -633,7 +626,7 @@ un'assenza di test.
 Dopo ogni Change Request la suite va rieseguita con gli stessi comandi (§2.1) e nello stesso ambiente
 (§0.7), poi confrontata con questo documento:
 - un TC passed qui che risulta failed è una **regressione** introdotta dalla modifica;
-- un TC failed qui (IR-01…IR-07) che risulta passed indica che il difetto preesistente è stato corretto.
+- un TC failed qui (IR-01…IR-05 e IR-07) che risulta passed indica che il difetto preesistente è stato corretto.
   Il marcatore `xfail(strict=True)` lo segnala come fallimento ("XPASS(strict)"): il test va aggiornato,
   insieme a [R2] e allo stato dell'incident report;
 - gli avvisi di IR-08 devono scomparire dopo la CR1;
