@@ -1,8 +1,8 @@
 """TD-08 Raccolta dei file: test frame della sezione 4.8, schede della sezione 5.8.
 
 Il caso base è quello dell'analisi RQ1 (sottosezione 2.2), in caso_base_rq1.py.
-TC-08.6 segue la lista B: il doppio conteggio è il comportamento atteso di oggi. Se viene
-corretto, l'oracolo diventa 130 righe, p 0,00195 e 10 differenze.
+Il test case che il documento dà come "Fallisce" è xfail(strict=True): quando il
+difetto sarà corretto il test lo segnalerà e il marcatore andrà tolto.
 """
 import pandas as pd
 import pytest
@@ -11,6 +11,10 @@ from verifiche_rq1 import (fragilita, sensibilita, verifica_ogni_sintomo, verifi
                            verifica_tabella_base, verifica_termina_analisi)
 
 FILE_DI_ANALISI = {"fade_analysis.csv", "symptom_sensitivity_results.csv"}
+
+
+def fallisce_oggi(motivo):
+    return pytest.mark.xfail(strict=True, raises=AssertionError, reason=motivo)
 
 
 def nomi(run):
@@ -70,11 +74,14 @@ def test_tc_08_5_solo_results_csv_leggibile(analisi):
     verifica_tabella_base(run)
 
 
-# TC-08.6 – RD-2 [single] → [OK] il dataset conta due volte
+# TC-08.6 – RD-2 [single] → [OK] il dataset conta una volta
+@pytest.mark.bug_noto
+@fallisce_oggi("il dataset conta due volte")
 def test_tc_08_6_stessi_dati_in_due_file(analisi):
     run = analisi({"results_a_20261201_100000.csv": righe_risultati()})
+    assert run.codice == 0, f"run_analysis_rq1.py si è fermato: {run.eccezione!r}"
+    assert len(run.leggi("results.csv")) == 130
     verifica_termina_analisi(run)
-    assert len(run.leggi("results.csv")) == 260
     verifica_tabella_base(run)
     assert {chiave for chiave, (_, fragile) in fragilita(run).items() if fragile} == {("a.csv", "lavoro", "add_noise")}
-    verifica_ogni_sintomo(run, p=0.0000873, r=1, tendenza="Increase", differenze=20)
+    verifica_ogni_sintomo(run, p=0.00195, r=1, tendenza="Increase", differenze=10)
