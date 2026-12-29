@@ -37,10 +37,11 @@ Engineering and IT Management – insegnamento *Ingegneria del Software – Tecn
 | 0.4 | 2026-12-05 | Manuel Giordano | Strategia comune (§1.1): dichiarata l'eccezione alla ripetibilità per TC-27 e TC-76 (input generati da hypothesis), richiamata anche in TC-27, TC-76 e nel tailored conformance; corretto il rimando alla precondizione sui generatori casuali (PRE-02, non PRE-03) |
 | 0.5 | 2026-12-05 | Manuel Giordano | Test item (§0.7) e [R3] identificati con il commit `33a9dd3`, l'unico che ha modificato `src/` e `README.md`, invece di `b20a155`, che era solo l'ultimo commit al momento della prima stesura |
 | 0.6 | 2026-12-17 | Manuel Giordano | Test Specification divisa in due documenti: questo, la Test Case Specification (`FADE-TCS-01`, file `03_test_case_specification.md`), e la Test Model Specification [R8] (`FADE-TMS-01`), che riceve la Parte I. La numerazione delle sezioni non cambia. Aggiornati §0.6, il tailored conformance e i rimandi al §1 |
+| 0.7 | 2026-12-28 | Manuel Giordano | Tolti TC-97, TC-98, TC-99 e TC-100: i comportamenti che verificavano sono ora coperti dai test di sistema della *Test Case Specification, pre modifica* (v0.3), indicati nei coverage item CI-132…CI-136 (§2.2). Aggiornati §2.3, §4, A-09 e PA-07. Gli identificativi tolti non si riusano |
 
 ### 0.5 Status
 
-**Draft** (v0.6). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
+**Draft** (v0.7). I punti aperti di §5.2 sono stati decisi dal gruppo; restano da implementare le correzioni previste dalla CR1.
 
 ### 0.6 Introduction
 
@@ -414,11 +415,14 @@ Ogni coverage item è un frame di test della category partition (le scelte non i
 | CI-129 | F1, E2: `results.csv` non viene riaggregato | Media | TM-11 |
 | CI-130 | F2: baseline e nuova esecuzione dello stesso dataset | Media | TM-11 |
 | CI-131 | F0, E1: uso di `results.csv` esistente | Media | TM-11 |
-| CI-132 | C3: nessuna riga valida | Media | TM-11 |
-| CI-133 | D1: soglia dell'80° percentile | Media | TM-11 |
-| CI-134 | C2: variazioni infinite e valore assoluto | Media | TM-11 |
-| CI-135 | S1: sintomo sempre in aumento | Media | TM-11 |
-| CI-136 | S2: sintomo invariato | Media | TM-11 |
+| CI-132 | C3: nessuna riga valida | Media | TM-11; TC-09.3 (sistema) |
+| CI-133 | D1: soglia dell'80° percentile | Media | TM-11; TC-08.1 (sistema) |
+| CI-134 | C2: variazioni infinite e valore assoluto | Media | TM-11; TC-09.5, TC-10.2 (sistema) |
+| CI-135 | S1: sintomo sempre in aumento | Media | TM-11; TC-08.1 (sistema) |
+| CI-136 | S2: sintomo invariato | Media | TM-11; TC-10.1 (sistema) |
+
+I test case indicati con "(sistema)" sono quelli della *Test Case Specification, pre modifica* e stanno in
+`tests/sistema/`.
 
 #### TM-12 – Scenari end-to-end
 
@@ -597,10 +601,6 @@ Cartella dei risultati reindirizzata in una cartella temporanea (PRE-03). Le rig
 | TC-94 | Non riaggregare `results.csv` | Media | CI-129 | PRE-base | `results_adult.csv` con 1 riga; `aggregate_results()` eseguito due volte | La seconda aggregazione ha 1 riga | S (REQ-33: solo i file `results_*.csv`) |
 | TC-95 | Contare una sola volta ogni evento | Media | CI-130 | PRE-base | `results_adult.csv` e `results_adult_20261129_120000.csv`, ciascuno con la stessa riga; `aggregate_results()` | Aggregato di 1 riga (ogni evento di mutazione contato una volta) | S (REQ-33, REQ-35); ⚠ A-08 |
 | TC-96 | Usare `results.csv` esistente | Media | CI-131 | PRE-base | Solo `results.csv` con 5 righe (`column` = c1…c5, post = 1,1…1,5); `main()` | `fade_analysis.csv` con 5 righe | AS-oss |
-| TC-97 | Nessuna riga valida | Media | CI-132 | PRE-base | `results_adult.csv` con una sola riga, `symptom_percent_change` = +∞; `main()` | L'analisi termina senza eccezioni non gestite, come nel caso senza dati (TC-92) | AS-oss; ⚠ A-09 |
-| TC-98 | Soglia dei fragili | Media | CI-133 | PRE-base | `results_adult.csv` con 5 righe, `column` = c1…c5 e `symptom_percent_change` = 10, 20, 30, 40, 50; `main()` | `fade_analysis.csv` con colonne [Dataset, Feature, Mutation, CFS_Score, Is_High_Risk]; CFS_Score = 10…50; High Risk solo c5 (80° percentile = 42) | S (REQ-34); nomi delle colonne AS-oss |
-| TC-99 | Valore assoluto ed esclusione degli infiniti | Media | CI-134 | PRE-base | c1 con `symptom_percent_change` −30, 10 e +∞; c2…c5 con 1; `main()` | CFS_Score di c1 ≈ 20 | S (REQ-34: valori assoluti); esclusione di +∞ AS-oss |
-| TC-100 | Sensibilità dei sintomi | Media | CI-135, CI-136 | PRE-base | 6 esperimenti c1…c6: Gini Index pre 1,0, post 1,0 + *k*/10; Kurtosis pre 2,0, post 2,0; `main()` | `symptom_sensitivity_results.csv` con colonne [Symptom, Wilcoxon_p, Effect_Size_r, Trend, Non_Zero_Count, p_adj, Significant]. Gini Index: Trend = Increase, Effect_Size_r ≈ 1, Non_Zero_Count = 6. Kurtosis: Trend = Stable, Wilcoxon_p = 1 | S (REQ-35); colonne, Stable e p = 1 AS-oss |
 
 #### TM-12 – Scenari end-to-end
 
@@ -665,8 +665,8 @@ comuni sono le precondizioni di §2.1.1.
 | REQ-31 | TM-12 | TC-104 |
 | REQ-32 | TM-12 | TC-107 |
 | REQ-33 | TM-11, TM-12 | TC-91…TC-96, TC-108 |
-| REQ-34 | TM-09, TM-11, TM-12 | TC-85, TC-97, TC-98, TC-99, TC-108, TC-109 |
-| REQ-35 | TM-11, TM-12 | TC-95, TC-100, TC-108 |
+| REQ-34 | TM-09, TM-11, TM-12 | TC-85, TC-108, TC-109 |
+| REQ-35 | TM-11, TM-12 | TC-95, TC-108 |
 
 ### 4.2 Test case → coverage item → metodo di test
 
@@ -774,10 +774,6 @@ falliscono come previsto, e un successo inatteso (anomalia corretta) viene segna
 | TC-94 | TM-11 | CI-129 | REQ-33 | `unit/test_run_analysis_rq1.py::test_results_csv_non_viene_riaggregato` |
 | TC-95 | TM-11 | CI-130 | REQ-33, REQ-35 | `unit/test_run_analysis_rq1.py::test_ogni_evento_contato_una_sola_volta` |
 | TC-96 | TM-11 | CI-131 | REQ-33 | `unit/test_run_analysis_rq1.py::test_senza_file_results_usa_results_csv_esistente` |
-| TC-97 | TM-11 | CI-132 | REQ-34 | `unit/test_run_analysis_rq1.py::test_csv_senza_righe_valide_non_va_in_crash` |
-| TC-98 | TM-11 | CI-133 | REQ-34 | `unit/test_run_analysis_rq1.py::test_cfs_e_soglia_del_20_percento` |
-| TC-99 | TM-11 | CI-134 | REQ-34 | `unit/test_run_analysis_rq1.py::test_cfs_usa_il_valore_assoluto_e_scarta_gli_infiniti` |
-| TC-100 | TM-11 | CI-135, CI-136 | REQ-35 | `unit/test_run_analysis_rq1.py::test_sensibilita_dei_sintomi` |
 | TC-101 | TM-12 | CI-137 | REQ-27, REQ-30 | `golden/test_golden_main.py::test_risultati_uguali_al_riferimento` |
 | TC-102 | TM-12 | CI-138 | REQ-03, REQ-19, REQ-29, REQ-30 | `golden/test_golden_main.py::test_dataset_trasformati_esportati` |
 | TC-103 | TM-12 | CI-139 | REQ-30 | `golden/test_golden_main.py::test_nessun_operatore_fallisce` |
@@ -807,7 +803,7 @@ Non sono fissate come risultati attesi: il test case riporta il comportamento ri
 | A-03 | TC-59 | Su una colonna intera lo scostamento resta entro ±5% del range | Il valore modificato è riconvertito a intero per troncamento: lo scostamento può superare il 5% del range fino a 1 unità | [R4] §3.3 |
 | A-04 | TC-60, TC-63 | Una colonna non numerica è rifiutata con `ValueError`, come dichiarato nel codice | Con pandas ≥ 3 il controllo del tipo solleva `TypeError` prima del controllo previsto | – |
 | A-08 | TC-95 | Ogni evento di mutazione è contato una volta | Dopo una nuova esecuzione di `main.py` sono aggregati sia il file per dataset sia quello con timestamp: gli eventi sono contati due volte | [R4] rischio R5 |
-| A-09 | TC-97 | L'analisi termina in modo controllato anche senza righe valide | `KeyError` non gestito | [R4] rischio R12 |
+| A-09 | TC-09.3 (sistema, §2.2) | L'analisi termina in modo controllato anche senza righe valide | `KeyError` non gestito | [R4] rischio R12 |
 | A-10 | TC-102 | Dataset trasformati in `results/{dataset}/feature_{feature}_{timestamp}/` | Sono scritti in `results/feature_{feature}_{timestamp}/`, senza la cartella del dataset. La correzione è prevista dalla CR1 (PA-04) | [R4] rischio R4; [R5] CR1 §4; PA-04 |
 | A-11 | TC-106 | (Nessun requisito) | Con un target inesistente il programma termina con un'eccezione non gestita, mentre un file inesistente (TC-105) produce un messaggio: gestione degli errori incoerente | – |
 
@@ -837,4 +833,4 @@ Tutti i punti aperti della v0.1 sono stati decisi dal gruppo il 2026-12-05.
 | PA-04 | Se correggere il codice o il README sul percorso dei dataset trasformati | Si corregge il codice, come propone [R5] CR1 §4: la modifica riguarda solo l'organizzazione dei file, non il contenuto dei risultati. A-10 resta aperta finché la correzione non è implementata. Da scegliere in quella occasione il formato della cartella: con timestamp (`results/{dataset}/feature_{feature}_{timestamp}/`, [R3] *Outputs* 2) o senza (`results/{dataset}/feature_{feature}/`, [R3] *Results Structure* e cartella `results/` versionata) | TC-102 |
 | PA-05 | Se promuovere a requisiti le scelte non documentate nel README (logaritmo naturale per Shannon; curtosi di Pearson e asimmetria corrette per il bias; scelta della prima categoria tra pari merito) | Restano comportamento osservato (AS-oss). Sono scelte da conservare nel refactoring, perché determinano i valori dei risultati pubblicati D2 | TC-25, TC-29, TC-30, TC-36, TC-41 |
 | PA-06 | Aggiornare [R3] *Architecture*, che cita un one-hot encoding non più applicato (REQ-06) | Nessuna modifica al documento: la CR1 rimuove il codice morto del one-hot encoding e aggiorna la sezione *Architecture* del README ([R5] CR1 §3.2) | TC-20 |
-| PA-07 | [R3] *Statistical Analysis* (Part B) cita tre varianti del CFS (`CFS_Mean`, `CFS_Median`, `Max_Symptom_Change`), ma `fade_analysis.csv` esporta solo `CFS_Score`, cioè la media; mediana e massimo sono calcolati e non usati | Non è un'anomalia: il README dice che le varianti sono calcolate, non esportate. La descrizione va chiarita nell'aggiornamento del README previsto dalla CR1; il calcolo non usato può essere rimosso dal refactoring | TC-98 |
+| PA-07 | [R3] *Statistical Analysis* (Part B) cita tre varianti del CFS (`CFS_Mean`, `CFS_Median`, `Max_Symptom_Change`), ma `fade_analysis.csv` esporta solo `CFS_Score`, cioè la media; mediana e massimo sono calcolati e non usati | Non è un'anomalia: il README dice che le varianti sono calcolate, non esportate. La descrizione va chiarita nell'aggiornamento del README previsto dalla CR1; il calcolo non usato può essere rimosso dal refactoring | – |

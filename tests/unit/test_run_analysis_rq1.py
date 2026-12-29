@@ -5,7 +5,6 @@ tmp_path, così la cartella results/ del repository non viene mai toccata.
 """
 import shutil
 
-import numpy as np
 import pandas as pd
 import pytest
 
@@ -19,7 +18,7 @@ def cartella(tmp_path, monkeypatch):
 
 
 def riga(column="age", dataset="adult.csv", mutation_type="scale_values",
-         symptom_name="Gini Index", pre=1.0, post=1.1, percent=None):
+         symptom_name="Gini Index", pre=1.0, post=1.1):
     """Una riga del CSV dei risultati (stesso schema di export_streamlined_results)."""
     return {
         "column": column, "dataset": dataset, "column_type": "numeric",
@@ -27,7 +26,7 @@ def riga(column="age", dataset="adult.csv", mutation_type="scale_values",
         "sensitive_attr_analyzed": "sex", "symptom_name": symptom_name,
         "pre_symptom_value": pre, "post_symptom_value": post,
         "symptom_difference": post - pre, "symptom_abs_difference": abs(post - pre),
-        "symptom_percent_change": (post - pre) / pre * 100 if percent is None else percent,
+        "symptom_percent_change": (post - pre) / pre * 100,
     }
 
 
@@ -94,62 +93,7 @@ def test_senza_file_results_usa_results_csv_esistente(cartella):
     assert len(fragilita) == 5
 
 
-# TC-97 – Nessuna riga valida
-@pytest.mark.bug_noto
-@pytest.mark.xfail(strict=True, raises=KeyError, reason="senza righe valide main() va in crash")
-def test_csv_senza_righe_valide_non_va_in_crash(cartella):
-    scrivi(cartella, "results_adult.csv", [riga(percent=np.inf)])   # unica riga, scartata
-    rq1.main()
-
-
-# --- 3. main: Composite Fragility Score -----------------------------------------------------
-
-# TC-98 – Soglia dei fragili
-def test_cfs_e_soglia_del_20_percento(cartella):
-    # 5 esperimenti con variazione percentuale 10, 20, 30, 40, 50:
-    # il quantile 0.8 è 42, quindi solo l'esperimento da 50 è ad alto rischio.
-    scrivi(cartella, "results_adult.csv",
-           [riga(column=f"c{i}", percent=10.0 * i) for i in range(1, 6)])
-    fragilita, _ = esegui(cartella)
-    assert list(fragilita.columns) == ["Dataset", "Feature", "Mutation", "CFS_Score", "Is_High_Risk"]
-    assert fragilita.set_index("Feature")["CFS_Score"].to_dict() == pytest.approx(
-        {"c1": 10.0, "c2": 20.0, "c3": 30.0, "c4": 40.0, "c5": 50.0})
-    assert fragilita.loc[fragilita["Is_High_Risk"], "Feature"].tolist() == ["c5"]
-
-
-# TC-99 – Valore assoluto ed esclusione degli infiniti
-def test_cfs_usa_il_valore_assoluto_e_scarta_gli_infiniti(cartella):
-    scrivi(cartella, "results_adult.csv", [
-        riga(column="c1", percent=-30.0), riga(column="c1", percent=10.0),
-        riga(column="c1", percent=np.inf),                     # scartata
-    ] + [riga(column=f"c{i}", percent=1.0) for i in range(2, 6)])
-    fragilita, _ = esegui(cartella)
-    assert fragilita.set_index("Feature").loc["c1", "CFS_Score"] == pytest.approx(20.0)
-
-
-# --- 4. main: analisi di sensibilità dei sintomi ----------------------------------------------
-
-# TC-100 – Sensibilità dei sintomi
-def test_sensibilita_dei_sintomi(cartella):
-    righe = []
-    for i in range(1, 7):
-        righe.append(riga(column=f"c{i}", symptom_name="Gini Index", pre=1.0, post=1.0 + i / 10))
-        righe.append(riga(column=f"c{i}", symptom_name="Kurtosis", pre=2.0, post=2.0))
-    scrivi(cartella, "results_adult.csv", righe)
-    _, sensibilita = esegui(cartella)
-    per_sintomo = sensibilita.set_index("Symptom")
-    assert list(sensibilita.columns) == [
-        "Symptom", "Wilcoxon_p", "Effect_Size_r", "Trend", "Non_Zero_Count", "p_adj", "Significant"]
-    # sempre in aumento: effetto massimo (rank-biserial = 1)
-    assert per_sintomo.loc["Gini Index", "Trend"] == "Increase"
-    assert per_sintomo.loc["Gini Index", "Effect_Size_r"] == pytest.approx(1.0)
-    assert per_sintomo.loc["Gini Index", "Non_Zero_Count"] == 6
-    # mai cambiato: nessun test statistico, p = 1
-    assert per_sintomo.loc["Kurtosis", "Trend"] == "Stable"
-    assert per_sintomo.loc["Kurtosis", "Wilcoxon_p"] == 1.0
-
-
-# --- 5. Regressione sui risultati pubblicati in results/ --------------------------------------
+# --- 3. Regressione sui risultati pubblicati in results/ --------------------------------------
 
 # TC-108 – Riprodurre i risultati pubblicati
 @pytest.mark.golden
