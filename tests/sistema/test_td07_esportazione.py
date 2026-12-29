@@ -21,7 +21,7 @@ def fallisce_oggi(motivo):
 def test_tc_07_1_cartella_dei_dataset_trasformati(esegui):
     run = esegui()
     assert run.codice == 0, f"main.py si è fermato: {run.eccezione!r}"
-    attesi = [rf"base/feature_{colonna}_\d{{8}}_\d{{6}}/transformed_base_{colonna}_{operatore}\.csv"
+    attesi = [rf"base/feature_{colonna}/transformed_base_{colonna}_{operatore}\.csv"
               for colonna, tipo in [("eta", "numeric"), ("lavoro", "categorical")]
               for operatore in OPERATORI[tipo]]
     trovati = sorted(f.relative_to(run.risultati).as_posix() for f in run.risultati.rglob("transformed_*.csv"))
