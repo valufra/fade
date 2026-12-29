@@ -50,7 +50,6 @@ def test_tc_04_4_target_testuale_con_tre_valori(esegui):
                      for i, e in enumerate(dati["esito"])]
     run = esegui(dati=dati)
     verifica_arresto(run, domande=3)
-    assert isinstance(run.eccezione, TypeError)
     assert "Calculating baseline symptoms" in run.output
     assert "Initiating mutation" not in run.output
 

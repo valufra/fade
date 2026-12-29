@@ -78,10 +78,10 @@ def test_risultati_uguali_al_riferimento(run_completo):
                           "(correzione prevista dalla CR1)")
 def test_dataset_trasformati_esportati(run_completo):
     _, cartella, _ = run_completo
-    # README: results/{dataset}/feature_{feature}_{timestamp}/transformed_*.csv
+    # README, Results Structure: results/<dataset>/feature_<feature>/transformed_*.csv
     cartella_dataset = cartella / "adult"
     assert cartella_dataset.is_dir()
-    cartelle = sorted(p.name.rsplit("_", 2)[0] for p in cartella_dataset.iterdir() if p.is_dir())
+    cartelle = sorted(p.name for p in cartella_dataset.iterdir() if p.is_dir())
     # fnlwgt ed education.num eliminate dalla configurazione; income è il target
     assert cartelle == ["feature_age", "feature_education", "feature_hours.per.week",
                         "feature_race", "feature_sex", "feature_workclass"]

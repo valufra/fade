@@ -97,7 +97,7 @@ def sintomi_prima(run, feature):
 
 
 def trasformato(run, colonna, operatore):
-    file = list(run.risultati.glob(f"feature_{colonna}_*/transformed_base_{colonna}_{operatore}.csv"))
+    file = list(run.risultati.rglob(f"transformed_base_{colonna}_{operatore}.csv"))
     assert len(file) == 1
     return pd.read_csv(file[0], keep_default_na=False)
 
@@ -147,7 +147,7 @@ def verifica_termina_e_salva(run, righe, etichetta=1, target="esito",
     # O4
     feature = [c for c in puliti.columns if c != target]
     mutazioni = [(c, op) for c in feature for op in OPERATORI[tipo(puliti[c])] if (c, op) not in saltate]
-    assert (sorted(f.name for f in run.risultati.glob("feature_*/*"))
+    assert (sorted(f.name for f in run.risultati.rglob("transformed_*"))
             == sorted(f"transformed_base_{c}_{op}.csv" for c, op in mutazioni))
     assert set(zip(ris["column"], ris["mutation_type"])) == set(mutazioni)
     # O5
