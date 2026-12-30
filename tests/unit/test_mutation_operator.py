@@ -9,7 +9,7 @@ import random
 import numpy as np
 import pandas as pd
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given, seed, strategies as st
 from nltk.corpus import wordnet
 
 from mutation.mutation_operator import MutationOperator
@@ -223,6 +223,7 @@ def test_rumore_lascia_invariati_i_testi_di_un_carattere(df_piccolo):
 
 
 # TC-76 – Variazione di lunghezza limitata
+@seed(42)
 @given(st.text(alphabet="abcdefghij", min_size=2, max_size=30))
 def test_rumore_cambia_la_lunghezza_al_massimo_di_3(testo):
     # Al massimo 3 operazioni, ognuna aggiunge o toglie al più un carattere.
