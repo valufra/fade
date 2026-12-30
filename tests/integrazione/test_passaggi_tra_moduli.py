@@ -50,8 +50,9 @@ def test_gli_operatori_lavorano_sulle_righe_rimaste_dopo_la_pulizia():
 
 
 def test_main_passa_a_replace_synonyms_la_percentuale_di_parole(esegui):
-    """Con valori di 10 parole, il 15% previsto dal README sostituisce una parola sola."""
-    parole = "teacher doctor farmer driver sailor lawyer nurse baker painter singer".split()
+    """Con valori di 20 parole, il 15% previsto dal README ne sostituisce 3."""
+    parole = ("teacher doctor farmer driver sailor lawyer nurse baker painter singer "
+              "actor writer artist pilot captain clerk cook dancer dentist editor").split()
     dati = righe_base().iloc[:120]
     dati = dati.assign(lavoro=[" ".join(parole if i % 2 else parole[::-1]) for i in range(120)])
     run = esegui(dati=dati)
@@ -60,7 +61,7 @@ def test_main_passa_a_replace_synonyms_la_percentuale_di_parole(esegui):
     dopo = leggi_trasformato(run, "lavoro", "replace_synonyms")["lavoro"]
     sostituite = [len(set(a.split()) - set(b.split())) for a, b in zip(dati["lavoro"], dopo) if a != b]
     assert sostituite
-    assert max(sostituite) == 1
+    assert max(sostituite) == 3
 
 
 def test_il_report_a_console_riporta_le_variazioni_del_csv(esegui):
