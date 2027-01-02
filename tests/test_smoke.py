@@ -1,7 +1,7 @@
 """Smoke test: ogni modulo di src/ si importa senza errori.
 
 È il controllo minimo prima degli altri test; serve anche a verificare
-che il modulo finto di torch e la configurazione del path funzionino.
+che la configurazione del path funzioni.
 """
 import importlib
 

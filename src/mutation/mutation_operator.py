@@ -5,11 +5,9 @@ import nltk
 from nltk.corpus import wordnet
 import string
 import logging
-import torch
 
 # Configure logging for better error tracking
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 nltk.download('wordnet', quiet=True)
 

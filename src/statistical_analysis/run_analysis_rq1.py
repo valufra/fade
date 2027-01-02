@@ -3,7 +3,6 @@ import numpy as np
 from pathlib import Path
 from scipy.stats import wilcoxon, rankdata
 from statsmodels.stats.multitest import multipletests
-import glob
 
 # Path Configuration - Robust management of relative paths
 # This script is located in src/statistical_analysis/
@@ -81,7 +80,7 @@ def main():
         threshold = d_data['CFS_Mean'].quantile(0.80)
         d_data['Is_Fragile'] = d_data['CFS_Mean'] > threshold
         
-        for idx, row in d_data.iterrows():
+        for _, row in d_data.iterrows():
             fragile_results.append({
                 'Dataset': d_name,
                 'Feature': row['column'],
@@ -132,7 +131,7 @@ def main():
         post = sub_df['post_symptom_value'].values
         
         if np.any(pre != post):
-            w_stat, p_val = wilcoxon(pre, post)
+            _, p_val = wilcoxon(pre, post)
             effect_size = calculate_rank_biserial(pre, post)
             diffs = post - pre
             pos_count = np.sum(diffs > 1e-9)
@@ -155,7 +154,7 @@ def main():
     sym_df = pd.DataFrame(symptom_stats)
     
     if not sym_df.empty:
-        reject, p_adj, _, _ = multipletests(sym_df['Wilcoxon_p'], alpha=0.05, method='fdr_bh')
+        _, p_adj, _, _ = multipletests(sym_df['Wilcoxon_p'], alpha=0.05, method='fdr_bh')
         sym_df['p_adj'] = p_adj
         sym_df['Significant'] = p_adj < 0.05
     
