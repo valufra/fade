@@ -31,8 +31,7 @@ class DataPreprocessor:
         """Preprocessing statistics before any step is applied."""
         return {
             'features_ignored': 0,
-            'missing_handled': 0,
-            'categorical_encoded': 0
+            'missing_handled': 0
         }
         
     def _load_config(self) -> Dict[str, Any]:

@@ -137,7 +137,7 @@ def test_pulizia_azzera_le_statistiche_a_ogni_chiamata(prep):
     sporco = pd.DataFrame({"a": [1.0, np.nan, 3.0]})
     prep.clean_data_only(sporco)
     _, info = prep.clean_data_only(pd.DataFrame({"a": [1.0, 2.0]}))
-    assert info == {"features_ignored": 0, "missing_handled": 0, "categorical_encoded": 0}
+    assert info == {"features_ignored": 0, "missing_handled": 0}
 
 
 # TC-19 – Rifiutare un input che non è un DataFrame
