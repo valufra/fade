@@ -52,9 +52,10 @@ class Esecuzione:
 
     def puliti(self):
         """I dati attesi dopo la pulizia, ricavati dal CSV senza usare il codice di FADE."""
-        df = pd.read_csv(io.StringIO(self.csv), na_values=["?"])
-        df = df.drop(columns=self.ignorate).dropna()
-        # rilettura: una colonna intera con un mancante era diventata reale
+        # lettura come testo: una colonna intera con un mancante non diventa reale
+        df = pd.read_csv(io.StringIO(self.csv), dtype=str, keep_default_na=False)
+        df = df.drop(columns=self.ignorate)
+        df = df[~df.isin(["", "?"]).any(axis=1)]
         return pd.read_csv(io.StringIO(df.to_csv(index=False)))
 
 

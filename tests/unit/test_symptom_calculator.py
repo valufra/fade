@@ -8,7 +8,7 @@ import math
 import numpy as np
 import pandas as pd
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given, seed, strategies as st
 
 from analysis.symptom_calculator import (
     SymptomCalculator,
@@ -107,6 +107,7 @@ class TestImbalanceRatio:
 # --- 2. Proprietà verificate su input generati da hypothesis ------------------
 
 # TC-27 – Rispettare gli intervalli documentati
+@seed(42)
 @given(st.lists(st.sampled_from("abcde"), min_size=1, max_size=50))
 def test_proprieta_delle_metriche_di_diversita(valori):
     s = serie(valori)
