@@ -6,7 +6,7 @@
 |---|---|
 | ID | CR1 |
 | Titolo | Operatori di mutazione e sintomi come componenti registrabili e configurabili; refactoring generale del codice |
-| Versione | 1.1 |
+| Versione | 1.2 |
 | Data | 2026-11-17 |
 | Stato | Approvata |
 | Approvazione | 2026-11-25, Dott. Alfonso Cannavale per e-mail (in copia il Prof. Andrea De Lucia); accolte le soluzioni proposte per le decisioni aperte (§4) |
@@ -306,6 +306,30 @@ uguali sono molte (28 in `test_mutation_operator.py`) conviene raccoglierle in u
 così si aggiornano in un punto solo. `tests/unit/test_run_analysis_rq1.py` non richiede modifiche se
 `run_analysis_rq1.py` mantiene la costante `RESULTS_DIR`.
 
+### SC-02 – Criterio 1: la chiave `categorical_encoded` di `preprocessing_info`
+
+| Campo | Valore |
+|---|---|
+| Data | 2027-01-02 |
+| Stato | **Proposto**, da approvare nel gruppo |
+| Proposto da | Claudio Giuseppe Palma |
+| Tocca | Criterio di accettazione 1 (§7, nel testo rivisto da SC-01): cambia un'asserzione di TC-21. Non tocca V1–V4 né il perimetro |
+
+**Cosa cambia.** Nel passo P1 (smell S02 del [catalogo](CR1_catalogo_refactoring.md)) si toglie da
+`preprocessing_info` la chiave `categorical_encoded`, e l'asserzione di TC-21
+(`tests/unit/test_preprocessor.py::test_pulizia_azzera_le_statistiche_a_ogni_chiamata`) passa da
+`{"features_ignored": 0, "missing_handled": 0, "categorical_encoded": 0}` a
+`{"features_ignored": 0, "missing_handled": 0}`. Il dato di input del test non cambia.
+
+**Perché.** La chiave contava le colonne create dal one-hot encoding, e l'unico codice che la scriveva era
+`encode_categorical_features`, rimosso con S01. Dopo P1 varrebbe 0 per sempre, nessuno la legge (`main.py`
+usa solo `features_ignored`) e farebbe pensare a un encoding che FADE non fa: è un residuo del codice morto,
+come previsto dalla riga S02 del catalogo. Lasciarla solo per non toccare TC-21 conserverebbe nel codice
+finale un dato morto.
+
+**Effetto sul programma.** Nessuno: l'output di `main.py` e il CSV dei risultati non cambiano (golden
+master invariato). Cambia solo il dizionario restituito da `clean_data_only`, che nessun altro modulo usa.
+
 ## Cronologia
 
 | Versione | Data | Autore | Descrizione |
@@ -314,3 +338,4 @@ così si aggiornano in un punto solo. `tests/unit/test_run_analysis_rq1.py` non 
 | 0.2 | 2026-12-13 | Manuel Giordano | Stato portato ad *Approvata* (approvazione del 2026-11-25) |
 | 0.3 | 2026-12-14 | Manuel Giordano | Aggiunto il §3.4 con la prima revisione dell'analisi d'impatto (SIS e CIS) e il §9 *Scostamenti* con SC-01 (criterio 1, proposto). Il testo approvato dei §1–8 e il perimetro della CR non cambiano |
 | 1.1 | 2026-12-15 | Manuel Giordano | Numerazione allineata alla regola delle versioni del piano di gestione della configurazione: la 0.2 approvata vale come 1.0, la 0.3 diventa 1.1. Lo scostamento SC-01 è deciso dal gruppo, senza comunicazione al Dott. Cannavale, e approvato il 2026-12-16 |
+| 1.2 | 2027-01-02 | Claudio Giuseppe Palma | Aggiunto lo scostamento SC-02 (chiave `categorical_encoded`, criterio 1), proposto. Il testo approvato dei §1–8 non cambia |
