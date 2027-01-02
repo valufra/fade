@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 from scipy.stats import kurtosis, skew, kendalltau
+from sklearn.feature_selection import mutual_info_classif, mutual_info_regression
 
 # --- Helper Functions for Required Metrics ---
 
@@ -179,8 +180,6 @@ class SymptomCalculator:
         
         # Mutual Information: mutual_info_regression if the target is numeric with more
         # than 20 distinct values, mutual_info_classif otherwise.
-        
-        from sklearn.feature_selection import mutual_info_classif, mutual_info_regression
         
         # Reshape for sklearn
         X = feature_series.values.reshape(-1, 1)
