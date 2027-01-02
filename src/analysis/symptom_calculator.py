@@ -153,7 +153,7 @@ class SymptomCalculator:
 
     def calculate_symptoms_for_feature(self, feature_name: str) -> dict:
         """
-        Calculate the 12 specific bias symptoms.
+        Calculate the 13 bias symptoms.
         """
         symptoms = {}
         feature_series = self.df[feature_name]
@@ -177,14 +177,8 @@ class SymptomCalculator:
             
         # --- Category B: Feature-Target Relationship Metrics ---
         
-        # Mutual Information
-        # Note: mutual_info_score expects cluster labels. 
-        # If feature is continuous, this might need binning or mutual_info_classif.
-        # However, user said "Use sklearn...mutual_info_classif".
-        # But mutual_info_classif requires 2D array X.
-        # Let's use mutual_info_score for discrete/categorical, 
-        # For continuous, we should use mutual_info_classif properly?
-        # User prompt: "Use sklearn.feature_selection.mutual_info_classif"
+        # Mutual Information: mutual_info_regression if the target is numeric with more
+        # than 20 distinct values, mutual_info_classif otherwise.
         
         from sklearn.feature_selection import mutual_info_classif, mutual_info_regression
         
@@ -192,24 +186,13 @@ class SymptomCalculator:
         X = feature_series.values.reshape(-1, 1)
         y = target_series.values
         
-        # Handle nan
-        if feature_series.isnull().any():
-             # Fill w/ median or mode just for calculation if needed, or drop
-             # For now, let's assume pre-cleaned or skip
-             pass
-             
         try:
             if pd.api.types.is_numeric_dtype(target_series) and target_series.nunique() > 20: 
                  # Regression target?
                  mi = mutual_info_regression(X, y, discrete_features=not is_numeric)
             else:
                  # Classification target
-                 # discrete_features='auto' usually handles it, but let's be safe
-                 # If feature is object/string, we need to encode it for sklearn MI? 
-                 # Sklearn MI only accepts numerical X usually?
-                 # Actually mutual_info_classif handles pandas? No, usually expects numeric input or encoded.
-                 
-                 # Quick Encoding for MI calculation if non-numeric
+                 # Non-numeric features are encoded as category codes
                  if not is_numeric:
                      X_encoded = feature_series.astype('category').cat.codes.values.reshape(-1, 1)
                      mi = mutual_info_classif(X_encoded, y, discrete_features=True)
