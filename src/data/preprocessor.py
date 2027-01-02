@@ -23,12 +23,17 @@ class DataPreprocessor:
         """
         Initialize the preprocessor and load dataset configuration.
         """
-        self.preprocessing_info = {
+        self.preprocessing_info = self._empty_preprocessing_info()
+        self.config = self._load_config()
+
+    @staticmethod
+    def _empty_preprocessing_info() -> Dict[str, int]:
+        """Preprocessing statistics before any step is applied."""
+        return {
             'features_ignored': 0,
             'missing_handled': 0,
             'categorical_encoded': 0
         }
-        self.config = self._load_config()
         
     def _load_config(self) -> Dict[str, Any]:
         """Load feature configuration from JSON file."""
@@ -133,11 +138,7 @@ class DataPreprocessor:
             raise TypeError("Input must be a pandas DataFrame")
             
         # Reset preprocessing info for this operation
-        self.preprocessing_info = {
-            'features_ignored': 0,
-            'missing_handled': 0,
-            'categorical_encoded': 0
-        }
+        self.preprocessing_info = self._empty_preprocessing_info()
         
         df_cleaned = df.copy()
         
