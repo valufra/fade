@@ -1,7 +1,8 @@
 """Test di caratterizzazione di src/data/preprocessor.py.
 
-Si testa solo la parte usata da main.py (clean_data_only e i metodi che chiama).
-Il codice morto (one-hot encoding, fit/transform, ...) è escluso: verrà rimosso nella CR1.
+Si testa la parte usata da main.py (clean_data_only e i metodi che chiama).
+Il codice morto (one-hot encoding, fit/transform, identify_feature_types) è stato
+rimosso nella CR1 (S01, S02), insieme ai quattro test su identify_feature_types.
 """
 import numpy as np
 import pandas as pd
@@ -58,49 +59,6 @@ def test_dataset_sconosciuto_usa_la_configurazione_default(prep, df_piccolo):
 def test_feature_configurata_ma_assente_viene_ignorata(prep):
     df = pd.DataFrame({"age": [30], "fnlwgt": [1]})     # manca education.num
     assert list(prep.drop_ignored_features(df, "adult.csv").columns) == ["age"]
-
-
-# --- 3. identify_feature_types ---------------------------------------------------------
-
-@pytest.fixture
-def df_tipi():
-    return pd.DataFrame({
-        "intero": [1, 2, 3],
-        "reale": [1.5, 2.5, None],
-        "testo": ["a", "b", "c"],
-        "booleano": [True, False, True],
-        "cat_bin": pd.Categorical(["x", "y", "x"]),
-        "cat_nom": pd.Categorical(["x", "y", "z"]),
-    })
-
-
-# Nessun TC: identify_feature_types è fuori ambito (Test Specification §0.7); da eliminare con la CR1
-def test_tipi_numerici(prep, df_tipi):
-    tipi = prep.identify_feature_types(df_tipi)
-    assert (tipi["intero"]["type"], tipi["intero"]["sub_type"]) == ("numeric", "integer")
-    assert (tipi["reale"]["type"], tipi["reale"]["sub_type"]) == ("numeric", "float")
-    assert tipi["reale"]["null_count"] == 1
-
-
-# Nessun TC: identify_feature_types è fuori ambito (Test Specification §0.7); da eliminare con la CR1
-def test_tipi_categorici(prep, df_tipi):
-    tipi = prep.identify_feature_types(df_tipi)
-    assert (tipi["cat_bin"]["type"], tipi["cat_bin"]["sub_type"]) == ("categorical", "binary")
-    assert (tipi["cat_nom"]["type"], tipi["cat_nom"]["sub_type"]) == ("categorical", "nominal")
-    assert tipi["cat_nom"]["unique_count"] == 3
-
-
-# Nessun TC: identify_feature_types è fuori ambito (Test Specification §0.7); da eliminare con la CR1
-def test_booleano_classificato_come_numerico(prep, df_tipi):
-    # Il controllo "numerico" viene prima di quello "booleano": il ramo boolean non è mai raggiunto.
-    assert prep.identify_feature_types(df_tipi)["booleano"]["type"] == "numeric"
-
-
-# Nessun TC: identify_feature_types è fuori ambito (Test Specification §0.7); da eliminare con la CR1
-@pytest.mark.bug_noto
-@pytest.mark.xfail(strict=True, reason="con pandas 3 il dtype del testo è 'str', non 'object'")
-def test_testo_classificato_come_categorico(prep, df_tipi):
-    assert prep.identify_feature_types(df_tipi)["testo"]["type"] == "categorical"
 
 
 # --- 4. handle_missing_values ------------------------------------------------------------
